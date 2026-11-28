@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { notFound } from "next/navigation";
 import { CalendarDays, Clock, MessageCircle, Phone } from "lucide-react";
 import { ArticleCard } from "@/components/blog/article-card";
@@ -57,13 +58,14 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
     <>
       <header className="sticky top-0 z-50 border-b border-white/10 bg-black/88 backdrop-blur-xl">
         <Container className="flex min-h-[5.8rem] items-center justify-between gap-4 py-3">
-          <BrandLogo priority />
+          <BrandLogo priority className="max-[360px]:w-[8rem]" />
           <Link
             href="/blog"
             className="text-xs font-black uppercase tracking-[0.12em] text-white/70 transition hover:text-white"
           >
             Blog
           </Link>
+          <LanguageSwitcher locale="es" paths={{ es: `/blog/${article.slug}` }} />
         </Container>
       </header>
 

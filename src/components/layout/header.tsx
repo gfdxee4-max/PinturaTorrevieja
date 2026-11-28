@@ -1,16 +1,14 @@
 import Link from "next/link";
-import { ChevronDown, Globe2, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { Container } from "@/components/ui/container";
-import { LanguageLink } from "@/components/ui/language-link";
+import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { SocialLinks } from "@/components/ui/social-links";
 import {
   type Dictionary,
-  languageNames,
   locales,
   type Locale,
   localizedPath,
-  shortLanguageNames,
 } from "@/config/i18n";
 import { interfaceTranslations } from "@/config/interface-i18n";
 import { getProjectsPath, projectsTranslations } from "@/config/projects-i18n";
@@ -19,7 +17,7 @@ type HeaderProps = {
   dictionary: Dictionary;
   locale: Locale;
   activeItem?: "home" | "services" | "works" | "booking";
-  languagePath?: (locale: Locale) => string;
+  languagePath?: (locale: Locale) => string | undefined;
 };
 
 export function Header({ dictionary, locale, activeItem = "home", languagePath }: HeaderProps) {
@@ -57,33 +55,7 @@ export function Header({ dictionary, locale, activeItem = "home", languagePath }
         <div className="flex shrink-0 items-center gap-2">
           <SocialLinks variant="desktop" />
 
-          <details className="group relative">
-            <summary className="flex h-11 cursor-pointer list-none items-center gap-1.5 border border-white/20 bg-black/60 px-2 text-xs font-semibold uppercase tracking-[0.08em] text-white outline-none transition hover:border-white/45 sm:gap-2 sm:px-4 [&::-webkit-details-marker]:hidden">
-              <Globe2 className="hidden size-4 text-white/68 sm:block" aria-hidden="true" />
-              <span>{shortLanguageNames[locale]}</span>
-              <ChevronDown className="size-3.5 text-white/55 transition group-open:rotate-180" aria-hidden="true" />
-            </summary>
-            <nav
-              aria-label={ui.languageMenu}
-              className="absolute right-0 top-[calc(100%+0.6rem)] z-[60] grid max-h-[min(70vh,32rem)] w-56 overflow-y-auto border border-white/16 bg-black/[0.98] p-1 shadow-soft backdrop-blur-xl"
-            >
-              {locales.map((item) => (
-                <LanguageLink
-                  key={item}
-                  href={languagePath ? languagePath(item) : localizedPath(item)}
-                  targetLocale={item}
-                  hrefLang={item}
-                  aria-current={item === locale ? "page" : undefined}
-                  className="flex items-center justify-between px-3 py-3 text-xs font-semibold text-white/66 transition hover:bg-white/[0.07] hover:text-white aria-[current=page]:bg-redline/15 aria-[current=page]:text-white"
-                >
-                  <span>{languageNames[item]}</span>
-                  <span className="font-bold uppercase tracking-[0.12em] text-white/42">
-                    {shortLanguageNames[item]}
-                  </span>
-                </LanguageLink>
-              ))}
-            </nav>
-          </details>
+          <LanguageSwitcher locale={locale} paths={Object.fromEntries(locales.map((item) => [item, languagePath ? languagePath(item) : localizedPath(item)]))} />
 
           <details className="group relative lg:hidden">
             <summary

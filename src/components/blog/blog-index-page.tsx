@@ -3,6 +3,7 @@ import { MessageCircle, Phone } from "lucide-react";
 import { BlogExplorer } from "@/components/blog/blog-explorer";
 import { Container } from "@/components/ui/container";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import {
   blogArticles,
@@ -27,7 +28,7 @@ export function BlogIndexPage({ category }: BlogIndexPageProps) {
     <>
       <header className="sticky top-0 z-50 border-b border-white/10 bg-black/88 backdrop-blur-xl">
         <Container className="flex min-h-[5.8rem] items-center justify-between gap-4 py-3">
-          <BrandLogo priority />
+          <BrandLogo priority className="max-[360px]:w-[10rem]" />
           <nav className="hidden items-center gap-5 sm:flex" aria-label="Blog">
             <Link className="text-xs font-black uppercase tracking-[0.12em] text-white/70 hover:text-white" href="/blog">
               Blog
@@ -39,6 +40,7 @@ export function BlogIndexPage({ category }: BlogIndexPageProps) {
               Contacto
             </Link>
           </nav>
+          <LanguageSwitcher locale="es" paths={{ es: category ? `/blog/categoria/${category.slug}` : "/blog" }} />
         </Container>
       </header>
 

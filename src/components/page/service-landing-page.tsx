@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Check, MessageCircle, Phone } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import { getServiceAreaSchema } from "@/config/service-areas";
 import type { ServicePage } from "@/config/service-pages";
@@ -138,7 +139,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
     <>
       <header className="sticky top-0 z-50 border-b border-white/10 bg-black/88 backdrop-blur-xl">
         <Container className="flex min-h-[5.8rem] items-center justify-between gap-4 py-3">
-          <BrandLogo priority />
+          <BrandLogo priority className="max-[360px]:w-[10rem]" />
           <Link
             href="/es"
             className="hidden items-center gap-2 text-xs font-black uppercase tracking-[0.12em] text-white/70 transition hover:text-white sm:inline-flex"
@@ -146,6 +147,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
             <ArrowLeft className="size-4" aria-hidden="true" />
             Inicio
           </Link>
+          <LanguageSwitcher locale="es" paths={{ es: `/${page.slug}` }} />
         </Container>
       </header>
 

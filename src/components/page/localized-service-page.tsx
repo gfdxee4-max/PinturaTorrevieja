@@ -14,7 +14,6 @@ import { Header } from "@/components/layout/header";
 import { Container } from "@/components/ui/container";
 import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import {
-  getLocalizedServiceAlternates,
   getLocalizedServicePath,
   localizedServicePageUi,
   type LocalizedServicePage as LocalizedServicePageData,
@@ -25,6 +24,7 @@ import { siteConfig } from "@/config/site";
 import { getProjectsNewestFirst } from "@/data/projects";
 import { getLocalizedServiceStructuredData } from "@/lib/localized-service-seo";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
+import { getServiceLanguagePaths } from "@/lib/service-language-paths";
 
 type LocalizedServicePageProps = {
   page: LocalizedServicePageData;
@@ -43,7 +43,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
     processEyebrow: page.processTitle ?? page.h1,
   } : baseUi;
   const currentPath = getLocalizedServicePath(page);
-  const alternates = getLocalizedServiceAlternates(page);
+  const languagePaths = getServiceLanguagePaths(currentPath);
   const whatsappUrl = createWhatsAppUrl(page.whatsapp);
   const featuredProjects = getProjectsNewestFirst().slice(0, 2);
 
@@ -53,14 +53,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
         dictionary={dictionary}
         locale={page.locale}
         activeItem="services"
-        languagePath={(targetLocale) => {
-          if (targetLocale === page.locale) return currentPath;
-          const alternate = alternates.find((candidate) => candidate.locale === targetLocale);
-          if (alternate) {
-            return getLocalizedServicePath(alternate);
-          }
-          return localizedPath(targetLocale);
-        }}
+        languagePath={(targetLocale) => languagePaths[targetLocale]}
       />
 
       <main className={`min-h-screen bg-[#050505] text-white${page.key === "wheels" || page.key === "insurance" ? " [overflow-wrap:anywhere]" : ""}`}>
