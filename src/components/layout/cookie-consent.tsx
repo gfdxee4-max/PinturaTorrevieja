@@ -85,7 +85,7 @@ export function CookieConsent({ locale, copy }: Props) {
     const sync = () => {
       const choice = readChoice();
       setAllowed(choice === "allow");
-      setOpen(choice === null);
+      setOpen(false);
       setExpanded(false);
       if (choice === "allow") startAnalytics();
       else if (stopAnalytics()) location.reload();
