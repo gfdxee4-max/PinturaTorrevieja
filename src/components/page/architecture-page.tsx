@@ -39,7 +39,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
   const requestedLocale = page.locale ?? "es";
   const locale = isArchitectureHubLocale(requestedLocale) ? requestedLocale : "es";
   const ui = architectureHubUi[locale];
-  const compactNavigation = page.coverageAreas || page.serviceTopic || page.brandDirectory || page.informationKind;
+  const compactNavigation = locale !== "es" || page.coverageAreas || page.serviceTopic || page.brandDirectory || page.informationKind;
   const compactHeading = page.serviceTopic || page.brandDirectory || page.informationKind;
   const navItems = getArchitectureHubNavItems(locale).filter((item) => !compactNavigation || item.href !== "/sobre-nosotros");
   const homeHref = locale === "es" ? "/es" : `/${locale}`;
@@ -97,11 +97,11 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
         </Container>
       </header>
 
-      <main className={`bg-black text-white${page.informationKind || page.brandDirectory || page.serviceTopic || page.coverageAreas || page.alternatePaths?.es === "/servicios/bancada-carroceria" || (page.hubKind === "services" && !["es", "en", "ru", "uk", "de", "pl"].includes(locale)) ? " [overflow-wrap:anywhere]" : ""}`}>
+      <main className="bg-black text-white [overflow-wrap:anywhere]">
         <section className="relative overflow-hidden border-b border-white/10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_20%,rgba(229,9,20,0.2),transparent_28%),linear-gradient(90deg,#000_0%,rgba(0,0,0,0.94)_42%,rgba(0,0,0,0.5)_100%)]" />
-          <Container className="relative grid min-h-[34rem] items-center gap-8 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:py-20">
-            <div className="max-w-3xl">
+          <Container className="relative grid min-h-[34rem] grid-cols-1 items-center gap-8 py-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:py-20">
+            <div className="min-w-0 max-w-3xl [overflow-wrap:anywhere]">
               <p className="text-xs font-black uppercase tracking-[0.22em] text-[#ff4d4d]">
                 {page.eyebrow}
               </p>
@@ -227,7 +227,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
               <h2 className="text-3xl font-black uppercase leading-tight text-white sm:text-4xl">
                 {ui.relatedPages}
               </h2>
-              <div className="mt-7 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+              <div className="mt-7 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
                 {page.links.slice(5).map((item) => (
                   <Link
                     key={item.href}
@@ -293,7 +293,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-7 inline-flex h-12 items-center justify-center gap-3 rounded bg-redline px-6 text-xs font-black uppercase tracking-[0.06em] text-white shadow-red transition hover:-translate-y-0.5 hover:bg-[#ff101b]"
+                className="mt-7 inline-flex min-h-12 max-w-full items-center justify-center gap-3 rounded bg-redline px-6 py-2 text-center text-xs font-black uppercase tracking-[0.06em] text-white shadow-red transition hover:-translate-y-0.5 hover:bg-[#ff101b]"
               >
                 <MessageCircle className="size-5" aria-hidden="true" />
                 {page.cta}

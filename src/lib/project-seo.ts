@@ -48,9 +48,16 @@ export function getProjectsMetadata(locale: Locale): Metadata {
 export function getProjectMetadata(project: Project, locale: Locale): Metadata {
   const url = getAbsoluteUrl(getProjectPath(locale, project.slug));
   const image = getAbsoluteUrl(project.afterImage);
+  const isServiceTitleDuplicate =
+    (project.slug === "restauracion-carroceria-danos-graves-torrevieja" &&
+      ["fr", "nb", "da", "sk", "hu", "bg", "pt", "el"].includes(locale)) ||
+    (project.slug === "tratamiento-anticorrosivo-proteccion-bajos-torrevieja" && locale === "pl");
+  const title = isServiceTitleDuplicate
+    ? `${projectsTranslations[locale].caseLabel}: ${project.seoTitle[locale]}`
+    : project.seoTitle[locale];
 
   return {
-    title: project.seoTitle[locale],
+    title,
     description: project.seoDescription[locale],
     alternates: projectAlternates(locale, project.slug),
     openGraph: {
@@ -59,7 +66,7 @@ export function getProjectMetadata(project: Project, locale: Locale): Metadata {
       alternateLocale: locales.filter((item) => item !== locale).map((item) => dictionaries[item].locale),
       url,
       siteName: siteConfig.name,
-      title: project.seoTitle[locale],
+      title,
       description: project.seoDescription[locale],
       publishedTime: project.publishedAt,
       images: [{
@@ -71,7 +78,7 @@ export function getProjectMetadata(project: Project, locale: Locale): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: project.seoTitle[locale],
+      title,
       description: project.seoDescription[locale],
       images: [image],
     },

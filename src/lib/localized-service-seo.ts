@@ -10,12 +10,11 @@ import { getServiceAreaSchema } from "@/config/service-areas";
 import { siteConfig } from "@/config/site";
 import { getAbsoluteUrl } from "@/lib/seo";
 import { getServiceLanguagePaths } from "@/lib/service-language-paths";
-import { findServiceTranslationGroup } from "@/config/service-translation-paths";
 
 function getServiceAlternates(page: LocalizedServicePage) {
   const paths = getServiceLanguagePaths(getLocalizedServicePath(page));
   const languages = Object.fromEntries(Object.entries(paths).map(([locale, path]) => [locale, getAbsoluteUrl(path!)]));
-  if (paths.es && findServiceTranslationGroup(getLocalizedServicePath(page))) languages["x-default"] = getAbsoluteUrl(paths.es);
+  if (paths.es) languages["x-default"] = getAbsoluteUrl(paths.es);
 
   return {
     canonical: getAbsoluteUrl(getLocalizedServicePath(page)),

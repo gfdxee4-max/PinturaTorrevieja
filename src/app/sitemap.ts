@@ -136,6 +136,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ]),
       ),
     };
+    if (languages.es) Object.assign(languages, { "x-default": languages.es });
 
     return {
       url: getAbsoluteUrl(getLocalizedServicePath(page)),

@@ -99,13 +99,13 @@ export function ReviewsClient({ copy, initialReviews, locale }: ReviewsClientPro
         ) : null}
 
         {visibleReviews.length ? (
-          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {visibleReviews.map((review) => (
-              <article key={review.id} className="flex min-h-[17rem] flex-col rounded-[6px] border border-white/20 bg-[#090909]/95 p-6 transition duration-300 hover:border-white/38">
-                <div className="grid grid-cols-[3.5rem_1fr_auto] items-start gap-4">
+              <article key={review.id} className="flex min-h-[17rem] flex-col rounded-[6px] border border-white/20 bg-[#090909]/95 p-4 transition duration-300 hover:border-white/38 sm:p-6">
+                <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-start gap-x-4 gap-y-2 min-[360px]:grid-cols-[3.5rem_minmax(0,1fr)_auto]">
                   <div className="flex size-14 items-center justify-center rounded-full border border-white/25 text-white/85"><UserRound className="size-8" strokeWidth={1.4} aria-hidden="true" /></div>
-                  <div><h3 className="text-lg font-semibold text-white">{review.name}</h3><div className="mt-1 flex gap-1" role="img" aria-label={`${copy.rating}: ${review.rating} ${ui.ratingOutOfFive}`}>{Array.from({ length: 5 }, (_, index) => <Star key={index} className={`size-5 ${index < review.rating ? "fill-redline text-redline" : "text-white/22"}`} strokeWidth={1.5} aria-hidden="true" />)}</div></div>
-                  <time className="pt-1 text-xs text-white/48" dateTime={review.createdAt}>{new Intl.DateTimeFormat(ui.dateLocale).format(new Date(review.createdAt))}</time>
+                  <div><h3 className="text-lg font-semibold text-white [overflow-wrap:anywhere]">{review.name}</h3><div className="mt-1 flex gap-1" role="img" aria-label={`${copy.rating}: ${review.rating} ${ui.ratingOutOfFive}`}>{Array.from({ length: 5 }, (_, index) => <Star key={index} className={`size-5 ${index < review.rating ? "fill-redline text-redline" : "text-white/22"}`} strokeWidth={1.5} aria-hidden="true" />)}</div></div>
+                  <time className="col-start-2 pt-1 text-xs text-white/48 min-[360px]:col-start-auto" dateTime={review.createdAt}>{new Intl.DateTimeFormat(ui.dateLocale).format(new Date(review.createdAt))}</time>
                 </div>
                 <p className="mt-5 flex-1 whitespace-pre-line text-sm leading-6 text-white/78">{review.text}</p>
                 {review.service ? <div className="mt-5 flex items-center gap-3 border-t border-white/[0.08] pt-4"><span className="flex size-9 items-center justify-center rounded-full border border-redline/55 text-redline"><CarFront className="size-5" strokeWidth={1.4} aria-hidden="true" /></span><span className="text-xs text-white/68">{review.service}</span></div> : null}
