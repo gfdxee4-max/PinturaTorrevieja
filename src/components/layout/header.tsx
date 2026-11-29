@@ -11,6 +11,7 @@ import {
   localizedPath,
 } from "@/config/i18n";
 import { interfaceTranslations } from "@/config/interface-i18n";
+import { informationPaths } from "@/config/information-paths";
 import { getProjectsPath, projectsTranslations } from "@/config/projects-i18n";
 
 type HeaderProps = {
@@ -27,7 +28,7 @@ export function Header({ dictionary, locale, activeItem = "home", languagePath }
     { id: "home" as const, label: dictionary.nav.home, href: homePath },
     { id: "services" as const, label: dictionary.nav.services, href: `${homePath}#services` },
     { id: "works" as const, label: projectsTranslations[locale].navLabel, href: getProjectsPath(locale) },
-    { id: "booking" as const, label: dictionary.nav.booking, href: `${homePath}#booking` },
+    { id: "booking" as const, label: dictionary.nav.booking, href: informationPaths.contact[locale] },
   ];
 
   return (

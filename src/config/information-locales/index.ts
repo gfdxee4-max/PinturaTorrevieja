@@ -1,0 +1,23 @@
+import type { Locale } from "@/config/locales";
+import type { InformationCopy } from "./types";
+import { es } from "./es";
+import { en } from "./en";
+import { ru } from "./ru";
+import { uk } from "./uk";
+import { de } from "./de";
+import { fr } from "./fr";
+import { pl } from "./pl";
+import { nl } from "./nl";
+import { it } from "./it";
+import { nb } from "./nb";
+import { fi } from "./fi";
+import { da } from "./da";
+import { sv } from "./sv";
+import { sk } from "./sk";
+import { hu } from "./hu";
+import { bg } from "./bg";
+import { pt } from "./pt";
+import { el } from "./el";
+import { cs } from "./cs";
+
+export const informationCopy:Record<Locale,InformationCopy>={es,en,ru,uk,de,fr,pl,nl,it,nb,fi,da,sv,sk,hu,bg,pt,el,cs};

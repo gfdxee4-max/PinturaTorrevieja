@@ -10,6 +10,7 @@ import { ArchitecturePage } from "@/components/page/architecture-page";
 import { getArchitectureMetadata } from "@/config/architecture";
 import { frameStraighteningPages, getFrameStraighteningPage } from "@/config/frame-straightening-pages";
 import { bodyPanelPages, getBodyPanelPage } from "@/config/body-panel-pages";
+import { informationPages, getInformationPage } from "@/config/information-pages";
 
 type ServiceRouteProps = {
   params: Promise<{
@@ -26,11 +27,14 @@ export function generateStaticParams() {
     lang: page.locale,
     serviceSlug: page.slug,
   })), ...frameStraighteningPages.filter(p => p.locale !== "es").map(p => ({ lang: p.locale!, serviceSlug: p.path.split("/").at(-1)! })),
-  ...bodyPanelPages.filter(p => p.locale !== "es").map(p => ({ lang: p.locale!, serviceSlug: p.path.split("/").at(-1)! }))];
+  ...bodyPanelPages.filter(p => p.locale !== "es").map(p => ({ lang: p.locale!, serviceSlug: p.path.split("/").at(-1)! })),
+  ...informationPages.filter(p=>p.locale!=="es").map(p=>({lang:p.locale!,serviceSlug:p.path.split("/").at(-1)!}))];
 }
 
 export async function generateMetadata({ params }: ServiceRouteProps): Promise<Metadata> {
   const { lang, serviceSlug } = await params;
+  const information = getInformationPage(`/${lang}/${serviceSlug}`);
+  if (information) return getArchitectureMetadata(information);
   const page = lang === "es" ? undefined : getLocalizedServicePage(lang, serviceSlug);
 
   if (page) return getLocalizedServiceMetadata(page);
@@ -40,6 +44,8 @@ export async function generateMetadata({ params }: ServiceRouteProps): Promise<M
 
 export default async function LocalizedServiceRoute({ params }: ServiceRouteProps) {
   const { lang, serviceSlug } = await params;
+  const information = getInformationPage(`/${lang}/${serviceSlug}`);
+  if (information) return <ArchitecturePage page={information} />;
   const page = lang === "es" ? undefined : getLocalizedServicePage(lang, serviceSlug);
 
   if (page) return <LocalizedServicePage page={page} />;

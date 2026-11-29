@@ -24,6 +24,7 @@ import { citiesHubPaths, newCityHubLocales } from "@/config/geography-paths";
 import { bodyPanelPaths } from "@/config/body-panel-paths";
 import { brandDirectoryPaths } from "@/config/brand-directory";
 import { cityServicePaths } from "@/config/city-service-paths";
+import { informationPaths, findInformationKind } from "@/config/information-paths";
 
 function serviceAlternates(path: string) {
   if (!findServiceTranslationGroup(path)) return {};
@@ -78,6 +79,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const architectureSeoPages = architecturePages
     .filter(
       (page) =>
+        !findInformationKind(page.path) &&
         !Object.values(cityServicePaths).some(paths=>paths.es===page.path) &&
         page.path !== "/trabajos-realizados" &&
         page.path !== "/ciudades/torrevieja" &&
@@ -159,6 +161,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   return [
+    ...Object.values(informationPaths).flatMap(paths=>Object.values(paths).map(path=>({url:getAbsoluteUrl(path),alternates:{languages:{...Object.fromEntries(Object.entries(paths).map(([locale,href])=>[locale,getAbsoluteUrl(href)])),"x-default":getAbsoluteUrl(paths.es)}}}))),
     ...Object.values(cityServicePaths).flatMap(paths=>Object.values(paths).map(path=>({url:getAbsoluteUrl(path),alternates:{languages:{...Object.fromEntries(Object.entries(paths).map(([l,p])=>[l,getAbsoluteUrl(p)])),"x-default":getAbsoluteUrl(paths.es)}}}))),
     ...Object.values(brandDirectoryPaths).map(path => ({url:getAbsoluteUrl(path),alternates:{languages:{...Object.fromEntries(Object.entries(brandDirectoryPaths).map(([l,p])=>[l,getAbsoluteUrl(p)])),"x-default":getAbsoluteUrl(brandDirectoryPaths.es)}}})),
     ...Object.values(bodyPanelPaths).flatMap(paths => Object.values(paths).map(path => ({

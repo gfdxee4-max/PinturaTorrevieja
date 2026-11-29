@@ -22,6 +22,7 @@ import { bodyPanelCopy } from "@/config/body-panel-locales";
 import { panelTopics } from "@/config/body-panel-locales/types";
 import { brandDirectoryPaths } from "@/config/brand-directory";
 import { multibrandCopy } from "@/config/multibrand-i18n";
+import { informationPaths } from "@/config/information-paths";
 import { cityKeys, cityServicePaths, cityServiceLinks, type CityKey } from "@/config/city-service-paths";
 
 function connectCityPages(page:ArchitecturePage):ArchitecturePage {
@@ -471,6 +472,10 @@ export function getArchitectureHubPath(locale: ArchitectureHubLocale, kind: Arch
 
 export function getLocalizedArchitectureHubHref(locale: Locale, href: string) {
   if (!isArchitectureHubLocale(locale) || locale === "es") return href;
+  if (href === "/contacto") return informationPaths.contact[locale];
+  if (href === "/sobre-nosotros") return informationPaths.about[locale];
+  if (href === "/faq") return informationPaths.faq[locale];
+  if (href === "/marcas") return brandDirectoryPaths[locale];
   if (href === "/servicios") return getArchitectureHubPath(locale, "services");
   if (href === "/ciudades") return getArchitectureHubPath(locale, "cities");
   return href;
@@ -490,9 +495,9 @@ export function getArchitectureHubNavItems(locale: ArchitectureHubLocale) {
   return [
     ...items,
     { href: getProjectsPath(locale), label: copy.works },
-    { href: `/${locale}#faq`, label: copy.faq },
-    { href: `/${locale}#booking`, label: copy.contact },
-    { href: "/sobre-nosotros", label: copy.about },
+    { href: informationPaths.faq[locale], label: copy.faq },
+    { href: informationPaths.contact[locale], label: copy.contact },
+    { href: informationPaths.about[locale], label: copy.about },
   ];
 }
 

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { BrandDirectorySection } from "@/components/sections/brand-directory-section";
 import { CityServiceSection } from "@/components/sections/city-service-section";
 import { ServiceAreaSection } from "@/components/sections/service-area-section";
+import { WorkshopProjectsSection } from "@/components/sections/workshop-projects-section";
+import { informationPaths } from "@/config/information-paths";
 import {
   ArrowLeft,
   ArrowRight,
@@ -37,12 +39,12 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
   const requestedLocale = page.locale ?? "es";
   const locale = isArchitectureHubLocale(requestedLocale) ? requestedLocale : "es";
   const ui = architectureHubUi[locale];
-  const compactNavigation = page.coverageAreas || page.serviceTopic || page.brandDirectory;
-  const compactHeading = page.serviceTopic || page.brandDirectory;
+  const compactNavigation = page.coverageAreas || page.serviceTopic || page.brandDirectory || page.informationKind;
+  const compactHeading = page.serviceTopic || page.brandDirectory || page.informationKind;
   const navItems = getArchitectureHubNavItems(locale).filter((item) => !compactNavigation || item.href !== "/sobre-nosotros");
   const homeHref = locale === "es" ? "/es" : `/${locale}`;
   const servicesHref = getArchitectureHubPath(locale, "services");
-  const contactHref = locale === "es" ? "/contacto" : `/${locale}#booking`;
+  const contactHref = informationPaths.contact[locale];
 
   return (
     <>
@@ -95,7 +97,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
         </Container>
       </header>
 
-      <main className={`bg-black text-white${page.brandDirectory || page.serviceTopic || page.coverageAreas || page.alternatePaths?.es === "/servicios/bancada-carroceria" || (page.hubKind === "services" && !["es", "en", "ru", "uk", "de", "pl"].includes(locale)) ? " [overflow-wrap:anywhere]" : ""}`}>
+      <main className={`bg-black text-white${page.informationKind || page.brandDirectory || page.serviceTopic || page.coverageAreas || page.alternatePaths?.es === "/servicios/bancada-carroceria" || (page.hubKind === "services" && !["es", "en", "ru", "uk", "de", "pl"].includes(locale)) ? " [overflow-wrap:anywhere]" : ""}`}>
         <section className="relative overflow-hidden border-b border-white/10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_20%,rgba(229,9,20,0.2),transparent_28%),linear-gradient(90deg,#000_0%,rgba(0,0,0,0.94)_42%,rgba(0,0,0,0.5)_100%)]" />
           <Container className="relative grid min-h-[34rem] items-center gap-8 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:py-20">
@@ -114,7 +116,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className={`inline-flex h-14 items-center justify-center gap-3 rounded bg-redline px-6 text-sm font-black uppercase tracking-[0.06em] text-white shadow-red transition hover:-translate-y-0.5 hover:bg-[#ff101b]${page.serviceTopic ? " sm:col-span-2" : ""}`}
+                  className={`inline-flex ${page.informationKind ? "min-h-14 py-3 text-center sm:col-span-2" : "h-14"} items-center justify-center gap-3 rounded bg-redline px-6 text-sm font-black uppercase tracking-[0.06em] text-white shadow-red transition hover:-translate-y-0.5 hover:bg-[#ff101b]${page.serviceTopic ? " sm:col-span-2" : ""}`}
                 >
                   <MessageCircle className="size-5" aria-hidden="true" />
                   {page.cta}
@@ -217,6 +219,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
         </section>
 
         {page.cityKey ? <CityServiceSection locale={locale} city={page.cityKey} /> : null}
+        {page.informationKind === "about" ? <WorkshopProjectsSection locale={locale} /> : null}
         {page.brandDirectory ? <BrandDirectorySection locale={locale} /> : null}
         {page.links.length > 5 ? (
           <section className="border-b border-white/10 py-12 sm:py-16">
@@ -303,9 +306,9 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
       <footer className="border-t border-white/10 bg-black py-8">
         <Container className="flex flex-col gap-4 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <BrandLogo href={homeHref} className="h-[4rem] w-[12rem]" />
-          <Link href={contactHref} className="font-bold text-white/70 transition hover:text-white">
-            {ui.contact}
-          </Link>
+          <nav aria-label={ui.navigation} className="flex flex-wrap gap-x-6 gap-y-3">
+            {[{href:informationPaths.about[locale],label:ui.about},{href:informationPaths.faq[locale],label:ui.faq},{href:contactHref,label:ui.contact}].map(item=><Link key={item.href} href={item.href} className="font-bold text-white/70 transition hover:text-white">{item.label}</Link>)}
+          </nav>
         </Container>
       </footer>
 

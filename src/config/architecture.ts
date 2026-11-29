@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { CityKey } from "@/config/city-service-paths";
+import type { InformationKind } from "@/config/information-paths";
 import type { ServiceAreaContent } from "@/config/geo-coverage";
 import { addArchitectureMoneyCoverage } from "@/config/money-service-coverage";
 import { addPaintFinishingCoverage } from "@/config/paint-finishing-coverage";
@@ -34,6 +35,7 @@ export type ArchitectureSection = {
 };
 
 export type ArchitecturePage = {
+  informationKind?: InformationKind;
   cityKey?: CityKey;
   serviceAreaName?: string;
   brandDirectory?: boolean;
@@ -870,7 +872,7 @@ export function getArchitectureStructuredData(page: ArchitecturePage) {
   const serviceId = `${url}#service`;
   const graph: Record<string, unknown>[] = [
     {
-      "@type": page.coverageAreas || page.brandDirectory ? "CollectionPage" : "WebPage",
+      "@type": page.informationKind === "contact" ? "ContactPage" : page.informationKind === "about" ? "AboutPage" : page.coverageAreas || page.brandDirectory ? "CollectionPage" : "WebPage",
       spatialCoverage: page.coverageAreas?.map((name) => ({ "@type": "Place", name })),
       "@id": pageId,
       url,
