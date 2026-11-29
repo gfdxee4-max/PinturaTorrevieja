@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BrandDirectorySection } from "@/components/sections/brand-directory-section";
 import { CityServiceSection } from "@/components/sections/city-service-section";
+import { TerritoryDirectorySection } from "@/components/sections/territory-directory-section";
 import { ServiceAreaSection } from "@/components/sections/service-area-section";
 import { WorkshopProjectsSection } from "@/components/sections/workshop-projects-section";
 import { informationPaths } from "@/config/information-paths";
@@ -242,6 +243,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
           </Container>
         </section>
 
+        {(page.hubKind === "cities" || page.cityKey) && <TerritoryDirectorySection locale={locale} city={page.cityKey} />}
         {page.cityKey ? <CityServiceSection locale={locale} city={page.cityKey} /> : null}
         {page.informationKind === "about" ? <WorkshopProjectsSection locale={locale} /> : null}
         {page.brandDirectory ? <BrandDirectorySection locale={locale} /> : null}
