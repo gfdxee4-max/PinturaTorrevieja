@@ -82,7 +82,7 @@ export function HeroSection({ dictionary, whatsappUrl }: HeroSectionProps) {
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.08)_0%,transparent_62%,#050505_100%)]" />
 
       <Container className="relative z-10 flex min-h-[calc(100svh-5.25rem)] flex-col justify-center pb-8 pt-12 lg:min-h-[calc(100svh-6.5rem)] lg:pb-10 lg:pt-16">
-        <div className="fade-up max-w-[58rem] lg:w-[62%]">
+        <div className="max-w-[58rem] lg:w-[62%]">
           <h1 className="silver-text text-[clamp(1.6rem,7.4vw,1.9rem)] font-extrabold uppercase leading-[1.02] tracking-normal drop-shadow-[0_4px_18px_rgba(0,0,0,0.8)] sm:text-[clamp(2.2rem,4.4vw,4.35rem)]">
             <span className="block [overflow-wrap:anywhere]">{content.headline[0]}</span>
             {" "}

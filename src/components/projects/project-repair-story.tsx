@@ -23,7 +23,7 @@ export function ProjectRepairStory({ project, locale, whatsappUrl, relatedLinks 
               beforeLabel={copy.before} afterLabel={copy.after}
               ariaLabel={`${project.title[locale]} — ${copy.before} / ${copy.after}`}
               aspectClassName="aspect-[3/4]" beforeImageClassName="object-contain" afterImageClassName="object-contain"
-              imageQuality={project.imageQuality ?? 90} sizes="(min-width: 832px) 768px, calc(100vw - 2.5rem)" priority
+              imageQuality={project.imageQuality ?? 90} sizes="(min-width: 864px) 768px, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
             />
           </div>
           <div className="space-y-4 text-base leading-8 text-white/70" data-project-description>

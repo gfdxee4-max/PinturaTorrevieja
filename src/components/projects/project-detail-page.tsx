@@ -128,8 +128,9 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
                 beforeObjectPosition={project.beforeObjectPosition ?? "50% 50%"}
                 afterObjectPosition={project.afterObjectPosition ?? "50% 50%"}
                 imageQuality={project.imageQuality ?? 90}
-                sizes="(min-width: 1800px) 1728px, (min-width: 768px) calc(100vw - 4rem), calc(100vw - 2rem)"
-                priority
+                sizes={project.comparisons?.length || project.gallery?.length
+                  ? "(min-width: 864px) 768px, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
+                  : "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"}
               />
             </div>}
             {project.mediaKind !== "gallery" && project.gallery?.length ? (
