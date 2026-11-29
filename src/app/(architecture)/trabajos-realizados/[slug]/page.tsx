@@ -16,7 +16,13 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
   const project = getProject((await params).slug);
-  return project ? getProjectMetadata(project, "es") : {};
+  if (!project) return {};
+  const metadata = getProjectMetadata(project, "es");
+  if (project.slug === "restauracion-carroceria-danos-graves-torrevieja") {
+    metadata.title = "Restauración de carrocería en Torrevieja: antes y después";
+    metadata.description = "Fotos reales de la restauración de carrocería en PaintLab Torrevieja: antes y después de reparar y pintar la aleta trasera derecha, el capó y el techo.";
+  }
+  return metadata;
 }
 
 export default async function SpanishProjectPage({ params }: ProjectPageProps) {

@@ -37,7 +37,15 @@ export async function generateMetadata({ params }: ServiceRouteProps): Promise<M
   if (information) return getArchitectureMetadata(information);
   const page = lang === "es" ? undefined : getLocalizedServicePage(lang, serviceSlug);
 
-  if (page) return getLocalizedServiceMetadata(page);
+  if (page) {
+    const metadata = getLocalizedServiceMetadata(page);
+    if (lang === "de" && serviceSlug === "autolackierung-torrevieja") {
+      metadata.description = "Lackierung einzelner Karosserieteile oder des ganzen Autos in Torrevieja. Senden Sie Fotos per WhatsApp für eine erste Einschätzung.";
+    } else if (lang === "en" && serviceSlug === "car-body-repair-torrevieja") {
+      metadata.description = "We repair dents, damaged panels and collision damage in Torrevieja. Send photos via WhatsApp for an initial assessment before booking an inspection.";
+    }
+    return metadata;
+  }
   const frame = lang === "es" ? undefined : getBodyPanelPage(`/${lang}/${serviceSlug}`) ?? getFrameStraighteningPage(lang, serviceSlug);
   return frame ? getArchitectureMetadata(frame) : {};
 }

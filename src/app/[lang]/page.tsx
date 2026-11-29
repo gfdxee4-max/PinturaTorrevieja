@@ -27,7 +27,11 @@ export async function generateMetadata({
     return {};
   }
 
-  return getPageMetadata(lang);
+  const metadata = getPageMetadata(lang);
+  if (lang === "es") {
+    metadata.description = "Taller de chapa y pintura en Torrevieja. Reparamos golpes y pintamos el coche entero o por piezas. Envía fotos por WhatsApp para una primera valoración.";
+  }
+  return metadata;
 }
 
 export default async function LocalizedPage({ params }: LocalizedPageProps) {
