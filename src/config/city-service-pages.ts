@@ -60,6 +60,21 @@ export function getCityServicePage(locale: Locale, city: CityKey): ArchitectureP
   };
   const priority=city==="alicante"?[frameStraighteningPaths[locale],serviceTranslationPaths.fullPaint[locale],bodyPanelPaths.quarter[locale]]:city==="elche"?[frameStraighteningPaths[locale],bodyPanelPaths.metal[locale],bodyPanelPaths.sills[locale]]:city==="guardamar-del-segura"?[bodyPanelPaths.metal[locale],bodyPanelPaths.underbody[locale],serviceTranslationPaths.body[locale]]:city==="ciudad-quesada"?[serviceTranslationPaths.fullPaint[locale],serviceTranslationPaths.polish[locale],serviceTranslationPaths.headlights[locale]]:city==="la-mata"?[serviceTranslationPaths.door[locale],serviceTranslationPaths.scratches[locale],bodyPanelPaths.underbody[locale]]:[serviceTranslationPaths.bumper[locale],serviceTranslationPaths.door[locale],serviceTranslationPaths.wing[locale]];
   const services=getCityServiceLinks(locale);
+  const insuranceHref = localizedServicePages.find(page => page.locale === locale && page.key === "insurance");
+  if (!insuranceHref) throw new Error(`Missing insurance page for ${locale}`);
+  const citySectionTargets = city === "alicante" ? [
+    [frameStraighteningPaths[locale], getLocalizedServicePath(insuranceHref)],
+    [serviceTranslationPaths.body[locale], bodyPanelPaths.metal[locale]],
+    [serviceTranslationPaths.fullPaint[locale]],
+  ] : city === "elche" ? [
+    [frameStraighteningPaths[locale], getLocalizedServicePath(insuranceHref)],
+    [bodyPanelPaths.metal[locale]],
+    [bodyPanelPaths.quarter[locale], bodyPanelPaths.sills[locale]],
+    [serviceTranslationPaths.paint[locale], serviceTranslationPaths.fullPaint[locale]],
+  ] : [];
+  for (const [index, targets] of citySectionTargets.entries()) {
+    profiles[city][index].links = services.filter(link => targets.includes(link.href));
+  }
   const profileFaq=city==="alicante"?{question:f.questions[1],answer:s.frame[3]}:city==="elche"?{question:p.replacementQuestion,answer:p.replacement}:city==="guardamar-del-segura"?{question:p.protectionQuestion,answer:p.protection}:city==="ciudad-quesada"?{question:m.paint[2],answer:m.paint[3]}:city==="la-mata"?{question:p.topics.sills.question,answer:p.topics.sills.answer}:{question:m.bumper[2],answer:m.bumper[3]};
   const cost=city==="alicante"||city==="elche"?f.cost:locale==="es"?"El presupuesto depende de las piezas afectadas, la profundidad del daño, el estado del metal y del recubrimiento, la preparación y el acabado acordado. Las fotografías sirven para orientar; el alcance y el precio definitivos se confirman tras inspeccionar el coche.":serviceTranslationCopy[locale].cost;
   return {

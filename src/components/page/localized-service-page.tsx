@@ -25,6 +25,8 @@ import { getProjectsNewestFirst } from "@/data/projects";
 import { getLocalizedServiceStructuredData } from "@/lib/localized-service-seo";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 import { getServiceLanguagePaths } from "@/lib/service-language-paths";
+import { getServiceConnections, projectLinks } from "@/config/thematic-links";
+import { ThematicLinks } from "@/components/ui/thematic-links";
 
 type LocalizedServicePageProps = {
   page: LocalizedServicePageData;
@@ -45,7 +47,11 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
   const currentPath = getLocalizedServicePath(page);
   const languagePaths = getServiceLanguagePaths(currentPath);
   const whatsappUrl = createWhatsAppUrl(page.whatsapp);
-  const featuredProjects = getProjectsNewestFirst().slice(0, 2);
+  const connections = getServiceConnections(page.locale, currentPath);
+  const matchedProjects = getProjectsNewestFirst(connections?.projects ?? []);
+  const featuredProjects = page.showProjects === false ? [] : matchedProjects.slice(0, 2);
+  const contextualLinks = [...(connections?.services ?? []), ...(connections?.areas ?? []), ...(connections?.areas.length ? [connections.directory] : []), ...projectLinks(page.locale, matchedProjects.slice(featuredProjects.length))]
+    .filter(link => !page.relatedLinks.some(existing => existing.href === link.href));
 
   return (
     <>
@@ -261,7 +267,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
               </Link>
             </div>
 
-            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            {featuredProjects.length ? <div className="mt-8 grid gap-6 lg:grid-cols-2">
               {featuredProjects.map((project) => (
                 <article
                   key={project.slug}
@@ -296,7 +302,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
                   </div>
                 </article>
               ))}
-            </div>
+            </div> : null}
           </Container>
           </section>
         )}
@@ -389,6 +395,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
             </div>
           </Container>
         </section>
+        {contextualLinks.length ? <section className="border-t border-white/10 py-8"><Container><h2 className="text-xl font-semibold">{ui.relatedTitle}</h2><ThematicLinks links={contextualLinks} /></Container></section> : null}
       </main>
 
       <Footer dictionary={dictionary} locale={page.locale} whatsappUrl={whatsappUrl} />

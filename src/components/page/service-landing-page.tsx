@@ -5,6 +5,8 @@ import { bodyPanelRelatedLinks } from "@/config/body-panel-related";
 import { findServiceTranslationGroup } from "@/config/service-translation-paths";
 import { ArrowLeft, ArrowRight, Check, MessageCircle, Phone } from "lucide-react";
 import { Container } from "@/components/ui/container";
+import { getServiceConnections, projectLinks } from "@/config/thematic-links";
+import { ThematicLinks } from "@/components/ui/thematic-links";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
 import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
@@ -387,6 +389,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
             </div>
           </Container>
         </section>
+        <Container className="pb-8"><ThematicLinks links={projectLinks("es", getServiceConnections("es", `/${page.slug}`)?.projects ?? [])} /></Container>
       </main>
 
       <FloatingWhatsApp whatsappUrl={whatsappUrl} />

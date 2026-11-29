@@ -17,6 +17,8 @@ import { getFrameStraighteningPath } from "@/config/frame-straightening-paths";
 import { structuralServiceCopy } from "@/config/structural-service-copy";
 import { getTranslatedServiceHref } from "@/config/service-translation-paths";
 import { getLocalizedServicePath, localizedServicePages } from "@/config/localized-service-pages";
+import { getProjectServiceLinks } from "@/config/thematic-links";
+import { ThematicLinks } from "@/components/ui/thematic-links";
 
 type ProjectDetailPageProps = {
   locale: Locale;
@@ -47,6 +49,8 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
     relatedLinks.push({ href: getLocalizedServicePath(wingService), label: wingService.h1 });
   }
   const story = project.detailLayout === "story";
+  const serviceLinks = getProjectServiceLinks(locale, project.slug).filter(link =>
+    !(story || project.relatedServicesTitle?.[locale]) || !relatedLinks.some(existing => existing.href === link.href));
   const breadcrumbs = (
     <nav className={`${story ? "mb-5" : "mt-9"} flex flex-wrap items-center gap-2 text-xs font-semibold text-white/55`} aria-label="Breadcrumb">
       <Link href={`/${locale}`} className="transition hover:text-white">{copy.home}</Link>
@@ -274,6 +278,7 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
             </Link>
           </Container>
         </section>}
+        {serviceLinks.length ? <section className="border-t border-white/10 py-8"><Container><h2 className="text-xl font-semibold">{copy.services}</h2><ThematicLinks links={serviceLinks} /></Container></section> : null}
       </main>
       <Footer dictionary={dictionary} locale={locale} whatsappUrl={whatsappUrl} />
       <FloatingWhatsApp whatsappUrl={whatsappUrl} locale={locale} />

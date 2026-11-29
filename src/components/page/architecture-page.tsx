@@ -4,6 +4,9 @@ import { CityServiceSection } from "@/components/sections/city-service-section";
 import { ServiceAreaSection } from "@/components/sections/service-area-section";
 import { WorkshopProjectsSection } from "@/components/sections/workshop-projects-section";
 import { informationPaths } from "@/config/information-paths";
+import { getProjectPath } from "@/config/projects-i18n";
+import { getServiceConnections, getThematicServiceLinks } from "@/config/thematic-links";
+import { ThematicLinks } from "@/components/ui/thematic-links";
 import {
   ArrowLeft,
   ArrowRight,
@@ -45,6 +48,17 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
   const homeHref = locale === "es" ? "/es" : `/${locale}`;
   const servicesHref = getArchitectureHubPath(locale, "services");
   const contactHref = informationPaths.contact[locale];
+  const connections = getServiceConnections(locale, page.path);
+  const existingLinks = new Set([...page.links, ...page.sections.flatMap(section => section.links ?? [])].map(link => link.href));
+  const contextualLinks = [
+    ...(connections?.services ?? []), ...(connections?.areas ?? []), ...(connections?.areas.length ? [connections.directory] : []),
+    ...(connections?.projects ?? []).map(project => ({ href: getProjectPath(locale, project.slug), label: project.headline[locale] })),
+  ].filter(link => !existingLinks.has(link.href));
+  const infoFaqLinks = new Map([
+    [0, getThematicServiceLinks(locale, ["body"])], [2, getThematicServiceLinks(locale, ["frame"])],
+    [3, [{ href: contactHref, label: ui.contact }]], [10, getThematicServiceLinks(locale, ["fullPaint"])],
+    [11, getThematicServiceLinks(locale, ["metal"])], [12, getThematicServiceLinks(locale, ["underbody"])],
+  ]);
 
   return (
     <>
@@ -263,7 +277,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                 </h2>
               </div>
               <div className="mt-8 grid gap-3 md:grid-cols-2">
-                {page.faq.map((item) => (
+                {page.faq.map((item, index) => (
                   <article
                     key={item.question}
                     className="rounded border border-white/12 bg-white/[0.035] p-5"
@@ -273,6 +287,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                       {item.question}
                     </h3>
                     <p className="mt-3 text-sm leading-6 text-white/68">{item.answer}</p>
+                    {page.informationKind === "faq" ? <ThematicLinks links={infoFaqLinks.get(index) ?? []} /> : null}
                   </article>
                 ))}
               </div>
@@ -280,6 +295,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
           </section>
         ) : null}
 
+        {contextualLinks.length ? <section className="border-b border-white/10 py-8"><Container><h2 className="text-xl font-semibold">{ui.relatedPages}</h2><ThematicLinks links={contextualLinks} /></Container></section> : null}
         <section className="py-12 sm:py-16">
           <Container>
             <div className="rounded border border-white/12 bg-[linear-gradient(135deg,rgba(255,255,255,0.07),rgba(255,255,255,0.018))] p-7 sm:p-9">
