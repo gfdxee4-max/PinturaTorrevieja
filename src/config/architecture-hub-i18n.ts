@@ -20,6 +20,8 @@ import { getNewGeographicHubPage } from "@/config/geographic-hub-pages";
 import { bodyPanelPaths } from "@/config/body-panel-paths";
 import { bodyPanelCopy } from "@/config/body-panel-locales";
 import { panelTopics } from "@/config/body-panel-locales/types";
+import { brandDirectoryPaths } from "@/config/brand-directory";
+import { multibrandCopy } from "@/config/multibrand-i18n";
 
 function addTranslatedServiceLinks(page: ArchitecturePage): ArchitecturePage {
   if (page.hubKind !== "services") return page;
@@ -36,7 +38,7 @@ function addTranslatedServiceLinks(page: ArchitecturePage): ArchitecturePage {
     href: bodyPanelPaths[topic][locale],
     label: topic === "metal" ? copy.names[0] : topic === "underbody" ? copy.names[1] : copy.topics[topic].name,
   })).filter(link => !page.links.some(old => old.href === link.href));
-  return { ...page, links: [...page.links, ...additions, ...spanishPanels, ...panelLinks] };
+  return { ...page, links: [...page.links, ...additions, ...spanishPanels, ...panelLinks, {href:brandDirectoryPaths[locale],label:multibrandCopy[locale].heading}] };
 }
 
 export const architectureHubLocales = locales;

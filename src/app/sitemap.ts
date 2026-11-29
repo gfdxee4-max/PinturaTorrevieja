@@ -22,6 +22,7 @@ import { getServiceLanguagePaths } from "@/lib/service-language-paths";
 import { findServiceTranslationGroup } from "@/config/service-translation-paths";
 import { citiesHubPaths, newCityHubLocales } from "@/config/geography-paths";
 import { bodyPanelPaths } from "@/config/body-panel-paths";
+import { brandDirectoryPaths } from "@/config/brand-directory";
 
 function serviceAlternates(path: string) {
   if (!findServiceTranslationGroup(path)) return {};
@@ -156,6 +157,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   return [
+    ...Object.values(brandDirectoryPaths).map(path => ({url:getAbsoluteUrl(path),alternates:{languages:{...Object.fromEntries(Object.entries(brandDirectoryPaths).map(([l,p])=>[l,getAbsoluteUrl(p)])),"x-default":getAbsoluteUrl(brandDirectoryPaths.es)}}})),
     ...Object.values(bodyPanelPaths).flatMap(paths => Object.values(paths).map(path => ({
       url: getAbsoluteUrl(path), alternates: { languages: {
         ...Object.fromEntries(Object.entries(paths).map(([locale, href]) => [locale, getAbsoluteUrl(href)])),

@@ -33,6 +33,7 @@ export type ArchitectureSection = {
 };
 
 export type ArchitecturePage = {
+  brandDirectory?: boolean;
   serviceTopic?: boolean;
   coverageAreas?: readonly string[];
   serviceArea?: ServiceAreaContent;
@@ -866,7 +867,7 @@ export function getArchitectureStructuredData(page: ArchitecturePage) {
   const serviceId = `${url}#service`;
   const graph: Record<string, unknown>[] = [
     {
-      "@type": page.coverageAreas ? "CollectionPage" : "WebPage",
+      "@type": page.coverageAreas || page.brandDirectory ? "CollectionPage" : "WebPage",
       spatialCoverage: page.coverageAreas?.map((name) => ({ "@type": "Place", name })),
       "@id": pageId,
       url,

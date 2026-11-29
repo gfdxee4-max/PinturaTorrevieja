@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandDirectorySection } from "@/components/sections/brand-directory-section";
 import { ServiceAreaSection } from "@/components/sections/service-area-section";
 import {
   ArrowLeft,
@@ -35,7 +36,8 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
   const requestedLocale = page.locale ?? "es";
   const locale = isArchitectureHubLocale(requestedLocale) ? requestedLocale : "es";
   const ui = architectureHubUi[locale];
-  const compactNavigation = page.coverageAreas || page.serviceTopic;
+  const compactNavigation = page.coverageAreas || page.serviceTopic || page.brandDirectory;
+  const compactHeading = page.serviceTopic || page.brandDirectory;
   const navItems = getArchitectureHubNavItems(locale).filter((item) => !compactNavigation || item.href !== "/sobre-nosotros");
   const homeHref = locale === "es" ? "/es" : `/${locale}`;
   const servicesHref = getArchitectureHubPath(locale, "services");
@@ -92,7 +94,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
         </Container>
       </header>
 
-      <main className={`bg-black text-white${page.serviceTopic || page.coverageAreas || page.alternatePaths?.es === "/servicios/bancada-carroceria" || (page.hubKind === "services" && !["es", "en", "ru", "uk", "de", "pl"].includes(locale)) ? " [overflow-wrap:anywhere]" : ""}`}>
+      <main className={`bg-black text-white${page.brandDirectory || page.serviceTopic || page.coverageAreas || page.alternatePaths?.es === "/servicios/bancada-carroceria" || (page.hubKind === "services" && !["es", "en", "ru", "uk", "de", "pl"].includes(locale)) ? " [overflow-wrap:anywhere]" : ""}`}>
         <section className="relative overflow-hidden border-b border-white/10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_20%,rgba(229,9,20,0.2),transparent_28%),linear-gradient(90deg,#000_0%,rgba(0,0,0,0.94)_42%,rgba(0,0,0,0.5)_100%)]" />
           <Container className="relative grid min-h-[34rem] items-center gap-8 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:py-20">
@@ -100,13 +102,13 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
               <p className="text-xs font-black uppercase tracking-[0.22em] text-[#ff4d4d]">
                 {page.eyebrow}
               </p>
-              <h1 lang={page.serviceTopic ? locale : undefined} className={`silver-text mt-5 font-black uppercase tracking-normal ${page.serviceTopic ? "hyphens-auto text-3xl leading-[1.05] sm:text-4xl xl:text-5xl" : "text-[clamp(2.6rem,6.2vw,6rem)] leading-[0.92]"}`}>
+              <h1 lang={compactHeading ? locale : undefined} className={`silver-text mt-5 font-black uppercase tracking-normal ${compactHeading ? "hyphens-auto text-3xl leading-[1.05] sm:text-4xl xl:text-5xl" : "text-[clamp(2.6rem,6.2vw,6rem)] leading-[0.92]"}`}>
                 {page.h1}
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-8 text-white/76 sm:text-xl">
                 {page.lead}
               </p>
-              <div className={page.serviceTopic ? "mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2" : "mt-9 flex flex-col gap-3 sm:flex-row"}>
+              <div className={compactHeading ? "mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2" : "mt-9 flex flex-col gap-3 sm:flex-row"}>
                 <Link
                   href={whatsappUrl}
                   target="_blank"
@@ -213,6 +215,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
           </Container>
         </section>
 
+        {page.brandDirectory ? <BrandDirectorySection locale={locale} /> : null}
         {page.links.length > 5 ? (
           <section className="border-b border-white/10 py-12 sm:py-16">
             <Container>
