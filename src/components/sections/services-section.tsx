@@ -1,14 +1,20 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import type { Locale } from "@/config/i18n";
-import { getProjectsPath } from "@/config/projects-i18n";
-import { comparisonSectionTranslations, serviceSectionTranslations } from "@/config/service-section-i18n";
+import { getProjectPath, getProjectsPath, projectsTranslations } from "@/config/projects-i18n";
+import { comparisonSectionTranslations } from "@/config/service-section-i18n";
+import { getProjectsNewestFirst } from "@/data/projects";
+import { HomeProjectGalleryGrid } from "@/components/sections/home-project-gallery-grid";
+
+const gallery = getProjectsNewestFirst().slice(0, 10);
+const pairSizes = "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw";
+const singleSizes = "(min-width: 1280px) 314px, (min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw";
 
 export function ServicesSection({ locale }: { locale: Locale }) {
-  const copy = serviceSectionTranslations[locale];
+  const copy = projectsTranslations[locale];
   const comparison = comparisonSectionTranslations[locale];
   const projectsPath = getProjectsPath(locale);
 
@@ -27,31 +33,44 @@ export function ServicesSection({ locale }: { locale: Locale }) {
           </p>
         </header>
 
-        <BeforeAfterSlider
-          beforeImage="/images/services/tesla-before.webp"
-          afterImage="/images/services/tesla-after.webp"
-          beforeAlt={copy.beforeAlt}
-          afterAlt={copy.afterAlt}
-          initialPosition={50}
-          ariaLabel={copy.sliderLabel}
-          beforeLabel={comparison.beforeLabel}
-          afterLabel={comparison.afterLabel}
-          aspectClassName="aspect-[4/3] sm:aspect-video lg:aspect-[3/1]"
-          beforeImageClassName="-translate-x-[1.5%] scale-[1.04] object-cover object-[61%_50%] lg:object-[48%_50%]"
-          afterImageClassName="translate-x-[0.5%] scale-[1.01] object-cover object-[64%_50%] lg:object-[51%_50%]"
-          imageQuality={100}
-          sizes="(min-width: 1800px) calc(100vw - 3rem), (min-width: 768px) calc(100vw - 2.5rem), calc(100vw - 1.5rem)"
-          className="shadow-[0_22px_70px_rgba(0,0,0,0.58)]"
-        />
+        <HomeProjectGalleryGrid>
+          {gallery.map(project => {
+            const paired = "beforeImage" in project;
+            const caption = project.vehicle === "PaintLab" ? project.category[locale] : project.vehicle;
+            return (
+              <li key={project.slug} className="min-w-0">
+                <Link
+                  href={getProjectPath(locale, project.slug)}
+                  aria-label={project.headline[locale]}
+                  prefetch={false}
+                  className="group flex h-full flex-col overflow-hidden rounded-md border border-white/20 bg-white/[0.04] transition hover:border-redline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <div className={`grid aspect-[3/1] overflow-hidden bg-black sm:aspect-[5/2] ${paired ? "grid-cols-2" : "grid-cols-1"}`}>
+                    {paired ? (
+                      <div className="relative min-h-0 min-w-0 overflow-hidden border-r border-redline">
+                        <Image src={project.beforeImage} alt={project.altBefore[locale]} width={project.beforeImageWidth} height={project.beforeImageHeight} loading="lazy" sizes={pairSizes} className="h-full w-full object-cover" style={{ objectPosition: project.beforeObjectPosition }} />
+                        <span className="absolute bottom-1 left-1 max-w-[calc(100%-0.5rem)] rounded-sm bg-black/85 px-1.5 py-0.5 text-[0.625rem] font-semibold leading-tight text-white [overflow-wrap:anywhere]">{copy.before}</span>
+                      </div>
+                    ) : null}
+                    <div className="relative min-h-0 min-w-0 overflow-hidden">
+                      <Image src={project.afterImage} alt={project.altAfter[locale]} width={project.afterImageWidth} height={project.afterImageHeight} loading="lazy" sizes={paired ? pairSizes : singleSizes} className="h-full w-full object-cover" style={{ objectPosition: project.afterObjectPosition }} />
+                      <span className="absolute bottom-1 right-1 max-w-[calc(100%-0.5rem)] rounded-sm bg-black/85 px-1.5 py-0.5 text-[0.625rem] font-semibold leading-tight text-white [overflow-wrap:anywhere]">{copy.after}</span>
+                    </div>
+                  </div>
+                  <span className="flex flex-1 items-center justify-between gap-1.5 px-2.5 py-2 text-xs font-semibold leading-snug text-white group-hover:text-[#ff6262] [overflow-wrap:anywhere] sm:text-sm">
+                    {caption}
+                    <ArrowRight className="size-3.5 shrink-0 text-redline" aria-hidden="true" />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </HomeProjectGalleryGrid>
 
-        <div className="mx-auto mt-7 max-w-3xl text-center sm:mt-8">
-          <h3 className="text-[clamp(1.35rem,2.25vw,2rem)] font-semibold leading-tight text-white">
-            {comparison.projectTitle}
-          </h3>
-          <p className="mt-2 text-base text-white/58 sm:text-lg">Tesla Model 3</p>
+        <div className="mx-auto mt-6 max-w-3xl text-center">
           <Link
             href={projectsPath}
-            className="mx-auto mt-5 inline-flex min-h-14 w-full max-w-xl items-center justify-center gap-4 rounded-[7px] bg-redline px-6 text-sm font-semibold uppercase tracking-[0.04em] text-white transition hover:bg-[#ef0000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-redline focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:mt-6 sm:text-base"
+            className="mx-auto inline-flex min-h-12 w-full max-w-xl items-center justify-center gap-4 rounded-[7px] bg-redline px-4 py-2 text-sm font-semibold uppercase tracking-[0.04em] text-white transition hover:bg-[#ef0000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-redline focus-visible:ring-offset-2 focus-visible:ring-offset-black sm:text-base"
           >
             {comparison.viewAllLabel}
             <ArrowRight className="size-5 shrink-0" aria-hidden="true" />
