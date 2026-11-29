@@ -21,6 +21,7 @@ import { frameStraighteningPaths } from "@/config/frame-straightening-paths";
 import { getServiceLanguagePaths } from "@/lib/service-language-paths";
 import { findServiceTranslationGroup } from "@/config/service-translation-paths";
 import { citiesHubPaths, newCityHubLocales } from "@/config/geography-paths";
+import { bodyPanelPaths } from "@/config/body-panel-paths";
 
 function serviceAlternates(path: string) {
   if (!findServiceTranslationGroup(path)) return {};
@@ -155,6 +156,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   return [
+    ...Object.values(bodyPanelPaths).flatMap(paths => Object.values(paths).map(path => ({
+      url: getAbsoluteUrl(path), alternates: { languages: {
+        ...Object.fromEntries(Object.entries(paths).map(([locale, href]) => [locale, getAbsoluteUrl(href)])),
+        "x-default": getAbsoluteUrl(paths.es),
+      } },
+    }))),
     ...newCityHubLocales.map((locale) => ({ url: getAbsoluteUrl(citiesHubPaths[locale]), ...cityAlternates(citiesHubPaths[locale]) })),
     ...languagePages,
     ...newWheelHubLocales.map((locale) => ({ url: getAbsoluteUrl(getArchitectureHubPath(locale, "services")) })),

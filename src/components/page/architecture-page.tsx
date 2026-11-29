@@ -35,7 +35,8 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
   const requestedLocale = page.locale ?? "es";
   const locale = isArchitectureHubLocale(requestedLocale) ? requestedLocale : "es";
   const ui = architectureHubUi[locale];
-  const navItems = getArchitectureHubNavItems(locale).filter((item) => !page.coverageAreas || item.href !== "/sobre-nosotros");
+  const compactNavigation = page.coverageAreas || page.serviceTopic;
+  const navItems = getArchitectureHubNavItems(locale).filter((item) => !compactNavigation || item.href !== "/sobre-nosotros");
   const homeHref = locale === "es" ? "/es" : `/${locale}`;
   const servicesHref = getArchitectureHubPath(locale, "services");
   const contactHref = locale === "es" ? "/contacto" : `/${locale}#booking`;
@@ -50,7 +51,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
             className="h-[3.8rem] w-[11rem] max-[360px]:w-[8rem] sm:w-[13rem] xl:h-[4.25rem] xl:w-[13.5rem]"
           />
 
-          <nav className={`hidden min-w-0 items-center gap-4 xl:gap-6 ${page.coverageAreas ? "xl:flex" : "lg:flex"}`} aria-label={ui.navigation}>
+          <nav className={`hidden min-w-0 items-center gap-4 xl:gap-6 ${compactNavigation ? "xl:flex" : "lg:flex"}`} aria-label={ui.navigation}>
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -65,7 +66,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
           <div className="flex shrink-0 items-center gap-2">
             <LanguageSwitcher locale={locale} paths={{ ...getServiceLanguagePaths(page.path), ...page.alternatePaths, [locale]: page.path }} />
 
-            <details className={`group relative ${page.coverageAreas ? "xl:hidden" : "lg:hidden"}`}>
+            <details className={`group relative ${compactNavigation ? "xl:hidden" : "lg:hidden"}`}>
               <summary
                 className="flex size-11 cursor-pointer list-none items-center justify-center border border-white/20 bg-black/60 text-white outline-none transition hover:border-white/45 [&::-webkit-details-marker]:hidden"
                 aria-label={ui.menu}
@@ -91,7 +92,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
         </Container>
       </header>
 
-      <main className={`bg-black text-white${page.coverageAreas || page.alternatePaths?.es === "/servicios/bancada-carroceria" || (page.hubKind === "services" && !["es", "en", "ru", "uk", "de", "pl"].includes(locale)) ? " [overflow-wrap:anywhere]" : ""}`}>
+      <main className={`bg-black text-white${page.serviceTopic || page.coverageAreas || page.alternatePaths?.es === "/servicios/bancada-carroceria" || (page.hubKind === "services" && !["es", "en", "ru", "uk", "de", "pl"].includes(locale)) ? " [overflow-wrap:anywhere]" : ""}`}>
         <section className="relative overflow-hidden border-b border-white/10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_20%,rgba(229,9,20,0.2),transparent_28%),linear-gradient(90deg,#000_0%,rgba(0,0,0,0.94)_42%,rgba(0,0,0,0.5)_100%)]" />
           <Container className="relative grid min-h-[34rem] items-center gap-8 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:py-20">
@@ -99,18 +100,18 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
               <p className="text-xs font-black uppercase tracking-[0.22em] text-[#ff4d4d]">
                 {page.eyebrow}
               </p>
-              <h1 className="silver-text mt-5 text-[clamp(2.6rem,6.2vw,6rem)] font-black uppercase leading-[0.92] tracking-normal">
+              <h1 lang={page.serviceTopic ? locale : undefined} className={`silver-text mt-5 font-black uppercase tracking-normal ${page.serviceTopic ? "hyphens-auto text-3xl leading-[1.05] sm:text-4xl xl:text-5xl" : "text-[clamp(2.6rem,6.2vw,6rem)] leading-[0.92]"}`}>
                 {page.h1}
               </h1>
               <p className="mt-7 max-w-2xl text-lg leading-8 text-white/76 sm:text-xl">
                 {page.lead}
               </p>
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <div className={page.serviceTopic ? "mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2" : "mt-9 flex flex-col gap-3 sm:flex-row"}>
                 <Link
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex h-14 items-center justify-center gap-3 rounded bg-redline px-6 text-sm font-black uppercase tracking-[0.06em] text-white shadow-red transition hover:-translate-y-0.5 hover:bg-[#ff101b]"
+                  className={`inline-flex h-14 items-center justify-center gap-3 rounded bg-redline px-6 text-sm font-black uppercase tracking-[0.06em] text-white shadow-red transition hover:-translate-y-0.5 hover:bg-[#ff101b]${page.serviceTopic ? " sm:col-span-2" : ""}`}
                 >
                   <MessageCircle className="size-5" aria-hidden="true" />
                   {page.cta}

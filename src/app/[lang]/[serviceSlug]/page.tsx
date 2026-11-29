@@ -9,6 +9,7 @@ import { getLocalizedServiceMetadata } from "@/lib/localized-service-seo";
 import { ArchitecturePage } from "@/components/page/architecture-page";
 import { getArchitectureMetadata } from "@/config/architecture";
 import { frameStraighteningPages, getFrameStraighteningPage } from "@/config/frame-straightening-pages";
+import { bodyPanelPages, getBodyPanelPage } from "@/config/body-panel-pages";
 
 type ServiceRouteProps = {
   params: Promise<{
@@ -24,7 +25,8 @@ export function generateStaticParams() {
   return [...localizedServicePages.filter((page) => page.locale !== "es").map((page) => ({
     lang: page.locale,
     serviceSlug: page.slug,
-  })), ...frameStraighteningPages.filter(p => p.locale !== "es").map(p => ({ lang: p.locale!, serviceSlug: p.path.split("/").at(-1)! }))];
+  })), ...frameStraighteningPages.filter(p => p.locale !== "es").map(p => ({ lang: p.locale!, serviceSlug: p.path.split("/").at(-1)! })),
+  ...bodyPanelPages.filter(p => p.locale !== "es").map(p => ({ lang: p.locale!, serviceSlug: p.path.split("/").at(-1)! }))];
 }
 
 export async function generateMetadata({ params }: ServiceRouteProps): Promise<Metadata> {
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: ServiceRouteProps): Promise<M
   const page = lang === "es" ? undefined : getLocalizedServicePage(lang, serviceSlug);
 
   if (page) return getLocalizedServiceMetadata(page);
-  const frame = lang === "es" ? undefined : getFrameStraighteningPage(lang, serviceSlug);
+  const frame = lang === "es" ? undefined : getBodyPanelPage(`/${lang}/${serviceSlug}`) ?? getFrameStraighteningPage(lang, serviceSlug);
   return frame ? getArchitectureMetadata(frame) : {};
 }
 
@@ -41,7 +43,7 @@ export default async function LocalizedServiceRoute({ params }: ServiceRouteProp
   const page = lang === "es" ? undefined : getLocalizedServicePage(lang, serviceSlug);
 
   if (page) return <LocalizedServicePage page={page} />;
-  const frame = lang === "es" ? undefined : getFrameStraighteningPage(lang, serviceSlug);
+  const frame = lang === "es" ? undefined : getBodyPanelPage(`/${lang}/${serviceSlug}`) ?? getFrameStraighteningPage(lang, serviceSlug);
   if (frame) return <ArchitecturePage page={frame} />;
   notFound();
 }

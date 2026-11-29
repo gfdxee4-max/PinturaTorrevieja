@@ -6,6 +6,9 @@ import { polishServicePages } from "@/config/polish-service-pages";
 import { newWheelPages, newWheelServiceUi } from "@/config/wheel-locales";
 import { newInsurancePages } from "@/config/insurance-locales";
 import { getFrameStraighteningPath } from "@/config/frame-straightening-paths";
+import { bodyPanelRelatedLinks } from "@/config/body-panel-related";
+import { bodyElementScope } from "@/config/body-element-scope";
+import { bodyPanelCopy } from "@/config/body-panel-locales";
 import { structuralServiceCopy } from "@/config/structural-service-copy";
 import { translatedServicePages } from "@/config/translated-service-pages";
 import type { TranslatedServiceKey } from "@/config/service-translation-paths";
@@ -1560,10 +1563,13 @@ export function getLocalizedServicePage(locale: string, slug: string) {
   const enhanced = related && !covered.relatedLinks.some((link) => link.href === getLocalizedServicePath(related))
     ? { ...covered, relatedLinks: [...covered.relatedLinks, { href: getLocalizedServicePath(related), label: related.h1, text: related.description }] }
     : covered;
-  return ["body", "paint", "insurance"].includes(page.key) ? {
+  const result = ["body", "paint", "insurance"].includes(page.key) ? {
     ...enhanced,
     relatedLinks: [...enhanced.relatedLinks, { href: getFrameStraighteningPath(page.locale), label: structuralServiceCopy[page.locale].frame[0], text: structuralServiceCopy[page.locale].frame[3] }],
   } : enhanced;
+  const additions = bodyPanelRelatedLinks(page.locale, page.key).filter(link => !result.relatedLinks.some(old => old.href === link.href));
+  const extra = page.key === "body" || page.key === "paint" ? [{ heading: bodyPanelCopy[page.locale].inspection, paragraphs: [bodyElementScope[page.locale][page.key]] }] : [];
+  return { ...result, sections: [...result.sections, ...extra], relatedLinks: [...result.relatedLinks, ...additions] };
 }
 
 export function getLocalizedServiceAlternates(page: LocalizedServicePage) {

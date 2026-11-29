@@ -10,6 +10,9 @@ import { getAbsoluteUrl } from "@/lib/seo";
 import { getFrameStraighteningPath } from "@/config/frame-straightening-paths";
 import { findServiceTranslationGroup, serviceTranslationPaths } from "@/config/service-translation-paths";
 import { existingCityHubLocales } from "@/config/geography-paths";
+import { bodyPanelRelatedLinks } from "@/config/body-panel-related";
+import { bodyElementScope } from "@/config/body-element-scope";
+import { bodyPanelCopy } from "@/config/body-panel-locales";
 
 export type ArchitectureLink = {
   href: string;
@@ -30,6 +33,7 @@ export type ArchitectureSection = {
 };
 
 export type ArchitecturePage = {
+  serviceTopic?: boolean;
   coverageAreas?: readonly string[];
   serviceArea?: ServiceAreaContent;
   path: string;
@@ -790,7 +794,11 @@ export const oldToNewServiceUrlMap = [
 export function getArchitecturePage(path: string) {
   const page = architecturePages.find((page) => page.path === path);
   if (!page) return undefined;
-  const enhanced = addPaintFinishingCoverage(addArchitectureMoneyCoverage(page));
+  const covered = addPaintFinishingCoverage(addArchitectureMoneyCoverage(page));
+  const key = findServiceTranslationGroup(path);
+  const additions = key ? bodyPanelRelatedLinks("es", key).filter(link => !covered.links.some(old => old.href === link.href)) : [];
+  const extra = key === "body" || key === "paint" ? [{ heading: bodyPanelCopy.es.inspection, paragraphs: [bodyElementScope.es[key]] }] : [];
+  const enhanced = { ...covered, sections: [...covered.sections, ...extra], links: [...covered.links, ...additions] };
   return ["/servicios", "/servicios/reparacion-carroceria", "/servicios/pintura-coche", "/servicios/pintar-coche-completo", "/servicios/chapa-y-pintura"].includes(path)
     ? { ...enhanced, links: [...enhanced.links, { href: getFrameStraighteningPath("es"), label: "Bancada y enderezado de carrocería" }] }
     : enhanced;
@@ -854,7 +862,7 @@ export function getArchitectureStructuredData(page: ArchitecturePage) {
   const businessId = `${siteConfig.url}/#autobodyshop`;
   const websiteId = `${siteConfig.url}/#website`;
   const pageId = `${url}#webpage`;
-  const isServicePage = page.path.startsWith("/servicios/") || page.alternatePaths?.es === "/servicios/bancada-carroceria";
+  const isServicePage = page.serviceTopic || page.path.startsWith("/servicios/") || page.alternatePaths?.es === "/servicios/bancada-carroceria";
   const serviceId = `${url}#service`;
   const graph: Record<string, unknown>[] = [
     {

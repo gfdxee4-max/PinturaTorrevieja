@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { bodyPanelRelatedLinks } from "@/config/body-panel-related";
+import { findServiceTranslationGroup } from "@/config/service-translation-paths";
 import { ArrowLeft, ArrowRight, Check, MessageCircle, Phone } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { BrandLogo } from "@/components/ui/brand-logo";
@@ -318,7 +320,9 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
                   Enlaces utiles para comparar opciones.
                 </h2>
                 <div className="mt-6 grid gap-3">
-                  {page.relatedLinks.map((item) => (
+                  {[...page.relatedLinks, ...bodyPanelRelatedLinks("es", findServiceTranslationGroup(`/${page.slug}`) ?? "")
+                    .filter(link => !page.relatedLinks.some(old => `/${old.slug}` === link.href))
+                    .map(link => ({ slug: link.href.slice(1), label: link.label, text: link.text }))].map((item) => (
                     <Link
                       key={item.slug}
                       href={`/${item.slug}`}

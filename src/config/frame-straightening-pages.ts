@@ -12,6 +12,7 @@ import { getProjectPath, getProjectsPath } from "@/config/projects-i18n";
 import { projects } from "@/data/projects";
 import { projectsTranslations } from "@/config/projects-i18n";
 import { bodyWorkshopCommercialCopy } from "@/config/body-workshop-commercial-copy";
+import { bodyPanelRelatedLinks } from "@/config/body-panel-related";
 
 export function getFrameStraighteningPage(locale: string, slug: string): ArchitecturePage | undefined {
   if (!locales.includes(locale as Locale) || frameSlugs[locale as Locale] !== slug) return undefined;
@@ -43,7 +44,7 @@ export function getFrameStraighteningPage(locale: string, slug: string): Archite
       { heading: c.questions[6], paragraphs: [c.photos] },
       { heading: geoCoverageCopy[l].heading, paragraphs: [c.geo], links: [{ href: hub, label: geoCoverageCopy[l].links[0] }] },
     ],
-    links: [...links, { href: getProjectsPath(l), label: projectsTranslations[l].pageTitle }, ...projects.filter(p => p.slug === "restauracion-carroceria-danos-graves-torrevieja").map(p => ({ href: getProjectPath(l, p.slug), label: p.title[l] }))],
+    links: [...links, ...bodyPanelRelatedLinks(l, "frame"), { href: getProjectsPath(l), label: projectsTranslations[l].pageTitle }, ...projects.filter(p => p.slug === "restauracion-carroceria-danos-graves-torrevieja").map(p => ({ href: getProjectPath(l, p.slug), label: p.title[l] }))],
     faq: c.questions.map((question, i) => ({ question, answer: answers[i] })),
   };
 }

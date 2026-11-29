@@ -17,6 +17,9 @@ import { getLocalizedServicePath, localizedServicePages } from "@/config/localiz
 import { servicePages } from "@/config/service-pages";
 import { citiesHubPaths } from "@/config/geography-paths";
 import { getNewGeographicHubPage } from "@/config/geographic-hub-pages";
+import { bodyPanelPaths } from "@/config/body-panel-paths";
+import { bodyPanelCopy } from "@/config/body-panel-locales";
+import { panelTopics } from "@/config/body-panel-locales/types";
 
 function addTranslatedServiceLinks(page: ArchitecturePage): ArchitecturePage {
   if (page.hubKind !== "services") return page;
@@ -27,7 +30,13 @@ function addTranslatedServiceLinks(page: ArchitecturePage): ArchitecturePage {
     .filter((service) => ["pintura-puerta", "pintura-capo", "pintura-aleta"].includes(service.slug))
     .filter((service) => !page.links.some((link) => link.href === `/${service.slug}`))
     .map((service) => ({ href: `/${service.slug}`, label: service.h1, text: service.description })) : [];
-  return { ...page, links: [...page.links, ...additions, ...spanishPanels] };
+  const locale = page.locale!;
+  const copy = bodyPanelCopy[locale];
+  const panelLinks = panelTopics.map(topic => ({
+    href: bodyPanelPaths[topic][locale],
+    label: topic === "metal" ? copy.names[0] : topic === "underbody" ? copy.names[1] : copy.topics[topic].name,
+  })).filter(link => !page.links.some(old => old.href === link.href));
+  return { ...page, links: [...page.links, ...additions, ...spanishPanels, ...panelLinks] };
 }
 
 export const architectureHubLocales = locales;
