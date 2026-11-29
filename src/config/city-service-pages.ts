@@ -1,6 +1,7 @@
 import type { ArchitecturePage, ArchitectureSection } from "@/config/architecture";
 import { locales, type Locale } from "@/config/locales";
 import { cityKeys, cityNames, cityServicePaths, type CityKey } from "@/config/city-service-paths";
+import { coastalCityCopy } from "@/config/coastal-city-copy";
 import { cityServiceCopy } from "@/config/city-service-copy";
 import { moneyServiceCopy } from "@/config/money-service-copy";
 import { structuralServiceCopy } from "@/config/structural-service-copy";
@@ -44,13 +45,49 @@ export const cityProofSlugs: Record<CityKey,readonly string[]> = {
   "la-mata":["reparacion-pintura-puerta-nissan-torrevieja","tratamiento-anticorrosivo-proteccion-bajos-torrevieja"],
   alicante:["restauracion-carroceria-danos-graves-torrevieja","polnaya-pokraska-bmw-e46-cabriolet-torrevieja"],
   elche:["fiat-500-reparacion-puerta-aleta-estribo","restauracion-carroceria-danos-graves-torrevieja"],
+  "pilar-de-la-horadada":["reparacion-pintura-aleta-delantera-bmw-torrevieja","reparacion-pintura-puerta-nissan-torrevieja","reparacion-pintura-paragolpes-delantero-nissan-juke-torrevieja"],
+  "san-pedro-del-pinatar":["tratamiento-anticorrosivo-proteccion-bajos-torrevieja","restauracion-carroceria-danos-graves-torrevieja"],
 };
 
 export function getCityServicePage(locale: Locale, city: CityKey): ArchitecturePage {
   const copy=cityServiceCopy[locale], name=cityNames[city], fill=(s:string)=>s.replaceAll("{city}",name);
   const m=moneyServiceCopy[locale],s=structuralServiceCopy[locale],d=structuralRepairDetails[locale],f=frameCopy[locale],r=bodyRestorationCopy[locale],u=underbodyCopy[locale],p=bodyPanelCopy[locale],fin=paintFinishingCopy[locale],geo=geoCoverageCopy[locale];
   const section=(heading:string,...paragraphs:string[]):ArchitectureSection=>({heading,paragraphs});
-  const profiles:Record<CityKey,ArchitectureSection[]>={
+  if (city === "pilar-de-la-horadada" || city === "san-pedro-del-pinatar") {
+    const isPilar = city === "pilar-de-la-horadada";
+    const [heading, intro, question, answer] = coastalCityCopy[locale][isPilar ? 0 : 1];
+    const t = serviceTranslationPaths;
+    const services = getCityServiceLinks(locale);
+    const withLinks = (content: ArchitectureSection, ...targets: string[]): ArchitectureSection => ({
+      ...content, links: services.filter(({ href }) => targets.includes(href)),
+    });
+    const structural = withLinks(section(s.frame[0], s.frame[3], d.structure), frameStraighteningPaths[locale], t.body[locale]);
+    const profiles = isPilar ? [
+      withLinks(section(m.body[0], answer, d.panels), t.door[locale], t.wing[locale], t.bumper[locale]),
+      withLinks(section(m.paint[0], m.paint[1]), t.paint[locale], t.fullPaint[locale]),
+      structural,
+    ] : [
+      withLinks(section(s.welding[0], answer, s.welding[2], d.corrosion), bodyPanelPaths.metal[locale], bodyPanelPaths.sills[locale]),
+      withLinks(section(u.heading, ...u.paragraphs), bodyPanelPaths.underbody[locale]),
+      structural,
+      withLinks(section(m.paint[0], m.paint[1]), t.paint[locale]),
+    ];
+    return {
+      path: cityServicePaths[city][locale], locale, cityKey: city, serviceAreaName: name,
+      serviceTopic: true, alternatePaths: cityServicePaths[city],
+      title: `${heading} | PaintLab`, h1: heading, description: fill(intro),
+      eyebrow: "PaintLab Torrevieja", lead: fill(intro), cta: geo.links[6], whatsappMessage: fill(copy.message),
+      sections: [...profiles, section(copy.visit, fill(copy.answer), p.photos), section(geo.heading, geo.visit)],
+      links: [{ href: citiesHubPaths[locale], label: geo.links[5] }],
+      faq: [
+        { question, answer },
+        isPilar ? { question: m.paint[2], answer: m.paint[3] } : { question: p.replacementQuestion, answer: p.replacement },
+        { question: p.costQuestion, answer: locale === "es" ? f.cost : serviceTranslationCopy[locale].cost },
+        { question: fill(copy.question), answer: fill(copy.answer) },
+      ],
+    };
+  }
+  const profiles:Record<typeof city,ArchitectureSection[]>={
     alicante:[section(s.frame[0],s.frame[2],d.structure,f.process),section(m.body[0],d.panels),section(m.paint[0],m.paint[1])],
     elche:[section(s.frame[0],s.frame[3],d.structure),section(s.welding[0],s.welding[2],d.corrosion),section(p.topics.quarter.name,p.topics.quarter.repair,p.topics.sills.repair),section(m.paint[0],m.paint[1])],
     "orihuela-costa":[section(m.body[0],m.body[1]),section(m.bumper[0],m.bumper[1]),section(m.paint[0],m.paint[1],r.paint)],

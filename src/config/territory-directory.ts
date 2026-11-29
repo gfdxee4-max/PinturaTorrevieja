@@ -65,6 +65,8 @@ export const territoryDirectory: readonly Municipality[] = [
 const cityScope: Record<CityKey, { code: string; names?: readonly string[] }> = {
   alicante: { code: "03014" },
   elche: { code: "03065" },
+  "pilar-de-la-horadada": { code: "03902" },
+  "san-pedro-del-pinatar": { code: "30036" },
   "guardamar-del-segura": { code: "03076" },
   "orihuela-costa": { code: "03099", names: [
     "Urbanización Horizonte", "Urbanización la Florida", "Urbanización las Mimosas-La Chismosa",
@@ -82,5 +84,11 @@ export function getCityTerritories(city: CityKey) {
   const { code, names } = cityScope[city];
   const municipality = territoryDirectory.find(([id]) => id === code);
   if (!municipality) throw new Error(`Missing municipality: ${city}`);
-  return municipality[2].filter(([name]) => !names || names.includes(name));
+  const entries = municipality[2].filter(([name]) => !names || names.includes(name));
+  return city === "pilar-de-la-horadada" ? [
+    ...entries,
+    ["Torre de la Horadada", "settlement"],
+    ["Mil Palmeras", "settlement"],
+    ["Pinar de Campoverde", "settlement"],
+  ] as typeof entries : entries;
 }
