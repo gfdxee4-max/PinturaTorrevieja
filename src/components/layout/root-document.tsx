@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import { siteConfig } from "@/config/site";
+import { getCookieInterface } from "@/config/cookie-consent-copy";
+import { isSupportedLocale } from "@/config/locales";
+import { CookieConsent } from "@/components/layout/cookie-consent";
 import { getDefaultMetadata, getLocalBusinessStructuredData } from "@/lib/seo";
 import { leadAnalyticsScript } from "@/lib/lead-analytics";
 
-const googleAnalyticsId = "G-P54KMBNC0Z";
 const iconVersion = "20260715-210907";
 const defaultMetadata = getDefaultMetadata();
 const localBusinessStructuredData = getLocalBusinessStructuredData();
@@ -68,19 +69,8 @@ export function RootDocument({ lang, children }: RootDocumentProps) {
             __html: JSON.stringify(localBusinessStructuredData),
           }}
         />
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${googleAnalyticsId}');
-            ${leadAnalyticsScript}
-          `}
-        </Script>
+        {isSupportedLocale(lang) && <CookieConsent locale={lang} copy={getCookieInterface(lang)} />}
+        <script id="paintlab-lead-events" dangerouslySetInnerHTML={{ __html: leadAnalyticsScript }} />
       </body>
     </html>
   );

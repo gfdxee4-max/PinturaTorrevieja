@@ -4,15 +4,20 @@ export const leadAnalyticsScript = `
   (() => {
     const contactPaths = new Set(${JSON.stringify(Object.values(informationPaths.contact))});
     // One listener covers links rendered on the server and after client navigation.
-    document.addEventListener('click', (event) => {
+    function track(event) {
       const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+      if (!link || (event.type === 'auxclick' && event.button !== 1)) return;
+      const target = new URL(link.href);
+      const whatsapp = target.origin === 'https://wa.me' && target.pathname === '/34610960974';
+      // Prevent automatic listeners from reading the outbound URL; native navigation still runs.
+      if (whatsapp) event.stopImmediatePropagation();
+      if (!window.paintLabAnalyticsAllowed || typeof window.gtag !== 'function') return;
       const main = document.querySelector('main[data-lead-type]');
       const canonical = document.querySelector('link[rel=canonical]');
-      if (!link || !main || !canonical || typeof window.gtag !== 'function') return;
+      if (!main || !canonical) return;
 
       const page = new URL(canonical.href);
       if (page.origin !== 'https://www.pinturatorrevieja.com') return;
-      const target = new URL(link.href);
       const type = main.dataset.leadType;
       const params = {
         page_language: document.documentElement.lang.split('-')[0],
@@ -27,7 +32,7 @@ export const leadAnalyticsScript = `
       if (main.dataset.leadProject) params.project_id = main.dataset.leadProject;
 
       let name;
-      if (target.origin === 'https://wa.me' && target.pathname === '/34610960974') {
+      if (whatsapp) {
         name = 'whatsapp_click';
       } else if (target.protocol === 'tel:') {
         name = 'phone_click';
@@ -41,6 +46,8 @@ export const leadAnalyticsScript = `
         if (name) params.destination_path = target.pathname;
       }
       if (name) window.gtag('event', name, params);
-    }, true);
+    }
+    window.addEventListener('click', track, true);
+    window.addEventListener('auxclick', track, true);
   })();
 `;

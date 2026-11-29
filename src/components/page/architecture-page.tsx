@@ -34,6 +34,8 @@ import {
 import { siteConfig } from "@/config/site";
 import { dictionaries } from "@/config/i18n";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
+import { CookieSettingsButton } from "@/components/layout/cookie-consent";
+import { cookieConsentCopy } from "@/config/cookie-consent-copy";
 
 type ArchitecturePageProps = {
   page: ArchitecturePageData;
@@ -334,6 +336,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
           <nav aria-label={ui.navigation} className="flex flex-wrap gap-x-6 gap-y-3">
             {[{href:informationPaths.about[locale],label:ui.about},{href:informationPaths.faq[locale],label:ui.faq},{href:contactHref,label:ui.contact}].map(item=><Link key={item.href} href={item.href} className="font-bold text-white/70 transition hover:text-white">{item.label}</Link>)}
           </nav>
+          <CookieSettingsButton label={cookieConsentCopy[locale][0]} />
         </Container>
       </footer>
 

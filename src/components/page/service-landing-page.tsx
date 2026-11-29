@@ -15,6 +15,8 @@ import type { ServicePage } from "@/config/service-pages";
 import { siteConfig } from "@/config/site";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 import { getServiceLanguagePaths } from "@/lib/service-language-paths";
+import { CookieSettingsButton } from "@/components/layout/cookie-consent";
+import { cookieConsentCopy } from "@/config/cookie-consent-copy";
 
 type ServiceLandingPageProps = {
   page: ServicePage;
@@ -395,6 +397,9 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
         <Container className="pb-8"><ThematicLinks links={projectLinks("es", getServiceConnections("es", `/${page.slug}`)?.projects ?? [])} /></Container>
       </main>
 
+      <footer className="border-t border-white/10 bg-black py-3">
+        <Container><CookieSettingsButton label={cookieConsentCopy.es[0]} /></Container>
+      </footer>
       <FloatingWhatsApp whatsappUrl={whatsappUrl} />
       <script
         type="application/ld+json"

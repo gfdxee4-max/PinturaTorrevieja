@@ -7,6 +7,8 @@ import { getLocalizedArchitectureHubHref } from "@/config/architecture-hub-i18n"
 import type { Dictionary, Locale } from "@/config/i18n";
 import { interfaceTranslations } from "@/config/interface-i18n";
 import { getProjectsPath } from "@/config/projects-i18n";
+import { CookieSettingsButton } from "@/components/layout/cookie-consent";
+import { cookieConsentCopy } from "@/config/cookie-consent-copy";
 
 type FooterProps = {
   dictionary: Dictionary;
@@ -51,6 +53,7 @@ export function Footer({ dictionary, locale, whatsappUrl }: FooterProps) {
                 {ui.footerLinks[item.translationIndex]}
               </Link>
             ))}
+            <CookieSettingsButton label={cookieConsentCopy[locale][0]} />
           </nav>
           <Link
             href={whatsappUrl}
