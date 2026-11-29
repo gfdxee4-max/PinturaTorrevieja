@@ -56,7 +56,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
         languagePath={(targetLocale) => languagePaths[targetLocale]}
       />
 
-      <main className={`min-h-screen bg-[#050505] text-white${page.key === "wheels" || page.key === "insurance" ? " [overflow-wrap:anywhere]" : ""}`}>
+      <main className={`min-h-screen bg-[#050505] text-white${page.key === "wheels" || page.key === "insurance" || page.completeTranslation ? " [overflow-wrap:anywhere]" : ""}`}>
         <section className="relative isolate overflow-hidden border-b border-white/[0.09]">
           {page.heroImage ? (
             <Image
@@ -117,7 +117,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
           </Container>
         </section>
 
-        <section className="border-b border-white/[0.09] py-12 sm:py-16">
+        {page.benefits.length ? <section className="border-b border-white/[0.09] py-12 sm:py-16">
           <Container>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff4d4d]">
               {ui.benefitsEyebrow}
@@ -143,7 +143,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
               })}
             </div>
           </Container>
-        </section>
+        </section> : null}
 
         <section className="border-b border-white/[0.09] py-12 sm:py-16 lg:py-20">
           <Container>
@@ -303,7 +303,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
 
         <section className="border-b border-white/[0.09] py-12 sm:py-16">
           <Container>
-            <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <div className={`grid gap-10 lg:gap-16${page.faq.length ? " lg:grid-cols-2" : ""}`}>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff4d4d]">
                   {ui.relatedEyebrow}
@@ -337,7 +337,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
                 </nav>
               </div>
 
-              <div id="faq">
+              {page.faq.length ? <div id="faq">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff4d4d]">
                   FAQ
                 </p>
@@ -352,7 +352,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
                     </article>
                   ))}
                 </div>
-              </div>
+              </div> : null}
             </div>
           </Container>
         </section>

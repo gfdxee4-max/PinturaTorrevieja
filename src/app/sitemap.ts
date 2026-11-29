@@ -18,6 +18,17 @@ import { projects } from "@/data/projects";
 import { getArchitectureHubPath } from "@/config/architecture-hub-i18n";
 import { newWheelHubLocales } from "@/config/new-wheel-hubs";
 import { frameStraighteningPaths } from "@/config/frame-straightening-paths";
+import { getServiceLanguagePaths } from "@/lib/service-language-paths";
+import { findServiceTranslationGroup } from "@/config/service-translation-paths";
+
+function serviceAlternates(path: string) {
+  if (!findServiceTranslationGroup(path)) return {};
+  const paths = getServiceLanguagePaths(path);
+  return Object.keys(paths).length ? { alternates: { languages: {
+    ...Object.fromEntries(Object.entries(paths).map(([locale, href]) => [locale, getAbsoluteUrl(href!)])),
+    ...(paths.es ? { "x-default": getAbsoluteUrl(paths.es) } : {}),
+  } } } : {};
+}
 
 export const dynamic = "force-static";
 export const revalidate = 86400;
@@ -48,6 +59,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((page) => !redirectedOldPaths.has(page.slug))
     .map((page) => ({
       url: getAbsoluteUrl(`/${page.slug}`),
+      ...serviceAlternates(`/${page.slug}`),
       lastModified: serviceContentLastModified,
     }));
 
@@ -61,6 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     )
     .map((page) => ({
       url: getAbsoluteUrl(page.path),
+      ...serviceAlternates(page.path),
     }));
   const blogCategoryPages = (hasPublishedBlogArticles ? blogCategories : []).map(
     (category) => ({
@@ -110,8 +123,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     return {
       url: getAbsoluteUrl(getLocalizedServicePath(page)),
-      lastModified: new Date("2026-08-15T00:00:00.000Z"),
+      lastModified: new Date(page.completeTranslation ? "2026-11-28T00:00:00.000Z" : "2026-08-15T00:00:00.000Z"),
       alternates: { languages },
+      ...serviceAlternates(getLocalizedServicePath(page)),
     };
   });
   const localizedHubPages = ([

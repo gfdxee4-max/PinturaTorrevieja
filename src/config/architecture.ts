@@ -8,6 +8,7 @@ import { siteConfig } from "@/config/site";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 import { getAbsoluteUrl } from "@/lib/seo";
 import { getFrameStraighteningPath } from "@/config/frame-straightening-paths";
+import { findServiceTranslationGroup, serviceTranslationPaths } from "@/config/service-translation-paths";
 
 export type ArchitectureLink = {
   href: string;
@@ -796,13 +797,15 @@ export function getArchitecturePage(path: string) {
 export function getArchitectureMetadata(page: ArchitecturePage): Metadata {
   const url = getAbsoluteUrl(page.path);
   const locale = page.locale ?? "es";
-  const alternateEntries = Object.entries(page.alternatePaths ?? {});
+  const group = findServiceTranslationGroup(page.path);
+  const paths = page.alternatePaths ?? (group ? serviceTranslationPaths[group] : undefined);
+  const alternateEntries = Object.entries(paths ?? {});
   const alternateLanguages = alternateEntries.length
     ? {
         ...Object.fromEntries(
           alternateEntries.map(([language, path]) => [language, getAbsoluteUrl(path)]),
         ),
-        "x-default": getAbsoluteUrl(page.alternatePaths?.[fallbackLocale] ?? page.path),
+        "x-default": getAbsoluteUrl(paths?.[fallbackLocale] ?? page.path),
       }
     : undefined;
 
@@ -816,7 +819,7 @@ export function getArchitectureMetadata(page: ArchitecturePage): Metadata {
     openGraph: {
       type: "website",
       locale: dictionaries[locale].locale,
-      alternateLocale: alternateEntries
+      alternateLocale: Object.entries(page.alternatePaths ?? {})
         .map(([language]) => language as Locale)
         .filter((language) => language !== locale)
         .map((language) => dictionaries[language].locale),

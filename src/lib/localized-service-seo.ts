@@ -9,16 +9,13 @@ import {
 import { getServiceAreaSchema } from "@/config/service-areas";
 import { siteConfig } from "@/config/site";
 import { getAbsoluteUrl } from "@/lib/seo";
+import { getServiceLanguagePaths } from "@/lib/service-language-paths";
+import { findServiceTranslationGroup } from "@/config/service-translation-paths";
 
 function getServiceAlternates(page: LocalizedServicePage) {
-  const alternates = getLocalizedServiceAlternates(page);
-  const languages: Record<string, string> = {
-    [page.locale]: getAbsoluteUrl(getLocalizedServicePath(page)),
-  };
-
-  for (const alternate of alternates) {
-    languages[alternate.locale] = getAbsoluteUrl(getLocalizedServicePath(alternate));
-  }
+  const paths = getServiceLanguagePaths(getLocalizedServicePath(page));
+  const languages = Object.fromEntries(Object.entries(paths).map(([locale, path]) => [locale, getAbsoluteUrl(path!)]));
+  if (paths.es && findServiceTranslationGroup(getLocalizedServicePath(page))) languages["x-default"] = getAbsoluteUrl(paths.es);
 
   return {
     canonical: getAbsoluteUrl(getLocalizedServicePath(page)),
@@ -38,7 +35,7 @@ export function getLocalizedServiceMetadata(page: LocalizedServicePage): Metadat
     openGraph: {
       type: "website",
       locale: dictionaries[page.locale].locale,
-      alternateLocale: alternates.map((alternate) => dictionaries[alternate.locale].locale),
+      alternateLocale: alternates.filter((alternate) => page.completeTranslation || !alternate.completeTranslation).map((alternate) => dictionaries[alternate.locale].locale),
       url,
       siteName: siteConfig.name,
       title: page.title,
@@ -112,7 +109,7 @@ export function getLocalizedServiceStructuredData(page: LocalizedServicePage) {
           },
         ],
       },
-      {
+      ...(page.faq.length ? [{
         "@type": "FAQPage",
         "@id": `${pageUrl}#faq`,
         mainEntity: page.faq.map((item) => ({
@@ -123,7 +120,7 @@ export function getLocalizedServiceStructuredData(page: LocalizedServicePage) {
             text: item.answer,
           },
         })),
-      },
+      }] : []),
     ],
   };
 }

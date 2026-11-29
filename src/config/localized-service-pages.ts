@@ -7,9 +7,11 @@ import { newWheelPages, newWheelServiceUi } from "@/config/wheel-locales";
 import { newInsurancePages } from "@/config/insurance-locales";
 import { getFrameStraighteningPath } from "@/config/frame-straightening-paths";
 import { structuralServiceCopy } from "@/config/structural-service-copy";
+import { translatedServicePages } from "@/config/translated-service-pages";
+import type { TranslatedServiceKey } from "@/config/service-translation-paths";
 
 export type ServicePageLocale = Locale;
-export type ServicePageKey = "paint" | "body" | "bumper" | "insurance" | "wheels";
+export type ServicePageKey = TranslatedServiceKey | "insurance" | "wheels";
 
 type ContentSection = {
   heading: string;
@@ -38,6 +40,7 @@ type RelatedLink = {
 };
 
 export type LocalizedServicePage = {
+  completeTranslation?: boolean;
   key: ServicePageKey;
   locale: ServicePageLocale;
   slug: string;
@@ -164,6 +167,7 @@ export const localizedServicePageUi = {
 } as const;
 
 export const localizedServicePages: readonly LocalizedServicePage[] = [
+  ...translatedServicePages,
   ...germanServicePages,
   ...ukrainianServicePages,
   ...polishServicePages,
@@ -1548,7 +1552,14 @@ export function getLocalizedServicePath(page: Pick<LocalizedServicePage, "locale
 export function getLocalizedServicePage(locale: string, slug: string) {
   const page = localizedServicePages.find((page) => page.locale === locale && page.slug === slug);
   if (!page) return undefined;
-  const enhanced = addLocalizedMoneyCoverage(page);
+  const covered = page.completeTranslation ? page : addLocalizedMoneyCoverage(page);
+  const relatedKey = page.key === "body" ? "bodyPaint" : page.key === "paint" ? "fullPaint" : page.key === "bumper" ? "scratches" : undefined;
+  const related = !page.completeTranslation && relatedKey
+    ? localizedServicePages.find((candidate) => candidate.locale === page.locale && candidate.key === relatedKey)
+    : undefined;
+  const enhanced = related && !covered.relatedLinks.some((link) => link.href === getLocalizedServicePath(related))
+    ? { ...covered, relatedLinks: [...covered.relatedLinks, { href: getLocalizedServicePath(related), label: related.h1, text: related.description }] }
+    : covered;
   return ["body", "paint", "insurance"].includes(page.key) ? {
     ...enhanced,
     relatedLinks: [...enhanced.relatedLinks, { href: getFrameStraighteningPath(page.locale), label: structuralServiceCopy[page.locale].frame[0], text: structuralServiceCopy[page.locale].frame[3] }],

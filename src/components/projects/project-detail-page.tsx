@@ -15,20 +15,22 @@ import { getProjectStructuredData } from "@/lib/project-seo";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 import { getFrameStraighteningPath } from "@/config/frame-straightening-paths";
 import { structuralServiceCopy } from "@/config/structural-service-copy";
+import { getTranslatedServiceHref } from "@/config/service-translation-paths";
+import { getLocalizedServicePath, localizedServicePages } from "@/config/localized-service-pages";
 
 type ProjectDetailPageProps = {
   locale: Locale;
   project: Project;
 };
 
-function LinkedSectionText({ text, links }: { text: string; links?: readonly { href: string; label: string }[] }) {
+function LinkedSectionText({ text, links, locale }: { text: string; links?: readonly { href: string; label: string }[]; locale: Locale }) {
   if (!links?.length) return text;
 
   const pattern = new RegExp(`(${links.map((link) => link.label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g");
   return text.split(pattern).map((part, index) => {
     const link = links.find((item) => item.label === part);
     return link
-      ? <Link key={`${link.href}-${index}`} href={link.href} className="font-medium text-white underline decoration-redline/70 underline-offset-4 transition hover:text-[#ff4d4d]">{part}</Link>
+      ? <Link key={`${link.href}-${index}`} href={getTranslatedServiceHref(link.href, locale)} className="font-medium text-white underline decoration-redline/70 underline-offset-4 transition hover:text-[#ff4d4d]">{part}</Link>
       : part;
   });
 }
@@ -38,7 +40,12 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
   const dictionary = dictionaries[locale];
   const whatsappUrl = createWhatsAppUrl(project.whatsappMessage?.[locale] ?? dictionary.whatsapp);
   const descriptions = project.fullDescription[locale];
-  const relatedLinks = project.relatedLinks?.[locale];
+  const relatedLinks = (project.relatedLinks?.[locale] ?? []).map((link) => ({ ...link, href: getTranslatedServiceHref(link.href, locale) }));
+  const wingService = project.slug === "reparacion-pintura-aleta-delantera-bmw-torrevieja"
+    ? localizedServicePages.find((page) => page.locale === locale && page.key === "wing") : undefined;
+  if (wingService && !relatedLinks.some((link) => link.href === getLocalizedServicePath(wingService))) {
+    relatedLinks.push({ href: getLocalizedServicePath(wingService), label: wingService.h1 });
+  }
   const story = project.detailLayout === "story";
   const breadcrumbs = (
     <nav className={`${story ? "mb-5" : "mt-9"} flex flex-wrap items-center gap-2 text-xs font-semibold text-white/55`} aria-label="Breadcrumb">
@@ -79,7 +86,7 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
           </Container>
         </section>
 
-        {story && project.mediaKind !== "gallery" ? <ProjectRepairStory project={project} locale={locale} whatsappUrl={whatsappUrl} /> : <section className="py-10 sm:py-14 lg:py-16">
+        {story && project.mediaKind !== "gallery" ? <ProjectRepairStory project={project} locale={locale} whatsappUrl={whatsappUrl} relatedLinks={relatedLinks} /> : <section className="py-10 sm:py-14 lg:py-16">
           <Container>
             {project.mediaKind === "gallery" ? (
               <section aria-labelledby="project-gallery-heading">
@@ -196,7 +203,7 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
                         <span className="text-xs font-semibold tracking-[0.16em] text-[#ff4d4d]">{String(index + 1).padStart(2, "0")}</span>
                         <h2 className="mt-3 text-lg font-semibold leading-6 text-white">{section.title[locale]}</h2>
                         <p className="mt-4 text-sm leading-7 text-white/64">
-                          <LinkedSectionText text={section.text[locale]} links={section.links?.[locale]} />
+                          <LinkedSectionText text={section.text[locale]} links={section.links?.[locale]} locale={locale} />
                         </p>
                         {section.items ? (
                           <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-white/64">

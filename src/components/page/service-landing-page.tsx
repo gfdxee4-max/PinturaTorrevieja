@@ -10,6 +10,7 @@ import { getServiceAreaSchema } from "@/config/service-areas";
 import type { ServicePage } from "@/config/service-pages";
 import { siteConfig } from "@/config/site";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
+import { getServiceLanguagePaths } from "@/lib/service-language-paths";
 
 type ServiceLandingPageProps = {
   page: ServicePage;
@@ -22,6 +23,7 @@ function absoluteUrl(path: string) {
 export function getServicePageMetadata(page: ServicePage): Metadata {
   const url = absoluteUrl(`/${page.slug}`);
   const image = absoluteUrl("/images/og-image.webp");
+  const languagePaths = getServiceLanguagePaths(`/${page.slug}`);
 
   return {
     title: page.title,
@@ -30,6 +32,8 @@ export function getServicePageMetadata(page: ServicePage): Metadata {
       canonical: url,
       languages: {
         es: url,
+        ...Object.fromEntries(Object.entries(languagePaths).map(([locale, path]) => [locale, absoluteUrl(path!)])),
+        ...(languagePaths.es ? { "x-default": absoluteUrl(languagePaths.es) } : {}),
       },
     },
     openGraph: {
@@ -147,7 +151,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
             <ArrowLeft className="size-4" aria-hidden="true" />
             Inicio
           </Link>
-          <LanguageSwitcher locale="es" paths={{ es: `/${page.slug}` }} />
+          <LanguageSwitcher locale="es" paths={{ ...getServiceLanguagePaths(`/${page.slug}`), es: `/${page.slug}` }} />
         </Container>
       </header>
 

@@ -13,7 +13,20 @@ import { locales } from "@/config/locales";
 import { newWheelHubPaths, newWheelHubUi, newWheelHubPages } from "@/config/new-wheel-hubs";
 import { newWheelPages } from "@/config/wheel-locales";
 import { newInsurancePages } from "@/config/insurance-locales";
-import { getLocalizedServicePath } from "@/config/localized-service-pages";
+import { getLocalizedServicePath, localizedServicePages } from "@/config/localized-service-pages";
+import { servicePages } from "@/config/service-pages";
+
+function addTranslatedServiceLinks(page: ArchitecturePage): ArchitecturePage {
+  if (page.hubKind !== "services") return page;
+  const additions = localizedServicePages.filter((service) => service.completeTranslation && service.locale === page.locale)
+    .filter((service) => !page.links.some((link) => link.href === getLocalizedServicePath(service)))
+    .map((service) => ({ href: getLocalizedServicePath(service), label: service.h1, text: service.description }));
+  const spanishPanels = page.locale === "es" ? servicePages
+    .filter((service) => ["pintura-puerta", "pintura-capo", "pintura-aleta"].includes(service.slug))
+    .filter((service) => !page.links.some((link) => link.href === `/${service.slug}`))
+    .map((service) => ({ href: `/${service.slug}`, label: service.h1, text: service.description })) : [];
+  return { ...page, links: [...page.links, ...additions, ...spanishPanels] };
+}
 
 export const architectureHubLocales = locales;
 
@@ -475,7 +488,7 @@ export function getArchitectureHubPage(locale: ArchitectureHubLocale, kind: Arch
   if (locale === "es") {
     const original = getArchitecturePage(hubPaths[kind].es);
     if (!original) throw new Error(`Missing Spanish architecture hub: ${kind}`);
-    return addStructuralServiceCoverage(addUnderbodyCoverage(addHubGeoCoverage({
+    return addTranslatedServiceLinks(addStructuralServiceCoverage(addUnderbodyCoverage(addHubGeoCoverage({
       ...original,
       links: kind === "services" ? [
         ...original.links,
@@ -486,17 +499,17 @@ export function getArchitectureHubPage(locale: ArchitectureHubLocale, kind: Arch
       locale,
       hubKind: kind,
       alternatePaths,
-    })));
+    }))));
   }
 
   const page = localizedHubPages[locale][kind];
   const path = hubPaths[kind][locale];
   if (!page || !path) notFound();
-  return addStructuralServiceCoverage(addUnderbodyCoverage(addHubGeoCoverage(addPaintFinishingCoverage(addArchitectureMoneyCoverage({
+  return addTranslatedServiceLinks(addStructuralServiceCoverage(addUnderbodyCoverage(addHubGeoCoverage(addPaintFinishingCoverage(addArchitectureMoneyCoverage({
     ...page,
     path,
     alternatePaths,
     locale,
     hubKind: kind,
-  })))));
+  }))))));
 }
