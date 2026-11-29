@@ -22,9 +22,16 @@ import { bodyPanelCopy } from "@/config/body-panel-locales";
 import { panelTopics } from "@/config/body-panel-locales/types";
 import { brandDirectoryPaths } from "@/config/brand-directory";
 import { multibrandCopy } from "@/config/multibrand-i18n";
+import { cityKeys, cityServicePaths, cityServiceLinks, type CityKey } from "@/config/city-service-paths";
+
+function connectCityPages(page:ArchitecturePage):ArchitecturePage {
+  const locale=page.locale??"es";
+  const links=page.links.map(link=>{const key=link.href.startsWith("/ciudades/")?link.href.split("/").at(-1) as CityKey:undefined;return key&&cityKeys.includes(key)?{...link,href:cityServicePaths[key][locale]}:link;});
+  return {...page,links:[...links,...cityServiceLinks(locale).filter(link=>!links.some(old=>old.href===link.href))]};
+}
 
 function addTranslatedServiceLinks(page: ArchitecturePage): ArchitecturePage {
-  if (page.hubKind !== "services") return page;
+  if (page.hubKind !== "services") return page.hubKind==="cities"?connectCityPages(page):page;
   const additions = localizedServicePages.filter((service) => service.completeTranslation && service.locale === page.locale)
     .filter((service) => !page.links.some((link) => link.href === getLocalizedServicePath(service)))
     .map((service) => ({ href: getLocalizedServicePath(service), label: service.h1, text: service.description }));
@@ -38,7 +45,7 @@ function addTranslatedServiceLinks(page: ArchitecturePage): ArchitecturePage {
     href: bodyPanelPaths[topic][locale],
     label: topic === "metal" ? copy.names[0] : topic === "underbody" ? copy.names[1] : copy.topics[topic].name,
   })).filter(link => !page.links.some(old => old.href === link.href));
-  return { ...page, links: [...page.links, ...additions, ...spanishPanels, ...panelLinks, {href:brandDirectoryPaths[locale],label:multibrandCopy[locale].heading}] };
+  return connectCityPages({ ...page, links: [...page.links, ...additions, ...spanishPanels, ...panelLinks, {href:brandDirectoryPaths[locale],label:multibrandCopy[locale].heading}] });
 }
 
 export const architectureHubLocales = locales;
@@ -492,7 +499,7 @@ export function getArchitectureHubNavItems(locale: ArchitectureHubLocale) {
 export function getArchitectureHubPage(locale: ArchitectureHubLocale, kind: ArchitectureHubKind): ArchitecturePage {
   if (kind === "cities") {
     const geographicPage = getNewGeographicHubPage(locale);
-    if (geographicPage) return geographicPage;
+    if (geographicPage) return connectCityPages(geographicPage);
   }
   const alternatePaths = hubPaths[kind];
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CityKey } from "@/config/city-service-paths";
 import type { ServiceAreaContent } from "@/config/geo-coverage";
 import { addArchitectureMoneyCoverage } from "@/config/money-service-coverage";
 import { addPaintFinishingCoverage } from "@/config/paint-finishing-coverage";
@@ -33,6 +34,8 @@ export type ArchitectureSection = {
 };
 
 export type ArchitecturePage = {
+  cityKey?: CityKey;
+  serviceAreaName?: string;
   brandDirectory?: boolean;
   serviceTopic?: boolean;
   coverageAreas?: readonly string[];
@@ -913,7 +916,7 @@ export function getArchitectureStructuredData(page: ArchitecturePage) {
       provider: {
         "@id": businessId,
       },
-      areaServed: getServiceAreaSchema(),
+      areaServed: page.serviceAreaName ? [{ "@type": "Place", name: page.serviceAreaName }] : getServiceAreaSchema(),
     });
   }
 

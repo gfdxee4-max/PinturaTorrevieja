@@ -16,6 +16,7 @@ export const geoAreaGroups = [
   ["Pilar de la Horadada", "Torre de la Horadada", "Mil Palmeras", "Pinar de Campoverde"],
   ["San Pedro del Pinatar", "San Javier", "Los Alcázares"],
   ["Elche / Elx"],
+  ["Alicante / Alacant"],
 ] as const;
 
 export type ServiceAreaContent = {
@@ -58,7 +59,7 @@ export function addHubGeoCoverage(page: ArchitecturePage): ArchitecturePage {
       workshop: copy.workshop,
       heading: copy.heading, intro: copy.intro, bridge: copy.bridge, visit: copy.visit,
       elche: { heading: commercial.elcheHeading, paragraphs: commercial.elcheParagraphs },
-      groups: geoAreaGroups.map((places, index) => ({ label: index < copy.groups.length ? copy.groups[index] : commercial.elcheGroup, places })), links,
+      groups: geoAreaGroups.map((places, index) => ({ label: index < copy.groups.length ? copy.groups[index] : index === copy.groups.length ? commercial.elcheGroup : places[0], places })), links,
     },
   };
 }

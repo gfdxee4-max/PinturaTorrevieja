@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandDirectorySection } from "@/components/sections/brand-directory-section";
+import { CityServiceSection } from "@/components/sections/city-service-section";
 import { ServiceAreaSection } from "@/components/sections/service-area-section";
 import {
   ArrowLeft,
@@ -215,6 +216,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
           </Container>
         </section>
 
+        {page.cityKey ? <CityServiceSection locale={locale} city={page.cityKey} /> : null}
         {page.brandDirectory ? <BrandDirectorySection locale={locale} /> : null}
         {page.links.length > 5 ? (
           <section className="border-b border-white/10 py-12 sm:py-16">

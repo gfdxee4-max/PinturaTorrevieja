@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchitecturePage } from "@/components/page/architecture-page";
+import { cityKeys, type CityKey } from "@/config/city-service-paths";
+import { getCityServicePage } from "@/config/city-service-pages";
 import {
-  cityArchitecturePages,
   getArchitectureMetadata,
   getArchitecturePage,
 } from "@/config/architecture";
@@ -14,14 +15,12 @@ type CityPageProps = {
 };
 
 export function generateStaticParams() {
-  return cityArchitecturePages.map((page) => ({
-    slug: page.path.split("/").at(-1)!,
-  }));
+  return cityKeys.map(slug=>({slug}));
 }
 
 export async function generateMetadata({ params }: CityPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const page = getArchitecturePage(`/ciudades/${slug}`);
+  const page = cityKeys.includes(slug as CityKey) ? getCityServicePage("es",slug as CityKey) : getArchitecturePage(`/ciudades/${slug}`);
 
   if (!page) {
     return {};
@@ -32,7 +31,7 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
 
 export default async function CityArchitecturePage({ params }: CityPageProps) {
   const { slug } = await params;
-  const page = getArchitecturePage(`/ciudades/${slug}`);
+  const page = cityKeys.includes(slug as CityKey) ? getCityServicePage("es",slug as CityKey) : getArchitecturePage(`/ciudades/${slug}`);
 
   if (!page) {
     notFound();
