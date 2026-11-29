@@ -62,7 +62,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
         languagePath={(targetLocale) => languagePaths[targetLocale]}
       />
 
-      <main className="min-h-screen bg-[#050505] text-white [overflow-wrap:anywhere]">
+      <main data-lead-type="service" data-lead-service={page.key} className="min-h-screen bg-[#050505] text-white [overflow-wrap:anywhere]">
         <section className="relative isolate overflow-hidden border-b border-white/[0.09]">
           {page.heroImage ? (
             <Image
@@ -104,6 +104,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={whatsappUrl}
+                  data-lead-position="hero"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-14 items-center justify-center gap-3 bg-redline px-6 text-sm font-semibold uppercase tracking-[0.06em] text-white transition hover:bg-[#f00000]"
@@ -113,6 +114,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
                 </Link>
                 <Link
                   href={`tel:${siteConfig.schemaTelephone}`}
+                  data-lead-position="hero"
                   className="inline-flex min-h-14 items-center justify-center gap-3 border border-white/22 px-6 text-sm font-semibold uppercase tracking-[0.06em] text-white transition hover:border-white/55"
                 >
                   <Phone className="size-5" aria-hidden="true" />
@@ -377,6 +379,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
               <div className="flex min-w-0 flex-col gap-3 sm:flex-row lg:flex-col">
                 <Link
                   href={whatsappUrl}
+                  data-lead-position="estimate"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-14 w-full min-w-0 items-center justify-center gap-3 bg-redline px-4 text-center text-sm font-semibold uppercase tracking-[0.06em] text-white transition hover:bg-[#f00000] sm:px-6"
@@ -386,6 +389,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
                 </Link>
                 <Link
                   href={`tel:${siteConfig.schemaTelephone}`}
+                  data-lead-position="estimate"
                   className="inline-flex min-h-14 w-full min-w-0 items-center justify-center gap-3 border border-white/22 px-4 text-center text-sm font-semibold uppercase tracking-[0.06em] text-white transition hover:border-white/55 sm:px-6"
                 >
                   <Phone className="size-5" aria-hidden="true" />

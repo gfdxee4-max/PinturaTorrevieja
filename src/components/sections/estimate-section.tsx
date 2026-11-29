@@ -55,6 +55,7 @@ export function EstimateSection({ dictionary, whatsappUrl }: EstimateSectionProp
                   <p className="mt-4 max-w-xl text-base leading-7 text-white/62">{card.text}</p>
                   <Link
                     href={whatsappUrl}
+                    data-lead-position="estimate"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 border border-redline bg-[linear-gradient(135deg,#d60000,#850000)] px-5 py-3 text-center text-xs font-semibold uppercase leading-5 tracking-[0.07em] text-white shadow-red transition hover:-translate-y-0.5 hover:bg-redline"

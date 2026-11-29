@@ -12,6 +12,7 @@ export function FloatingWhatsApp({ whatsappUrl, locale = defaultLocale }: Floati
   return (
     <Link
       href={whatsappUrl}
+      data-lead-position="floating"
       target="_blank"
       rel="noreferrer"
       aria-label={interfaceTranslations[locale].whatsappLabel}

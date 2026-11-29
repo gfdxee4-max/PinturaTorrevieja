@@ -29,7 +29,7 @@ export function SitePage({ locale }: SitePageProps) {
   return (
     <>
       <Header dictionary={dictionary} locale={locale} />
-      <main>
+      <main data-lead-type="home">
         <HeroSection dictionary={dictionary} whatsappUrl={whatsappUrl} />
         <ServicesSection locale={locale} />
         {locale === "en" ? <EnSeoSection /> : null}

@@ -17,6 +17,7 @@ import { youtubeChannelUrl } from "@/config/social-links";
 import { getProjectsNewestFirst, type Project } from "@/data/projects";
 import { getProjectsStructuredData } from "@/lib/project-seo";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
+import { getCityServiceLinks } from "@/config/city-service-pages";
 
 type ProjectsPageProps = {
   locale: Locale;
@@ -42,7 +43,7 @@ export function ProjectsPage({ locale, projects }: ProjectsPageProps) {
         activeItem="works"
         languagePath={(item) => getProjectsPath(item)}
       />
-      <main className="min-h-screen bg-[#050505] text-white">
+      <main data-lead-type="portfolio" data-lead-service-paths={getCityServiceLinks(locale).map(link => link.href).join(" ")} className="min-h-screen bg-[#050505] text-white">
         <section className="relative isolate min-h-[25rem] overflow-hidden border-b border-white/[0.08] sm:min-h-[30rem]">
           <Image
             src="/images/hero-works-paint-booth.png"

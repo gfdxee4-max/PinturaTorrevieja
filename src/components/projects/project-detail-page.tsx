@@ -17,7 +17,8 @@ import { getFrameStraighteningPath } from "@/config/frame-straightening-paths";
 import { structuralServiceCopy } from "@/config/structural-service-copy";
 import { getTranslatedServiceHref } from "@/config/service-translation-paths";
 import { getLocalizedServicePath, localizedServicePages } from "@/config/localized-service-pages";
-import { getProjectServiceLinks } from "@/config/thematic-links";
+import { getProjectServiceCategory, getProjectServiceLinks } from "@/config/thematic-links";
+import { getCityServiceLinks } from "@/config/city-service-pages";
 import { ThematicLinks } from "@/components/ui/thematic-links";
 
 type ProjectDetailPageProps = {
@@ -40,7 +41,7 @@ function LinkedSectionText({ text, links, locale }: { text: string; links?: read
 export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
   const copy = projectsTranslations[locale];
   const dictionary = dictionaries[locale];
-  const whatsappUrl = createWhatsAppUrl(project.whatsappMessage?.[locale] ?? dictionary.whatsapp);
+  const whatsappUrl = createWhatsAppUrl(project.whatsappMessage?.[locale] ?? `${dictionary.whatsapp}\n\n${project.headline[locale]}`);
   const descriptions = project.fullDescription[locale];
   const relatedLinks = (project.relatedLinks?.[locale] ?? []).map((link) => ({ ...link, href: getTranslatedServiceHref(link.href, locale) }));
   const wingService = project.slug === "reparacion-pintura-aleta-delantera-bmw-torrevieja"
@@ -69,7 +70,8 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
         activeItem="works"
         languagePath={(item) => getProjectPath(item, project.slug)}
       />
-      <main className="min-h-screen bg-[#050505] text-white">
+      <main data-lead-type="project" data-lead-project={project.slug} data-lead-service={getProjectServiceCategory(project.slug)}
+        data-lead-service-paths={getCityServiceLinks(locale).map(link => link.href).join(" ")} className="min-h-screen bg-[#050505] text-white">
         <section className="relative isolate overflow-hidden border-b border-white/[0.08]">
           <Image src={project.mediaKind === "gallery" ? project.afterImage : "/images/hero-works-premium.webp"} alt="" fill priority quality={95} sizes="100vw" className="-z-30 object-cover object-[72%_center] opacity-70" />
           <div className="absolute inset-0 -z-20 bg-[linear-gradient(90deg,#050505_0%,rgba(5,5,5,0.96)_42%,rgba(5,5,5,0.45)_100%)]" />

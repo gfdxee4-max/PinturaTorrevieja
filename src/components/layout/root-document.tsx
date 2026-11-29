@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { siteConfig } from "@/config/site";
 import { getDefaultMetadata, getLocalBusinessStructuredData } from "@/lib/seo";
+import { leadAnalyticsScript } from "@/lib/lead-analytics";
 
 const googleAnalyticsId = "G-P54KMBNC0Z";
 const iconVersion = "20260715-210907";
@@ -77,6 +78,7 @@ export function RootDocument({ lang, children }: RootDocumentProps) {
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
             gtag('config', '${googleAnalyticsId}');
+            ${leadAnalyticsScript}
           `}
         </Script>
       </body>

@@ -159,7 +159,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
         </Container>
       </header>
 
-      <main className="bg-black text-white">
+      <main data-lead-type="service" data-lead-service={findServiceTranslationGroup(`/${page.slug}`)} className="bg-black text-white">
         <section className="relative overflow-hidden border-b border-white/10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_20%,rgba(229,9,20,0.2),transparent_28%),linear-gradient(90deg,#000_0%,rgba(0,0,0,0.94)_38%,rgba(0,0,0,0.45)_100%)]" />
           <Container className="relative grid min-h-[calc(100vh-5.8rem)] items-center gap-10 py-14 lg:grid-cols-[0.92fr_1.08fr] lg:py-20">
@@ -176,6 +176,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={whatsappUrl}
+                  data-lead-position="hero"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex h-14 items-center justify-center gap-3 rounded bg-redline px-6 text-sm font-black uppercase tracking-[0.06em] text-white shadow-red transition hover:-translate-y-0.5 hover:bg-[#ff101b]"
@@ -236,6 +237,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
               </h2>
               <Link
                 href={whatsappUrl}
+                data-lead-position="content"
                 target="_blank"
                 rel="noreferrer"
                 className="mt-7 inline-flex h-12 items-center justify-center gap-3 rounded bg-redline px-6 text-xs font-black uppercase tracking-[0.06em] text-white shadow-red transition hover:-translate-y-0.5 hover:bg-[#ff101b]"
@@ -372,6 +374,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
             <div className="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row">
               <Link
                 href={whatsappUrl}
+                data-lead-position="estimate"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex h-12 items-center justify-center gap-3 rounded bg-redline px-6 text-xs font-black uppercase tracking-[0.06em] text-white shadow-red transition hover:-translate-y-0.5 hover:bg-[#ff101b]"

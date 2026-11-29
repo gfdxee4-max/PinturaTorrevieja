@@ -103,6 +103,7 @@ export function HeroSection({ dictionary, whatsappUrl }: HeroSectionProps) {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href={whatsappUrl}
+              data-lead-position="hero"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex min-h-14 items-center justify-center gap-4 border border-redline bg-[linear-gradient(135deg,#d60000,#850000)] px-5 py-4 text-center text-xs font-semibold uppercase leading-5 tracking-[0.08em] text-white shadow-red transition duration-300 hover:-translate-y-0.5 hover:border-[#ff2020] hover:bg-redline focus-visible:outline-white sm:min-w-[17rem] sm:gap-7 sm:px-7 sm:text-sm"

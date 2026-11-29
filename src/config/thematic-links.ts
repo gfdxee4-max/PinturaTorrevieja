@@ -41,6 +41,9 @@ export function getThematicServiceLinks(locale: Locale, serviceKeys: readonly Ke
 export function getProjectServiceLinks(locale: Locale, slug: string) {
   return getThematicServiceLinks(locale, projectServices[slug] ?? []);
 }
+export function getProjectServiceCategory(slug: string) {
+  return projectServices[slug]?.[0];
+}
 export function projectLinks(locale: Locale, items: readonly (typeof projects)[number][]) {
   return items.map(project => ({ href: getProjectPath(locale, project.slug), label: project.headline[locale] }));
 }
@@ -49,6 +52,7 @@ export function getServiceConnections(locale: Locale, path: string) {
   if (index < 0) return undefined;
   const key = keys[index];
   return {
+    category: key,
     services: getThematicServiceLinks(locale, related[key] ?? []),
     areas: (areas[key] ?? []).map(city => ({ href: cityServicePaths[city][locale], label: cityNames[city] })),
     projects: projects.filter(project => projectServices[project.slug]?.includes(key)),

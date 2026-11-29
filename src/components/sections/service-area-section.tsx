@@ -3,7 +3,7 @@ import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import type { ServiceAreaContent } from "@/config/geo-coverage";
 
-export function ServiceAreaSection({ content }: { content: ServiceAreaContent }) {
+export function ServiceAreaSection({ content, whatsappUrl }: { content: ServiceAreaContent; whatsappUrl: string }) {
   return (
     <section id="service-area" className="border-b border-white/10 py-10 [overflow-wrap:anywhere] sm:py-12">
       <Container>
@@ -64,7 +64,8 @@ export function ServiceAreaSection({ content }: { content: ServiceAreaContent })
         <p className="mt-3 max-w-5xl text-sm leading-6 text-white/75">{content.visit}</p>
         <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
           {content.links.map((link) => (
-            <Link key={link.href} href={link.href}
+            <Link key={link.href} href={link.href.startsWith("https://wa.me/") ? whatsappUrl : link.href}
+              data-lead-position={link.href.startsWith("https://wa.me/") ? "service_area" : undefined}
               target={link.href.startsWith("https://") ? "_blank" : undefined}
               rel={link.href.startsWith("https://") ? "noopener noreferrer" : undefined}
               className="inline-flex max-w-full items-center gap-2 text-sm font-bold text-[#ff4d4d] underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">

@@ -31,6 +31,5 @@ export const newWheelHubPages = Object.fromEntries(newWheelContent
           href: `/${page.locale}/${page.slug}`, label: page.h1, text: page.description,
         })),
       ],
-      whatsappMessage: `${content.labels.cta} — PaintLab`,
     },
   }])) as Record<Exclude<NewWheelLocale, "es">, Partial<Record<"services" | "cities", Omit<ArchitecturePage, "path">>>>;

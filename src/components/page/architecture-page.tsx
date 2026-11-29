@@ -32,15 +32,19 @@ import {
   isArchitectureHubLocale,
 } from "@/config/architecture-hub-i18n";
 import { siteConfig } from "@/config/site";
+import { dictionaries } from "@/config/i18n";
+import { createWhatsAppUrl } from "@/lib/whatsapp";
 
 type ArchitecturePageProps = {
   page: ArchitecturePageData;
 };
 
 export function ArchitecturePage({ page }: ArchitecturePageProps) {
-  const whatsappUrl = getArchitectureWhatsappUrl(page);
   const requestedLocale = page.locale ?? "es";
   const locale = isArchitectureHubLocale(requestedLocale) ? requestedLocale : "es";
+  const whatsappUrl = page.whatsappMessage || locale === "es"
+    ? getArchitectureWhatsappUrl(page)
+    : createWhatsAppUrl(`${dictionaries[locale].whatsapp}\n\n${page.h1}`);
   const ui = architectureHubUi[locale];
   const compactNavigation = locale !== "es" || page.coverageAreas || page.serviceTopic || page.brandDirectory || page.informationKind;
   const compactHeading = page.serviceTopic || page.brandDirectory || page.informationKind;
@@ -49,6 +53,8 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
   const servicesHref = getArchitectureHubPath(locale, "services");
   const contactHref = informationPaths.contact[locale];
   const connections = getServiceConnections(locale, page.path);
+  const leadType = page.cityKey ? "city" : page.informationKind ?? (page.hubKind === "services" ? "service_hub" :
+    page.hubKind === "cities" ? "city_hub" : page.brandDirectory ? "brands" : connections ? "service" : "other");
   const existingLinks = new Set([...page.links, ...page.sections.flatMap(section => section.links ?? [])].map(link => link.href));
   const contextualLinks = [
     ...(connections?.services ?? []), ...(connections?.areas ?? []), ...(connections?.areas.length ? [connections.directory] : []),
@@ -111,7 +117,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
         </Container>
       </header>
 
-      <main className="bg-black text-white [overflow-wrap:anywhere]">
+      <main data-lead-type={leadType} data-lead-service={connections?.category} data-lead-city={page.cityKey} className="bg-black text-white [overflow-wrap:anywhere]">
         <section className="relative overflow-hidden border-b border-white/10">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_20%,rgba(229,9,20,0.2),transparent_28%),linear-gradient(90deg,#000_0%,rgba(0,0,0,0.94)_42%,rgba(0,0,0,0.5)_100%)]" />
           <Container className="relative grid min-h-[34rem] grid-cols-1 items-center gap-8 py-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:py-20">
@@ -128,6 +134,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
               <div className={compactHeading ? "mt-9 grid grid-cols-1 gap-3 sm:grid-cols-2" : "mt-9 flex flex-col gap-3 sm:flex-row"}>
                 <Link
                   href={whatsappUrl}
+                  data-lead-position="hero"
                   target="_blank"
                   rel="noreferrer"
                   className={`inline-flex ${page.informationKind ? "min-h-14 py-3 text-center sm:col-span-2" : "h-14"} items-center justify-center gap-3 rounded bg-redline px-6 text-sm font-black uppercase tracking-[0.06em] text-white shadow-red transition hover:-translate-y-0.5 hover:bg-[#ff101b]${page.serviceTopic ? " sm:col-span-2" : ""}`}
@@ -144,6 +151,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                 </Link>
                 <Link
                   href={`tel:${siteConfig.telephone.replace(/\s/g, "")}`}
+                  data-lead-position="hero"
                   className="inline-flex h-14 items-center justify-center gap-3 rounded border border-white/22 px-6 text-sm font-black uppercase tracking-[0.06em] text-white transition hover:border-white/55"
                 >
                   <Phone className="size-5" aria-hidden="true" />
@@ -265,7 +273,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
           </section>
         ) : null}
 
-        {page.serviceArea ? <ServiceAreaSection content={page.serviceArea} /> : null}
+        {page.serviceArea ? <ServiceAreaSection content={page.serviceArea} whatsappUrl={whatsappUrl} /> : null}
 
         {page.faq?.length ? (
           <section id="faq" className="border-b border-white/10 py-12 sm:py-16">
@@ -307,6 +315,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
               </h2>
               <Link
                 href={whatsappUrl}
+                data-lead-position="estimate"
                 target="_blank"
                 rel="noreferrer"
                 className="mt-7 inline-flex min-h-12 max-w-full items-center justify-center gap-3 rounded bg-redline px-6 py-2 text-center text-xs font-black uppercase tracking-[0.06em] text-white shadow-red transition hover:-translate-y-0.5 hover:bg-[#ff101b]"
