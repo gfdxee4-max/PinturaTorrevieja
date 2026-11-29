@@ -5,6 +5,7 @@ import { serviceTranslationCopy } from "@/config/service-translations";
 import type { ServiceFaqKey } from "@/config/service-translations/types";
 import { moneyServiceCopy } from "@/config/money-service-copy";
 import { bodyRestorationCopy } from "@/config/body-restoration-copy";
+import { fullResprayEstimateSection } from "@/config/commercial-estimate-copy";
 
 const existingBaseLocales = new Set(["es", "en", "ru", "uk", "de", "pl"]);
 const baseKeys = ["body", "paint", "bumper"] as const;
@@ -47,7 +48,7 @@ export const translatedServicePages: readonly LocalizedServicePage[] = locales.f
       lead: content?.lead ?? base![1].split(/(?<=[.!?])\s/)[0], eyebrow: copy.service,
       heroImage: key === "door" ? "/images/body-repair.webp" : key === "bonnet" ? "/images/paint-booth.webp" : key === "wing" ? "/images/finished-car.webp" : undefined,
       heroAlt: `${name} - PaintLab Torrevieja`, benefits: [],
-      sections: [...sections, { heading: copy.costTitle, paragraphs: [key === "polish" || key === "headlights" ? copy.finishingCost : copy.cost] }, { heading: copy.geoTitle, paragraphs: [copy.geo] }],
+      sections: [...sections, { heading: copy.costTitle, paragraphs: [key === "polish" || key === "headlights" ? copy.finishingCost : copy.cost] }, ...(key === "fullPaint" ? [fullResprayEstimateSection(locale)] : []), { heading: copy.geoTitle, paragraphs: [copy.geo] }],
       hideDetailsTitle: true, processTitle: copy.processTitle,
       process: [copy.scope, copy.preparation, copy.finish].map((title, index) => ({ title, text: copy.process[index] })),
       faq: [...faqKeys[key].map((id) => ({ question: copy.faq[id][0], answer: copy.faq[id][1] })), ...(base ? [{ question: base[2], answer: base[3] }] : [])],

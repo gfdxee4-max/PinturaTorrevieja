@@ -7,6 +7,7 @@ import { getProjectPath } from "@/config/projects-i18n";
 import { projects } from "@/data/projects";
 import { bodyRestorationCopy } from "@/config/body-restoration-copy";
 import { paintQuoteComparison } from "@/config/paint-quote-comparison";
+import { fullResprayEstimateSection } from "@/config/commercial-estimate-copy";
 
 type Topic = "body" | "paint" | "bumper";
 const dedicatedLocales: readonly Locale[] = ["es", "en", "ru", "uk", "de", "pl"];
@@ -89,6 +90,7 @@ export function addArchitectureMoneyCoverage(page: ArchitecturePage): Architectu
     sections: [...page.sections.map((section, index) => costText && index === 0
       ? { ...section, paragraphs: [...section.paragraphs, costText] } : section),
       ...copy.map(([heading, paragraph]) => ({ heading, paragraphs: [paragraph] })),
+      ...(page.path === "/servicios/pintar-coche-completo" ? [fullResprayEstimateSection(locale)] : []),
       ...topics.filter((key): key is "body" | "paint" => key !== "bumper").flatMap((key) => restorationSections(locale, key))],
     faq: [...(page.faq ?? []), ...copy.map(([, , question, answer]) => ({ question, answer })), ...(costFaq ? [costFaq] : []), ...(topic === "paint" || isProblemHub ? [paintQuoteComparison[locale]] : [])],
     links: [...page.links, ...[...links, ...(isProblemHub ? restorationProof(locale) : [])]

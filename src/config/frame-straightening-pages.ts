@@ -13,6 +13,7 @@ import { projects } from "@/data/projects";
 import { projectsTranslations } from "@/config/projects-i18n";
 import { bodyWorkshopCommercialCopy } from "@/config/body-workshop-commercial-copy";
 import { bodyPanelRelatedLinks } from "@/config/body-panel-related";
+import { commercialEstimateCopy } from "@/config/commercial-estimate-copy";
 
 export function getFrameStraighteningPage(locale: string, slug: string): ArchitecturePage | undefined {
   if (!locales.includes(locale as Locale) || frameSlugs[locale as Locale] !== slug) return undefined;
@@ -41,7 +42,7 @@ export function getFrameStraighteningPage(locale: string, slug: string): Archite
       { heading: bodyRestorationCopy[l].paintHeading, paragraphs: [bodyRestorationCopy[l].paint, bodyWorkshopCommercialCopy[l].specialist] },
       { heading: c.questions[4], paragraphs: [c.cost] },
       { heading: c.questions[5], paragraphs: [c.time] },
-      { heading: c.questions[6], paragraphs: [c.photos] },
+      { heading: c.questions[6], paragraphs: [c.photos, commercialEstimateCopy[l][3]] },
       { heading: geoCoverageCopy[l].heading, paragraphs: [c.geo], links: [{ href: hub, label: geoCoverageCopy[l].links[0] }] },
     ],
     links: [...links, ...bodyPanelRelatedLinks(l, "frame"), { href: getProjectsPath(l), label: projectsTranslations[l].pageTitle }, ...projects.filter(p => p.slug === "restauracion-carroceria-danos-graves-torrevieja").map(p => ({ href: getProjectPath(l, p.slug), label: p.title[l] }))],
