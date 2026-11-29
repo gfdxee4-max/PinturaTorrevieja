@@ -77,6 +77,28 @@ function localized<T>(select: (value: Copy) => T): Record<Locale, T> {
 
 const imageRoot = "/images/projects/mercedes-v-class-rear-door";
 
+const detailAlt = {
+  es: ["Primer plano de la abolladura, los arañazos y las marcas rojas en la puerta del V-Class","Detalle del borde de la puerta repintada del V-Class junto al paso de rueda enmascarado"],
+  en: ["Close-up of the dent, scratches and red marks on the V-Class door","Close-up of the repainted V-Class door edge beside the masked wheel arch"],
+  ru: ["Крупный план вмятины, царапин и красных следов на двери V-Class","Край окрашенной двери V-Class рядом с закрытой плёнкой колёсной аркой"],
+  uk: ["Крупний план вм’ятини, подряпин і червоних слідів на дверях V-Class","Край пофарбованих дверей V-Class біля закритої плівкою колісної арки"],
+  de: ["Nahaufnahme der Delle, Kratzer und roten Spuren an der Tür der V-Klasse","Frisch lackierte Türkante der V-Klasse neben dem abgedeckten Radlauf"],
+  fr: ["Gros plan sur le creux, les rayures et les traces rouges de la porte du Classe V","Bord de la porte repeinte du Classe V près du passage de roue masqué"],
+  pl: ["Zbliżenie wgniecenia, rys i czerwonych śladów na drzwiach Klasy V","Krawędź polakierowanych drzwi Klasy V obok osłoniętego nadkola"],
+  nl: ["Close-up van de deuk, krassen en rode sporen op de deur van de V-Klasse","Rand van de gespoten deur van de V-Klasse naast de afgeplakte wielkast"],
+  it: ["Primo piano di ammaccatura, graffi e segni rossi sulla porta della Classe V","Bordo della porta riverniciata della Classe V accanto al passaruota mascherato"],
+  nb: ["Nærbilde av bulken, ripene og de røde merkene på døren til V-Klasse","Kanten på den lakkerte døren til V-Klasse ved den tildekkede hjulbuen"],
+  fi: ["Lähikuva V-sarjan oven lommosta, naarmuista ja punaisista jäljistä","V-sarjan maalatun oven reuna suojatun pyöränkaaren vieressä"],
+  da: ["Nærbillede af bulen, ridserne og de røde mærker på døren til V-Klassen","Kanten af den nylakerede dør på V-Klassen ved den afdækkede hjulkasse"],
+  sv: ["Närbild av bucklan, reporna och de röda märkena på V-klassens dörr","Kanten på V-klassens ommålade dörr intill den maskerade hjulbågen"],
+  sk: ["Detail preliačiny, škrabancov a červených stôp na dverách Triedy V","Hrana prelakovaných dverí Triedy V pri zakrytom leme blatníka"],
+  hu: ["Közelkép a V-osztály ajtaján látható horpadásról, karcokról és piros nyomokról","A V-osztály újrafényezett ajtajának éle a letakart kerékív mellett"],
+  bg: ["Близък план на вдлъбнатината, драскотините и червените следи по вратата на V-Class","Ръбът на боядисаната врата на V-Class до покритата арка на колелото"],
+  pt: ["Pormenor da mossa, dos riscos e das marcas vermelhas na porta da Classe V","Bordo da porta repintada da Classe V junto à cava da roda protegida"],
+  el: ["Κοντινό στο βαθούλωμα, τις γρατζουνιές και τα κόκκινα σημάδια στην πόρτα της V-Class","Άκρη της βαμμένης πόρτας της V-Class δίπλα στον καλυμμένο θόλο του τροχού"],
+  cs: ["Detail promáčkliny, škrábanců a červených stop na dveřích Třídy V","Hrana přelakovaných dveří Třídy V vedle zakrytého lemu blatníku"],
+} satisfies Record<Locale, [before: string, after: string]>;
+
 export const mercedesVClassProject: Project = {
   slug: "remont-pokraska-zadney-dveri-mercedes-v-class-torrevieja",
   vehicle: "Mercedes-Benz V-Class",
@@ -127,8 +149,8 @@ export const mercedesVClassProject: Project = {
     showTitle: false,
     beforeImage: `${imageRoot}/before-detail.webp`,
     afterImage: `${imageRoot}/after-detail.webp`,
-    altBefore: localized((value) => value.detailBeforeAlt),
-    altAfter: localized((value) => value.detailAfterAlt),
+    altBefore: Object.fromEntries(locales.map((locale) => [locale, detailAlt[locale][0]])) as Record<Locale, string>,
+    altAfter: Object.fromEntries(locales.map((locale) => [locale, detailAlt[locale][1]])) as Record<Locale, string>,
     beforeImageWidth: 1200,
     beforeImageHeight: 1600,
     afterImageWidth: 1200,

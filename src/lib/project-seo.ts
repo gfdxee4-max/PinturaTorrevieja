@@ -132,6 +132,10 @@ export function getProjectStructuredData(project: Project, locale: Locale) {
   const listUrl = getAbsoluteUrl(getProjectsPath(locale));
   const beforeImage = project.mediaKind === "gallery" ? undefined : getAbsoluteUrl(project.beforeImage);
   const afterImage = getAbsoluteUrl(project.afterImage);
+  const extraGallery = (project.gallery ?? []).filter((photo) => {
+    const url = getAbsoluteUrl(photo.src);
+    return url !== beforeImage && url !== afterImage;
+  });
   const hasVideoSchema = project.video && (project.mediaKind === "gallery" || Boolean(project.video.uploadDate));
 
   return {
@@ -168,7 +172,7 @@ export function getProjectStructuredData(project: Project, locale: Locale) {
         image: [
           ...(beforeImage ? [beforeImage] : []),
           afterImage,
-          ...(project.gallery ?? []).filter((photo) => photo.src !== project.afterImage).map((photo) => getAbsoluteUrl(photo.src)),
+          ...extraGallery.map((photo) => getAbsoluteUrl(photo.src)),
           ...(project.comparisons ?? []).flatMap((comparison) => [
             getAbsoluteUrl(comparison.beforeImage),
             getAbsoluteUrl(comparison.afterImage),
@@ -191,7 +195,7 @@ export function getProjectStructuredData(project: Project, locale: Locale) {
         width: project.afterImageWidth,
         height: project.afterImageHeight,
       },
-      ...(project.gallery ?? []).filter((photo) => photo.src !== project.afterImage).map((photo, index) => ({
+      ...extraGallery.map((photo, index) => ({
         "@type": "ImageObject",
         "@id": `${pageUrl}#gallery-image-${index + 1}`,
         contentUrl: getAbsoluteUrl(photo.src),

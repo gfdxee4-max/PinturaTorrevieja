@@ -111,9 +111,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
   }));
-  const projectDetailPages = projects.flatMap((project) =>
-    locales.map((locale) => ({
+  const projectDetailPages = projects.flatMap((project) => {
+    const images = [...new Set([
+      ...("beforeImage" in project ? [project.beforeImage] : []),
+      project.afterImage,
+      ...(project.gallery ?? []).map((photo) => photo.src),
+      ...(project.comparisons ?? []).flatMap(({ beforeImage, afterImage }) => [beforeImage, afterImage]),
+    ])].map(getAbsoluteUrl);
+
+    return locales.map((locale) => ({
       url: getAbsoluteUrl(getProjectPath(locale, project.slug)),
+      images,
       lastModified: new Date(project.publishedAt),
       alternates: {
         languages: {
@@ -123,8 +131,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
           "x-default": getAbsoluteUrl(getProjectPath(fallbackLocale, project.slug)),
         },
       },
-    })),
-  );
+    }));
+  });
   const localizedServiceSeoPages = localizedServicePages.map((page) => {
     const alternates = getLocalizedServiceAlternates(page);
     const languages = {
