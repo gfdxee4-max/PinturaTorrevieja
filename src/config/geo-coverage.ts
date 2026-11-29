@@ -19,6 +19,7 @@ export const geoAreaGroups = [
 ] as const;
 
 export type ServiceAreaContent = {
+  showBrands?: boolean;
   multibrand: MultibrandContent;
   specialist: string;
   workshop: string;
@@ -33,12 +34,12 @@ export type ServiceAreaContent = {
 
 export function addHubGeoCoverage(page: ArchitecturePage): ArchitecturePage {
   const locale = page.locale ?? "es";
-  const hasCityHub = geoCityLocales.includes(locale);
+  const hasCityHub = geoCityLocales.includes(locale) || page.hubKind === "cities";
   if (page.hubKind !== (hasCityHub ? "cities" : "services")) return page;
   const copy = geoCoverageCopy[locale];
   const commercial = bodyWorkshopCommercialCopy[locale];
   const servicesPath = locale === "es" ? "/servicios" : `/${locale}/servicios`;
-  const citiesPath = hasCityHub && locale !== "es" ? `/${locale}/ciudades` : "/ciudades";
+  const citiesPath = locale !== "es" ? `/${locale}/ciudades` : "/ciudades";
   const links: ServiceAreaContent["links"] = [];
   if (page.path !== servicesPath) links.push({ href: servicesPath, label: copy.links[0] });
   for (const [key, label] of [["body", copy.links[1]], ["paint", copy.links[2]], ["insurance", copy.links[3]], ["wheels", copy.links[4]]] as const) {
@@ -47,7 +48,7 @@ export function addHubGeoCoverage(page: ArchitecturePage): ArchitecturePage {
       ? ({ body: "/servicios/reparacion-carroceria", paint: "/servicios/pintura-coche" } as Partial<Record<typeof key, string>>)[key] : undefined;
     if (href) links.push({ href, label });
   }
-  if (page.path !== citiesPath) links.push({ href: citiesPath, label: `${copy.links[5]}${hasCityHub || locale === "es" ? "" : " (ES)"}` });
+  if (page.path !== citiesPath) links.push({ href: citiesPath, label: copy.links[5] });
   links.push({ href: createWhatsAppUrl(""), label: copy.links[6] });
   return {
     ...page,

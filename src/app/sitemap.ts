@@ -20,6 +20,7 @@ import { newWheelHubLocales } from "@/config/new-wheel-hubs";
 import { frameStraighteningPaths } from "@/config/frame-straightening-paths";
 import { getServiceLanguagePaths } from "@/lib/service-language-paths";
 import { findServiceTranslationGroup } from "@/config/service-translation-paths";
+import { citiesHubPaths, newCityHubLocales } from "@/config/geography-paths";
 
 function serviceAlternates(path: string) {
   if (!findServiceTranslationGroup(path)) return {};
@@ -28,6 +29,14 @@ function serviceAlternates(path: string) {
     ...Object.fromEntries(Object.entries(paths).map(([locale, href]) => [locale, getAbsoluteUrl(href!)])),
     ...(paths.es ? { "x-default": getAbsoluteUrl(paths.es) } : {}),
   } } } : {};
+}
+
+function cityAlternates(path: string) {
+  if (!Object.values(citiesHubPaths).includes(path)) return {};
+  return { alternates: { languages: {
+    ...Object.fromEntries(Object.entries(citiesHubPaths).map(([locale, href]) => [locale, getAbsoluteUrl(href)])),
+    "x-default": getAbsoluteUrl(citiesHubPaths.es),
+  } } };
 }
 
 export const dynamic = "force-static";
@@ -74,6 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map((page) => ({
       url: getAbsoluteUrl(page.path),
       ...serviceAlternates(page.path),
+      ...cityAlternates(page.path),
     }));
   const blogCategoryPages = (hasPublishedBlogArticles ? blogCategories : []).map(
     (category) => ({
@@ -140,10 +150,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { locale: "pl", kind: "services" },
   ] as const).map(({ locale, kind }) => ({
     url: getAbsoluteUrl(getArchitectureHubPath(locale, kind)),
+    ...cityAlternates(getArchitectureHubPath(locale, kind)),
     lastModified: new Date("2026-10-24T00:00:00.000Z"),
   }));
 
   return [
+    ...newCityHubLocales.map((locale) => ({ url: getAbsoluteUrl(citiesHubPaths[locale]), ...cityAlternates(citiesHubPaths[locale]) })),
     ...languagePages,
     ...newWheelHubLocales.map((locale) => ({ url: getAbsoluteUrl(getArchitectureHubPath(locale, "services")) })),
     ...localizedHubPages,

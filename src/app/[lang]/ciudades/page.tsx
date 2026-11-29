@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchitecturePage } from "@/components/page/architecture-page";
 import { getArchitectureMetadata } from "@/config/architecture";
+import { locales } from "@/config/locales";
 import {
   getArchitectureHubPage,
   isArchitectureHubLocale,
@@ -12,7 +13,7 @@ type LocalizedCitiesHubPageProps = {
 };
 
 export function generateStaticParams() {
-  return [{ lang: "en" }, { lang: "ru" }, { lang: "uk" }];
+  return locales.filter((locale) => locale !== "es").map((lang) => ({ lang }));
 }
 
 function getPage(lang: string) {

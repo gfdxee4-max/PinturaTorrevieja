@@ -9,6 +9,7 @@ import { createWhatsAppUrl } from "@/lib/whatsapp";
 import { getAbsoluteUrl } from "@/lib/seo";
 import { getFrameStraighteningPath } from "@/config/frame-straightening-paths";
 import { findServiceTranslationGroup, serviceTranslationPaths } from "@/config/service-translation-paths";
+import { existingCityHubLocales } from "@/config/geography-paths";
 
 export type ArchitectureLink = {
   href: string;
@@ -29,6 +30,7 @@ export type ArchitectureSection = {
 };
 
 export type ArchitecturePage = {
+  coverageAreas?: readonly string[];
   serviceArea?: ServiceAreaContent;
   path: string;
   locale?: Locale;
@@ -820,6 +822,7 @@ export function getArchitectureMetadata(page: ArchitecturePage): Metadata {
       type: "website",
       locale: dictionaries[locale].locale,
       alternateLocale: Object.entries(page.alternatePaths ?? {})
+        .filter(([language]) => page.hubKind !== "cities" || page.coverageAreas || existingCityHubLocales.includes(language as Locale))
         .map(([language]) => language as Locale)
         .filter((language) => language !== locale)
         .map((language) => dictionaries[language].locale),
@@ -855,7 +858,8 @@ export function getArchitectureStructuredData(page: ArchitecturePage) {
   const serviceId = `${url}#service`;
   const graph: Record<string, unknown>[] = [
     {
-      "@type": "WebPage",
+      "@type": page.coverageAreas ? "CollectionPage" : "WebPage",
+      spatialCoverage: page.coverageAreas?.map((name) => ({ "@type": "Place", name })),
       "@id": pageId,
       url,
       name: page.title,

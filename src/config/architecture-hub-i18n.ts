@@ -15,6 +15,8 @@ import { newWheelPages } from "@/config/wheel-locales";
 import { newInsurancePages } from "@/config/insurance-locales";
 import { getLocalizedServicePath, localizedServicePages } from "@/config/localized-service-pages";
 import { servicePages } from "@/config/service-pages";
+import { citiesHubPaths } from "@/config/geography-paths";
+import { getNewGeographicHubPage } from "@/config/geographic-hub-pages";
 
 function addTranslatedServiceLinks(page: ArchitecturePage): ArchitecturePage {
   if (page.hubKind !== "services") return page;
@@ -64,13 +66,7 @@ const hubPaths: Record<ArchitectureHubKind, Partial<Record<ArchitectureHubLocale
     ru: "/ru/servicios",
     uk: "/uk/servicios",
   },
-  cities: {
-    es: "/ciudades",
-    de: "/de/ciudades",
-    en: "/en/ciudades",
-    ru: "/ru/ciudades",
-    uk: "/uk/ciudades",
-  },
+  cities: citiesHubPaths,
 };
 
 export const architectureHubUi: Record<ArchitectureHubLocale, ArchitectureHubUiCopy> = {
@@ -483,6 +479,10 @@ export function getArchitectureHubNavItems(locale: ArchitectureHubLocale) {
 }
 
 export function getArchitectureHubPage(locale: ArchitectureHubLocale, kind: ArchitectureHubKind): ArchitecturePage {
+  if (kind === "cities") {
+    const geographicPage = getNewGeographicHubPage(locale);
+    if (geographicPage) return geographicPage;
+  }
   const alternatePaths = hubPaths[kind];
 
   if (locale === "es") {

@@ -11,7 +11,7 @@ export function ServiceAreaSection({ content }: { content: ServiceAreaContent })
         <p className="mt-4 max-w-4xl text-base leading-7 text-white/75">{content.intro}</p>
         <p id="workshop-area-bridge" className="mt-3 max-w-4xl text-base leading-7 text-white/75">{content.workshop}</p>
         <p id="paint-specialist-area-bridge" className="mt-3 max-w-4xl text-base leading-7 text-white/75">{content.specialist}</p>
-        <div id="multibrand-area-coverage" className="mt-7 border-y border-white/10 py-6">
+        {content.showBrands === false ? null : <div id="multibrand-area-coverage" className="mt-7 border-y border-white/10 py-6">
           <h3 className="max-w-4xl text-xl font-bold leading-snug text-white">{content.multibrand.heading}</h3>
           <p className="mt-3 max-w-5xl text-base leading-7 text-white/75">{content.multibrand.intro}</p>
           <dl className="mt-4">
@@ -45,7 +45,7 @@ export function ServiceAreaSection({ content }: { content: ServiceAreaContent })
               </ul>
             </div>
           ) : null}
-        </div>
+        </div>}
         <dl className="mt-6 grid gap-x-8 gap-y-5 md:grid-cols-2 xl:grid-cols-3">
           {content.groups.map((group) => (
             <div key={group.label} className="min-w-0">
