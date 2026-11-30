@@ -6,6 +6,7 @@ import type { ServiceFaqKey } from "@/config/service-translations/types";
 import { moneyServiceCopy } from "@/config/money-service-copy";
 import { bodyRestorationCopy } from "@/config/body-restoration-copy";
 import { fullResprayEstimateSection } from "@/config/commercial-estimate-copy";
+import { repairAssessmentCopy } from "@/config/repair-assessment-copy";
 
 const existingBaseLocales = new Set(["es", "en", "ru", "uk", "de", "pl"]);
 const baseKeys = ["body", "paint", "bumper"] as const;
@@ -36,7 +37,7 @@ export const translatedServicePages: readonly LocalizedServicePage[] = locales.f
       { heading: content.scope[0], paragraphs: content.scope.slice(1) },
       { heading: content.finish[0], paragraphs: content.finish.slice(1) },
     ] : [
-      { heading: base![0], paragraphs: [base![1]] },
+      { heading: base![0], paragraphs: key === "paint" ? [base![1], repairAssessmentCopy[locale][1]] : [base![1]] },
       ...(key === "body" ? [{ heading: restoration.bodyHeading, paragraphs: [restoration.body, ...(restoration.replacement ? [restoration.replacement] : [])] }]
         : key === "paint" ? [{ heading: restoration.paintHeading, paragraphs: [restoration.paint] }] : []),
     ];

@@ -8,6 +8,7 @@ import { projects } from "@/data/projects";
 import { bodyRestorationCopy } from "@/config/body-restoration-copy";
 import { paintQuoteComparison } from "@/config/paint-quote-comparison";
 import { fullResprayEstimateSection } from "@/config/commercial-estimate-copy";
+import { repairAssessmentCopy } from "@/config/repair-assessment-copy";
 
 type Topic = "body" | "paint" | "bumper";
 const dedicatedLocales: readonly Locale[] = ["es", "en", "ru", "uk", "de", "pl"];
@@ -63,7 +64,7 @@ export function addLocalizedMoneyCoverage(page: LocalizedServicePage): Localized
   return {
     ...page,
     sections: [...page.sections.map((section, index) => costText && index === 0
-      ? { ...section, paragraphs: [...section.paragraphs, costText] } : section), { heading, paragraphs: [paragraph] },
+      ? { ...section, paragraphs: [...section.paragraphs, costText] } : section), { heading, paragraphs: page.key === "paint" ? [paragraph, repairAssessmentCopy[page.locale][1]] : [paragraph] },
       ...(page.key === "bumper" ? [] : restorationSections(page.locale, page.key))],
     faq: [...(redundantFaq.has(`${page.locale}:${page.key}`) ? page.faq : [...page.faq, { question, answer }]), ...(page.key === "paint" ? [paintQuoteComparison[page.locale]] : [])],
     relatedLinks: [...page.relatedLinks, ...projectLinks(page.locale, page.key)
@@ -89,7 +90,7 @@ export function addArchitectureMoneyCoverage(page: ArchitecturePage): Architectu
     ...page,
     sections: [...page.sections.map((section, index) => costText && index === 0
       ? { ...section, paragraphs: [...section.paragraphs, costText] } : section),
-      ...copy.map(([heading, paragraph]) => ({ heading, paragraphs: [paragraph] })),
+    ...copy.map(([heading, paragraph]) => ({ heading, paragraphs: topic === "paint" ? [paragraph, repairAssessmentCopy[locale][1]] : [paragraph] })),
       ...(page.path === "/servicios/pintar-coche-completo" ? [fullResprayEstimateSection(locale)] : []),
       ...topics.filter((key): key is "body" | "paint" => key !== "bumper").flatMap((key) => restorationSections(locale, key))],
     faq: [...(page.faq ?? []), ...copy.map(([, , question, answer]) => ({ question, answer })), ...(costFaq ? [costFaq] : []), ...(topic === "paint" || isProblemHub ? [paintQuoteComparison[locale]] : [])],

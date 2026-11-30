@@ -14,6 +14,7 @@ import { projectsTranslations } from "@/config/projects-i18n";
 import { bodyWorkshopCommercialCopy } from "@/config/body-workshop-commercial-copy";
 import { bodyPanelRelatedLinks } from "@/config/body-panel-related";
 import { commercialEstimateCopy } from "@/config/commercial-estimate-copy";
+import { repairAssessmentCopy } from "@/config/repair-assessment-copy";
 
 export function getFrameStraighteningPage(locale: string, slug: string): ArchitecturePage | undefined {
   if (!locales.includes(locale as Locale) || frameSlugs[locale as Locale] !== slug) return undefined;
@@ -21,7 +22,7 @@ export function getFrameStraighteningPage(locale: string, slug: string): Archite
   const c = frameCopy[l], s = structuralServiceCopy[l], d = structuralRepairDetails[l];
   const hub = l === "es" ? "/servicios" : `/${l}/servicios`;
   const h1 = l === "es" ? "Bancada y enderezado de carrocería en Torrevieja" : s.frame[1];
-  const answers = [s.frame[2], s.frame[3], d.panels, s.welding[2], c.cost, c.time, c.photos];
+  const answers = [`${s.frame[2]} ${repairAssessmentCopy[l][0]}`, s.frame[3], d.panels, s.welding[2], c.cost, c.time, c.photos];
   const links = (["body", "insurance", "paint"] as const).flatMap(key => {
     const p = localizedServicePages.find(p => p.locale === l && p.key === key);
     if (p) return [{ href: getLocalizedServicePath(p), label: p.h1 }];
