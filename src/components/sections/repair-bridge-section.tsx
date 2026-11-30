@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Locale } from "@/config/i18n";
-import { repairBridgeCopy } from "@/config/repair-bridge-i18n";
+import { repairBridgeCopy, repairBridgePriorityCopy } from "@/config/repair-bridge-i18n";
+import { frameStraighteningPaths } from "@/config/frame-straightening-paths";
+import { serviceTranslationPaths } from "@/config/service-translation-paths";
 import { getArchitectureHubPath } from "@/config/architecture-hub-i18n";
 import { getLocalizedServicePath, localizedServicePages } from "@/config/localized-service-pages";
 import { Container } from "@/components/ui/container";
@@ -8,14 +10,15 @@ import { Section } from "@/components/ui/section";
 
 export function RepairBridgeSection({ locale }: { locale: Locale }) {
   const copy = repairBridgeCopy[locale];
-  const servicePath = (key: "body" | "paint" | "insurance") => {
-    if (locale === "es" && key === "body") return "/servicios/reparacion-carroceria";
-    if (locale === "es" && key === "paint") return "/servicios/pintura-coche";
-    const page = localizedServicePages.find((item) => item.locale === locale && item.key === key);
-    return page ? getLocalizedServicePath(page) : undefined;
-  };
+  const [sentence, fullPaint, frame] = repairBridgePriorityCopy[locale];
+  const labels = { ...copy.labels, fullPaint, frame };
+  const insurance = localizedServicePages.find((item) => item.locale === locale && item.key === "insurance");
   const paths = {
-    body: servicePath("body"), paint: servicePath("paint"), insurance: servicePath("insurance"),
+    body: serviceTranslationPaths.body[locale],
+    paint: serviceTranslationPaths.paint[locale],
+    fullPaint: serviceTranslationPaths.fullPaint[locale],
+    frame: frameStraighteningPaths[locale],
+    insurance: insurance ? getLocalizedServicePath(insurance) : undefined,
     services: getArchitectureHubPath(locale, "services"),
   };
 
@@ -29,11 +32,11 @@ export function RepairBridgeSection({ locale }: { locale: Locale }) {
           <div className="mt-6 space-y-4 text-base leading-8 text-white/70">
             {copy.paragraphs.map((paragraph, index) => (
               <p key={index}>
-                {paragraph.split(/(\{(?:body|paint|insurance|services)\})/g).map((part, partIndex) => {
-                  const token = part.match(/^\{(body|paint|insurance|services)\}$/)?.[1] as keyof typeof paths | undefined;
+                {(index === copy.paragraphs.length - 1 ? `${paragraph} ${sentence}` : paragraph).split(/(\{(?:body|paint|insurance|services|fullPaint|frame)\})/g).map((part, partIndex) => {
+                  const token = part.match(/^\{(body|paint|insurance|services|fullPaint|frame)\}$/)?.[1] as keyof typeof paths | undefined;
                   if (!token) return part;
                   const href = paths[token];
-                  return href ? <Link key={partIndex} href={href} className="font-medium text-white underline decoration-redline/70 underline-offset-4 transition hover:text-[#ff4d4d]">{copy.labels[token]}</Link> : copy.labels[token];
+                  return href ? <Link key={partIndex} href={href} prefetch={token === "fullPaint" || token === "frame" ? false : undefined} className="font-medium text-white underline decoration-redline/70 underline-offset-4 transition hover:text-[#ff4d4d]">{labels[token]}</Link> : labels[token];
                 })}
               </p>
             ))}

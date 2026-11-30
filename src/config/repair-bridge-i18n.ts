@@ -1,5 +1,27 @@
 import type { Locale } from "@/config/i18n";
 
+export const repairBridgePriorityCopy = {
+  es: ["Si el daño afecta a varias zonas, consulta cuándo conviene la {fullPaint} o valorar los {frame}.","pintura completa del coche","trabajos de bancada"],
+  en: ["For a finish that needs renewing across the whole car, see {fullPaint}. If a collision has distorted the structure, read about {frame}.","full car resprays","frame straightening"],
+  ru: ["Если покрытие нужно обновить по всему кузову, узнайте больше про {fullPaint}. При деформации кузова после ДТП могут понадобиться {frame}.","полную покраску автомобиля","стапельные работы"],
+  uk: ["Якщо покриття потрібно оновити на всьому кузові, дізнайтеся про {fullPaint}. У разі деформації після ДТП можуть знадобитися {frame}.","повне фарбування автомобіля","стапельні роботи"],
+  de: ["Wenn der Lack am ganzen Auto erneuert werden soll, erfahren Sie mehr über die {fullPaint}. Bei einer verformten Karosserie nach einem Unfall kommen {frame} infrage.","Komplettlackierung","Richtbankarbeiten"],
+  pl: ["Jeśli odnowienia wymaga całe nadwozie, sprawdź, na czym polega {fullPaint}. Po kolizji z odkształceniem konstrukcji może być potrzebne {frame}.","lakierowanie całego samochodu","prostowanie nadwozia na ramie naprawczej"],
+  fr: ["Selon les dégâts, la {body} peut être suivie d’une {paint}. Si toute la finition est à reprendre, voyez la {fullPaint} ; après une déformation due à un choc, renseignez-vous sur le {frame}.","peinture complète de la voiture","redressage sur marbre"],
+  nl: ["Bij plaatselijke schade kan {body} worden gecombineerd met {paint}. Is de hele laklaag aan vernieuwing toe, lees dan over {fullPaint}. Bij vervorming na een aanrijding kan {frame} nodig zijn.","de auto volledig overspuiten","richtbankwerk"],
+  it: ["A seconda dei danni, alla {body} può seguire la {paint}. Se occorre rinnovare tutta la finitura, valuta la {fullPaint}; se l’urto ha deformato la scocca, informati sulla {frame}.","verniciatura completa dell’auto","raddrizzatura su banco di riscontro"],
+  nb: ["Ved lokale skader kan {body} kombineres med {paint}. Hvis hele bilen trenger ny lakk, kan {fullPaint} være aktuelt. Etter en kollisjon med deformasjon kan det være behov for {frame}.","hellakkering","karosserioppretting på jigg"],
+  fi: ["Paikallisiin vaurioihin sopiva työ voi olla {body} ja {paint}. Jos koko pinta on uusittava, vaihtoehtona on {fullPaint}. Törmäyksessä vääntyneelle korille voi olla tarpeen {frame}.","auton ylimaalaus","korin oikaisu oikaisupenkissä"],
+  da: ["Ved lokale skader kan {body} kombineres med {paint}. Skal lakken fornyes på hele bilen, kan {fullPaint} være relevant. Efter et sammenstød med deformation kan der være behov for {frame}.","hellakering","karrosseriopretning på rettebænk"],
+  sv: ["Vid lokala skador kan {body} kombineras med {paint}. Behöver hela ytan förnyas kan {fullPaint} vara ett alternativ. Efter en kollision med deformation kan {frame} behövas.","hellackering av bilen","riktning av karossen i riktbänk"],
+  sk: ["Pri lokálnom poškodení sa môže spojiť {body} a {paint}. Ak treba obnoviť povrch celého vozidla, prichádza do úvahy {fullPaint}. Pri deformácii po nehode môže pomôcť {frame}.","celolak auta","rovnanie karosérie na stolici"],
+  hu: ["Helyi sérülésnél a {body} után {paint} következhet. Ha az egész felületet fel kell újítani, szóba jöhet a {fullPaint}; ütközés utáni deformációnál pedig a {frame}.","teljes autófényezés","karosszéria-egyengetés húzatópadon"],
+  bg: ["При локални повреди {body} може да се съчетае с {paint}. Ако цялото покритие се нуждае от обновяване, вариант е {fullPaint}. При деформация след удар може да се наложи {frame}.","цялостно боядисване на автомобила","изправяне на купето на стенд"],
+  pt: ["Em danos localizados, a {body} pode combinar-se com a {paint}. Se for preciso renovar todo o acabamento, consulte a {fullPaint}. Se a estrutura ficou deformada após um acidente, pode ser necessário o {frame}.","pintura completa do automóvel","alinhamento da carroçaria em bancada"],
+  el: ["Σε τοπικές ζημιές, η {body} μπορεί να συνδυαστεί με {paint}. Αν χρειάζεται ανανέωση όλης της επιφάνειας, δείτε την {fullPaint}. Σε παραμόρφωση μετά από σύγκρουση μπορεί να χρειαστεί {frame}.","ολική βαφή αυτοκινήτου","ευθυγράμμιση αμαξώματος σε καλίμπρα"],
+  cs: ["U místního poškození lze spojit práci, jako je {body}, se službou {paint}. Pokud je třeba obnovit celý povrch, připadá v úvahu {fullPaint}. Při deformaci po nehodě může být nutné {frame}.","celolak auta","rovnání karoserie na stolici"],
+} satisfies Record<Locale, [sentence: string, fullPaint: string, frame: string]>;
+
 export type RepairBridgeCopy = {
   heading: string;
   paragraphs: readonly string[];
