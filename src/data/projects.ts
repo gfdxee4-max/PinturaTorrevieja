@@ -40,7 +40,7 @@ export type ProjectDetailSection = {
 };
 
 type ProjectBase = {
-  video?: { id: string; title: LocalizedText; playLabel: LocalizedText; uploadDate?: string; thumbnailUrl?: string; privacyEnhanced?: boolean; watchLabel?: LocalizedText };
+  video?: { id: string; title: LocalizedText; playLabel: LocalizedText; uploadDate?: string; duration?: string; thumbnailUrl?: string; privacyEnhanced?: boolean; watchLabel?: LocalizedText };
   whatsappMessage?: LocalizedText;
   detailLayout?: "story";
   cardDetails?: boolean;

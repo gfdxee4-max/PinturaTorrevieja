@@ -210,6 +210,7 @@ export function getProjectStructuredData(project: Project, locale: Locale) {
         description: project.seoDescription[locale],
         thumbnailUrl: project.video.thumbnailUrl ?? afterImage,
         ...(project.video.uploadDate ? { uploadDate: project.video.uploadDate } : {}),
+        ...(project.video.duration ? { duration: project.video.duration } : {}),
         embedUrl: `https://${project.video.privacyEnhanced ? "www.youtube-nocookie.com" : "www.youtube.com"}/embed/${project.video.id}`,
         url: `https://www.youtube.com/shorts/${project.video.id}`,
         about: { "@id": `${pageUrl}#project` },

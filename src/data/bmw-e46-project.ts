@@ -218,6 +218,8 @@ export const bmwE46Project: Project = {
   galleryTitle: localized((value) => value.gallery),
   video: {
     id: "8rHqJ2_6els",
+    duration: "PT46S",
+    privacyEnhanced: true,
     uploadDate: "2026-10-08T01:00:20-07:00",
     title: localized((value) => value.video),
     playLabel: localized((value) => value.play),

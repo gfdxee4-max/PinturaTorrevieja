@@ -202,7 +202,7 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
                   {project.video ? (
                     <section className="mt-8" aria-labelledby="project-video-heading">
                       <h2 id="project-video-heading" className="mb-5 text-xl font-semibold">{project.video.title[locale]}</h2>
-                      <ProjectVideo videoId={project.video.id} title={project.video.title[locale]} playLabel={project.video.playLabel[locale]} poster={project.afterImage} />
+                      <ProjectVideo videoId={project.video.id} title={project.video.title[locale]} playLabel={project.video.playLabel[locale]} poster={project.afterImage} privacyEnhanced={project.video.privacyEnhanced} />
                     </section>
                   ) : null}
                 </div>

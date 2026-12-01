@@ -66,6 +66,7 @@ export const bmwWingProject: Project = {
   }],
   video: {
     id: "J0Vv1ASlVzc",
+    duration: "PT17S",
     title: localized(c => c.videoTitle),
     playLabel: localized(c => c.playLabel),
     watchLabel: localized(c => c.watchLabel),
