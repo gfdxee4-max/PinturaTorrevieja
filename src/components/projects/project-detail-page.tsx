@@ -20,6 +20,8 @@ import { getLocalizedServicePath, localizedServicePages } from "@/config/localiz
 import { getProjectServiceCategory, getProjectServiceLinks } from "@/config/thematic-links";
 import { getCityServiceLinks } from "@/config/city-service-pages";
 import { ThematicLinks } from "@/components/ui/thematic-links";
+import { verifiedBrandProjects } from "@/config/brand-directory";
+import { brandRepairCopy } from "@/config/brand-repair-copy";
 
 type ProjectDetailPageProps = {
   locale: Locale;
@@ -43,6 +45,9 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
   const dictionary = dictionaries[locale];
   const whatsappUrl = createWhatsAppUrl(project.whatsappMessage?.[locale] ?? `${dictionary.whatsapp}\n\n${project.headline[locale]}`);
   const descriptions = project.fullDescription[locale];
+  const ctaText = project.ctaText?.[locale] ?? (
+    verifiedBrandProjects.some(({ slug }) => slug === project.slug) ? brandRepairCopy[locale][1] : copy.ctaText
+  );
   const relatedLinks = (project.relatedLinks?.[locale] ?? []).map((link) => ({ ...link, href: getTranslatedServiceHref(link.href, locale) }));
   const wingService = project.slug === "reparacion-pintura-aleta-delantera-bmw-torrevieja"
     ? localizedServicePages.find((page) => page.locale === locale && page.key === "wing") : undefined;
@@ -92,7 +97,7 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
           </Container>
         </section>
 
-        {story && project.mediaKind !== "gallery" ? <ProjectRepairStory project={project} locale={locale} whatsappUrl={whatsappUrl} relatedLinks={relatedLinks} /> : <section className="py-10 sm:py-14 lg:py-16">
+        {story && project.mediaKind !== "gallery" ? <ProjectRepairStory project={project} locale={locale} whatsappUrl={whatsappUrl} relatedLinks={relatedLinks} ctaText={ctaText} /> : <section className="py-10 sm:py-14 lg:py-16">
           <Container>
             {project.mediaKind === "gallery" ? (
               <section aria-labelledby="project-gallery-heading">
@@ -250,7 +255,7 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
                 </div>
                 <div className="rounded-[6px] border border-white/14 bg-[#0a0a0a] p-6">
                   <h2 className="text-xl font-semibold leading-7 text-white">{copy.ctaTitle}</h2>
-                  <p className="mt-3 text-sm leading-6 text-white/60">{project.ctaText?.[locale] ?? copy.ctaText}</p>
+                  <p className="mt-3 text-sm leading-6 text-white/60">{ctaText}</p>
                   <Link href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-redline px-4 text-xs font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-[#f00000]">
                     <MessageCircle className="size-5" aria-hidden="true" />
                     {copy.ctaButton}

@@ -10,6 +10,8 @@ import { frameCopy } from "@/config/frame-straightening-copy";
 import { projects, getProjectsNewestFirst } from "@/data/projects";
 import { citiesHubPaths } from "@/config/geography-paths";
 import { serviceTranslationCopy } from "@/config/service-translations";
+import { brandRepairCopy } from "@/config/brand-repair-copy";
+import { structuralServiceCopy } from "@/config/structural-service-copy";
 
 export const directoryBrands = ["BMW", "Mercedes-Benz", "Audi", "Volkswagen", "Porsche", "Opel", "MINI", "smart", "Toyota", "Lexus", "Nissan", "Mazda", "Honda", "Mitsubishi", "Suzuki", "Subaru", "Infiniti", "Renault", "Peugeot", "Citroën", "DS Automobiles", "Alpine", "SEAT", "CUPRA", "Fiat", "Alfa Romeo", "Lancia", "Maserati", "Ferrari", "Lamborghini", "Abarth", "Jaguar", "Land Rover", "Range Rover", "Bentley", "Rolls-Royce", "Aston Martin", "MG", "Volvo", "Polestar", "Saab", "Hyundai", "Kia", "Genesis", "SsangYong / KGM", "Tesla", "Ford", "Chevrolet", "Jeep", "Dodge", "Chrysler", "Cadillac", "Škoda", "Dacia", "BYD", "OMODA", "JAECOO", "Lynk & Co", "XPENG", "Maxus", "Chery", "Geely"] as const;
 export const brandAliases: Record<string, readonly string[]> = { Volkswagen: ["VW"], "Mercedes-Benz": ["Mercedes"], "Škoda": ["Skoda"], "Citroën": ["Citroen"], "SsangYong / KGM": ["SsangYong", "KGM"] };
@@ -40,6 +42,9 @@ export const brandDirectoryLimits: Record<Locale, string> = {
 
 export function getBrandDirectoryPage(locale: Locale): ArchitecturePage {
   const copy = multibrandCopy[locale], geo = geoCoverageCopy[locale], c = bodyPanelCopy[locale];
+  const [inspection, estimate] = brandRepairCopy[locale];
+  const fullPaintLabel = locale === "es" ? "Pintura completa del coche" : serviceTranslationCopy[locale].services.fullPaint?.name;
+  if (!fullPaintLabel) throw new Error(`Missing full respray label: ${locale}`);
   return {
     path: brandDirectoryPaths[locale], locale, brandDirectory: true, alternatePaths: brandDirectoryPaths,
     title: `${copy.heading} | PaintLab Torrevieja`, description: copy.intro, h1: copy.heading,
@@ -47,8 +52,8 @@ export function getBrandDirectoryPage(locale: Locale): ArchitecturePage {
     whatsappMessage: locale === "es" ? "Hola PaintLab. Quiero una valoración de carrocería y pintura. Puedo enviar fotos e indicar la marca y el modelo." : serviceTranslationCopy[locale].message.replace("{service}", copy.heading),
     sections: [
       { heading: geo.workshop, paragraphs: [brandDirectoryLimits[locale]] },
-      { heading: c.inspection, paragraphs: [c.replacement], links: [{ href: getFrameStraighteningPath(locale), label: geo.links[1] }, { href: bodyPanelPaths.metal[locale], label: c.names[0] }, { href: bodyPanelPaths.underbody[locale], label: c.names[1] }] },
-      { heading: c.costQuestion, paragraphs: [frameCopy[locale].cost, c.photos] },
+      { heading: c.inspection, paragraphs: [c.replacement, inspection], links: [{ href: getFrameStraighteningPath(locale), label: structuralServiceCopy[locale].frame[0] }, { href: bodyPanelPaths.metal[locale], label: c.names[0] }, { href: bodyPanelPaths.underbody[locale], label: c.names[1] }] },
+      { heading: c.costQuestion, paragraphs: [frameCopy[locale].cost, estimate], links: [{ href: serviceTranslationPaths.fullPaint[locale], label: fullPaintLabel }] },
       { heading: geo.heading, paragraphs: [frameCopy[locale].geo], links: [{ href: citiesHubPaths[locale], label: geo.links[5] }] },
     ],
     links: [{ href: serviceTranslationPaths.body[locale], label: geo.links[1] }, { href: serviceTranslationPaths.paint[locale], label: geo.links[2] }, { href: locale === "es" ? "/servicios" : `/${locale}/servicios`, label: geo.links[0] }],

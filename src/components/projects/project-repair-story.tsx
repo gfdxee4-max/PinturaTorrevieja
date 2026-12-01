@@ -10,7 +10,7 @@ import { getTranslatedServiceHref } from "@/config/service-translation-paths";
 
 type ComparisonProject = Extract<Project, { beforeImage: string }>;
 
-export function ProjectRepairStory({ project, locale, whatsappUrl, relatedLinks }: { project: ComparisonProject; locale: Locale; whatsappUrl: string; relatedLinks: readonly ProjectLink[] }) {
+export function ProjectRepairStory({ project, locale, whatsappUrl, relatedLinks, ctaText }: { project: ComparisonProject; locale: Locale; whatsappUrl: string; relatedLinks: readonly ProjectLink[]; ctaText: string }) {
   const copy = projectsTranslations[locale];
   return (
     <section className="py-10 sm:py-14 lg:py-16" data-project-story>
@@ -67,7 +67,7 @@ export function ProjectRepairStory({ project, locale, whatsappUrl, relatedLinks 
           ) : null}
           <section className="rounded-[6px] border border-white/14 bg-[#0a0a0a] p-6" data-project-cta>
             <h2 className="text-xl font-semibold">{copy.ctaTitle}</h2>
-            <p className="mt-3 text-sm leading-6 text-white/60">{project.ctaText?.[locale] ?? copy.ctaText}</p>
+            <p className="mt-3 text-sm leading-6 text-white/60">{ctaText}</p>
             <Link href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 bg-redline px-4 text-xs font-semibold uppercase tracking-[0.08em] text-white transition hover:bg-[#f00000]">
               <MessageCircle className="size-5" aria-hidden="true" />{copy.ctaButton}
             </Link>
