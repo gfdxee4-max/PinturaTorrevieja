@@ -1,3 +1,5 @@
+import { getPaintDetailParagraph } from "@/config/paint-colour-copy";
+
 export type ServiceFaqItem = {
   question: string;
   answer: string;
@@ -330,6 +332,7 @@ export const servicePages = [
         paragraphs: [
           "La pintura de puerta de coche en Torrevieja requiere especial cuidado porque la puerta es una pieza grande, plana y muy visible. Cualquier diferencia de tono, ondulacion o borde mal integrado se nota al mirar el lateral del vehiculo. Los danos mas habituales son roces de aparcamiento, golpes de otras puertas, arañazos profundos, marcas cerca de manillas y reparaciones antiguas que han perdido brillo.",
           "Antes de pintar, revisamos si la puerta necesita reparacion de carroceria, si hay pequenas deformaciones, si el arañazo ha llegado a capas profundas o si bastaria con pulido. Esta decision evita pintar de mas y ayuda a elegir una solucion proporcionada al estado real del coche.",
+          getPaintDetailParagraph("es", "door"),
         ],
       },
       {
@@ -430,6 +433,7 @@ export const servicePages = [
         paragraphs: [
           "La pintura de capo en Torrevieja es importante porque el capot recibe sol directo, impactos de pequenas piedras, contaminacion de carretera y cambios de temperatura. Cuando la laca se quema, el brillo desaparece o aparecen manchas, el frontal del coche pierde presencia aunque el resto del vehiculo este cuidado.",
           "Antes de pintar el capo revisamos el estado de la superficie, la profundidad de los danos, los bordes, la zona cercana al parabrisas y la relacion visual con aletas y parachoques. Si hay golpes o deformaciones, se corrigen antes de aplicar pintura para evitar sombras o marcas bajo la laca.",
+          getPaintDetailParagraph("es", "bonnet"),
         ],
       },
       {
@@ -532,6 +536,7 @@ export const servicePages = [
         paragraphs: [
           "La pintura de aleta en Torrevieja resuelve danos frecuentes en pasos de rueda, esquinas, laterales y zonas cercanas al parachoques. Las aletas suelen recibir roces al aparcar, golpes leves, arañazos profundos y marcas producidas por piedras o suciedad de carretera. Como estan junto a piezas muy visibles, la reparacion debe quedar bien integrada.",
           "Revisamos si la aleta mantiene su forma, si hay deformacion, si el borde del paso de rueda esta afectado y si el color necesita una igualacion especial. La preparacion correcta evita que la pintura nueva destaque o que aparezcan irregularidades despues del acabado.",
+          getPaintDetailParagraph("es", "wing"),
         ],
       },
       {

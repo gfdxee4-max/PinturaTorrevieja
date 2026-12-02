@@ -12,6 +12,7 @@ import { bodyPanelCopy } from "@/config/body-panel-locales";
 import { structuralServiceCopy } from "@/config/structural-service-copy";
 import { translatedServicePages } from "@/config/translated-service-pages";
 import type { TranslatedServiceKey } from "@/config/service-translation-paths";
+import { getPaintColourSection, getPaintDetailParagraph } from "@/config/paint-colour-copy";
 
 export type ServicePageLocale = Locale;
 export type ServicePageKey = TranslatedServiceKey | "insurance" | "wheels";
@@ -1569,7 +1570,14 @@ export function getLocalizedServicePage(locale: string, slug: string) {
   } : enhanced;
   const additions = bodyPanelRelatedLinks(page.locale, page.key).filter(link => !result.relatedLinks.some(old => old.href === link.href));
   const extra = page.key === "body" || page.key === "paint" ? [{ heading: bodyPanelCopy[page.locale].inspection, paragraphs: [bodyElementScope[page.locale][page.key]] }] : [];
-  return { ...result, sections: [...result.sections, ...extra], relatedLinks: [...result.relatedLinks, ...additions] };
+  const detail = getPaintDetailParagraph(page.locale, page.key);
+  const sections = detail ? result.sections.map((section, index) => index === 0
+    ? { ...section, paragraphs: [...section.paragraphs, detail] } : section) : result.sections;
+  return {
+    ...result,
+    sections: [...sections, ...extra, ...(page.key === "paint" ? [getPaintColourSection(page.locale)] : [])],
+    relatedLinks: [...result.relatedLinks, ...additions],
+  };
 }
 
 export function getLocalizedServiceAlternates(page: LocalizedServicePage) {

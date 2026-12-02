@@ -4,6 +4,7 @@ import type { InformationKind } from "@/config/information-paths";
 import type { ServiceAreaContent } from "@/config/geo-coverage";
 import { addArchitectureMoneyCoverage } from "@/config/money-service-coverage";
 import { addPaintFinishingCoverage } from "@/config/paint-finishing-coverage";
+import { getPaintColourSection, getPaintDetailParagraph } from "@/config/paint-colour-copy";
 import { dictionaries, fallbackLocale, type Locale } from "@/config/i18n";
 import { getServiceAreaSchema } from "@/config/service-areas";
 import { siteConfig } from "@/config/site";
@@ -804,7 +805,12 @@ export function getArchitecturePage(path: string) {
   const key = findServiceTranslationGroup(path);
   const additions = key ? bodyPanelRelatedLinks("es", key).filter(link => !covered.links.some(old => old.href === link.href)) : [];
   const extra = key === "body" || key === "paint" ? [{ heading: bodyPanelCopy.es.inspection, paragraphs: [bodyElementScope.es[key]] }] : [];
-  const enhanced = { ...covered, sections: [...covered.sections, ...extra], links: [...covered.links, ...additions] };
+  const detail = getPaintDetailParagraph("es", key);
+  const sections = detail ? covered.sections.map((section, index) => index === 0
+    ? { ...section, paragraphs: [...section.paragraphs, detail] } : section) : covered.sections;
+  const paintLinks = key === "polish" && !covered.links.some(link => link.href === serviceTranslationPaths.fullPaint.es)
+    ? [{ href: serviceTranslationPaths.fullPaint.es, label: "Pintura completa del coche" }] : [];
+  const enhanced = { ...covered, sections: [...sections, ...extra, ...(key === "paint" ? [getPaintColourSection("es")] : [])], links: [...covered.links, ...additions, ...paintLinks] };
   return ["/servicios", "/servicios/reparacion-carroceria", "/servicios/pintura-coche", "/servicios/pintar-coche-completo", "/servicios/chapa-y-pintura"].includes(path)
     ? { ...enhanced, links: [...enhanced.links, { href: getFrameStraighteningPath("es"), label: "Bancada y enderezado de carrocería" }] }
     : enhanced;

@@ -19,7 +19,7 @@ const faqKeys: Record<TranslatedServiceKey, readonly ServiceFaqKey[]> = {
 const related: Record<TranslatedServiceKey, readonly TranslatedServiceKey[]> = {
   body: ["bodyPaint", "paint", "scratches"], paint: ["fullPaint", "body", "door"], bumper: ["body", "scratches", "paint"],
   bodyPaint: ["body", "paint", "fullPaint"], fullPaint: ["paint", "polish", "body"], scratches: ["polish", "paint", "bumper"],
-  polish: ["scratches", "paint", "headlights"], headlights: ["polish", "bonnet", "bumper"], door: ["wing", "bumper", "polish"],
+  polish: ["scratches", "paint", "headlights", "fullPaint"], headlights: ["polish", "bonnet", "bumper"], door: ["wing", "bumper", "polish"],
   bonnet: ["bumper", "wing", "polish"], wing: ["door", "bumper", "body"],
 };
 
