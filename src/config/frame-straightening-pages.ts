@@ -16,6 +16,7 @@ import { bodyPanelRelatedLinks } from "@/config/body-panel-related";
 import { commercialEstimateCopy } from "@/config/commercial-estimate-copy";
 import { repairAssessmentCopy } from "@/config/repair-assessment-copy";
 import { getLightCommercialCopy } from "@/config/light-commercial-repair-copy";
+import { collisionAssessmentCopy } from "@/config/collision-assessment-copy";
 
 export function getFrameStraighteningPage(locale: string, slug: string): ArchitecturePage | undefined {
   if (!locales.includes(locale as Locale) || frameSlugs[locale as Locale] !== slug) return undefined;
@@ -37,7 +38,7 @@ export function getFrameStraighteningPage(locale: string, slug: string): Archite
     eyebrow: s.frame[0], lead: s.frame[2], cta: geoCoverageCopy[l].links[6], whatsappMessage: c.message,
     sections: [
       { heading: s.frame[0], paragraphs: [s.frame[2], s.frame[3]] },
-      { heading: c.questions[1], paragraphs: [s.frame[3], d.structure, getLightCommercialCopy(l, "frame")] },
+      { heading: c.questions[1], paragraphs: [s.frame[3], d.structure, collisionAssessmentCopy[l][1], getLightCommercialCopy(l, "frame")] },
       { heading: c.questions[2], paragraphs: [d.panels] },
       { heading: c.questions[3], paragraphs: [s.welding[2], d.corrosion], links: [{ href: `${hub}#body-welding`, label: s.welding[0] }] },
       { heading: c.processHeading, paragraphs: [c.process] },

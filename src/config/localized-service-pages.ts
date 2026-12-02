@@ -14,6 +14,7 @@ import { translatedServicePages } from "@/config/translated-service-pages";
 import type { TranslatedServiceKey } from "@/config/service-translation-paths";
 import { getPaintColourSection, getPaintDetailParagraph } from "@/config/paint-colour-copy";
 import { getLightCommercialCopy } from "@/config/light-commercial-repair-copy";
+import { collisionAssessmentCopy } from "@/config/collision-assessment-copy";
 
 export type ServicePageLocale = Locale;
 export type ServicePageKey = TranslatedServiceKey | "insurance" | "wheels";
@@ -1573,7 +1574,9 @@ export function getLocalizedServicePage(locale: string, slug: string) {
   const extra = page.key === "body" || page.key === "paint" ? [{ heading: bodyPanelCopy[page.locale].inspection, paragraphs: [bodyElementScope[page.locale][page.key]] }] : [];
   const detail = getPaintDetailParagraph(page.locale, page.key);
   const commercial = getLightCommercialCopy(page.locale, page.key);
-  const additionsToCopy = [detail, commercial].filter((paragraph): paragraph is string => Boolean(paragraph));
+  const collision = page.key === "body" ? collisionAssessmentCopy[page.locale][0]
+    : page.key === "insurance" ? collisionAssessmentCopy[page.locale][2] : undefined;
+  const additionsToCopy = [detail, commercial, collision].filter((paragraph): paragraph is string => Boolean(paragraph));
   const sections = additionsToCopy.length ? result.sections.map((section, index) => index === 0
     ? { ...section, paragraphs: [...section.paragraphs, ...additionsToCopy] } : section) : result.sections;
   return {

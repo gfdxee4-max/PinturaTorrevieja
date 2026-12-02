@@ -6,6 +6,7 @@ import { addArchitectureMoneyCoverage } from "@/config/money-service-coverage";
 import { addPaintFinishingCoverage } from "@/config/paint-finishing-coverage";
 import { getPaintColourSection, getPaintDetailParagraph } from "@/config/paint-colour-copy";
 import { getLightCommercialCopy } from "@/config/light-commercial-repair-copy";
+import { collisionAssessmentCopy } from "@/config/collision-assessment-copy";
 import { dictionaries, fallbackLocale, type Locale } from "@/config/i18n";
 import { getServiceAreaSchema } from "@/config/service-areas";
 import { siteConfig } from "@/config/site";
@@ -808,7 +809,7 @@ export function getArchitecturePage(path: string) {
   const extra = key === "body" || key === "paint" ? [{ heading: bodyPanelCopy.es.inspection, paragraphs: [bodyElementScope.es[key]] }] : [];
   const detail = getPaintDetailParagraph("es", key);
   const commercial = getLightCommercialCopy("es", key);
-  const additionsToCopy = [detail, commercial].filter((paragraph): paragraph is string => Boolean(paragraph));
+  const additionsToCopy = [detail, commercial, key === "body" ? collisionAssessmentCopy.es[0] : undefined].filter((paragraph): paragraph is string => Boolean(paragraph));
   const sections = additionsToCopy.length ? covered.sections.map((section, index) => index === 0
     ? { ...section, paragraphs: [...section.paragraphs, ...additionsToCopy] } : section) : covered.sections;
   const paintLinks = key === "polish" && !covered.links.some(link => link.href === serviceTranslationPaths.fullPaint.es)
