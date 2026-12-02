@@ -1,4 +1,5 @@
 import { getPaintDetailParagraph } from "@/config/paint-colour-copy";
+import { getLightCommercialCopy } from "@/config/light-commercial-repair-copy";
 
 export type ServiceFaqItem = {
   question: string;
@@ -333,6 +334,7 @@ export const servicePages = [
           "La pintura de puerta de coche en Torrevieja requiere especial cuidado porque la puerta es una pieza grande, plana y muy visible. Cualquier diferencia de tono, ondulacion o borde mal integrado se nota al mirar el lateral del vehiculo. Los danos mas habituales son roces de aparcamiento, golpes de otras puertas, arañazos profundos, marcas cerca de manillas y reparaciones antiguas que han perdido brillo.",
           "Antes de pintar, revisamos si la puerta necesita reparacion de carroceria, si hay pequenas deformaciones, si el arañazo ha llegado a capas profundas o si bastaria con pulido. Esta decision evita pintar de mas y ayuda a elegir una solucion proporcionada al estado real del coche.",
           getPaintDetailParagraph("es", "door"),
+          getLightCommercialCopy("es", "door"),
         ],
       },
       {

@@ -16,6 +16,7 @@ import { citiesHubPaths } from "@/config/geography-paths";
 import { getProjectPath, getProjectsPath, projectsTranslations } from "@/config/projects-i18n";
 import { projects } from "@/data/projects";
 import { getPaintDetailParagraph } from "@/config/paint-colour-copy";
+import { getLightCommercialCopy } from "@/config/light-commercial-repair-copy";
 
 const spanish = {
   location: "en Torrevieja", service: "Servicios de PaintLab", preparation: "Preparación y acabado", costTitle: "Valoración del coste de reparación",
@@ -73,6 +74,7 @@ export function getBodyPanelPage(path: string): ArchitecturePage | undefined {
   const finishing = locale === "es" ? "La chapa y el color se revisan junto a las piezas vecinas. Se comprueban bordes, brillo y reflejos; la necesidad de pintar o difuminar zonas contiguas se acuerda tras evaluar el vehículo."
     : serviceTranslationCopy[locale].faq.colour[1];
   const paintDetail = getPaintDetailParagraph(locale, topic);
+  const commercial = getLightCommercialCopy(locale, topic);
   const firstFaq = text ? { question: text.question, answer: text.answer } : { question: c.protectionQuestion, answer: c.protection };
   const lastFaq = text ? { question: locale === "es" ? "¿Cómo se valora el color respecto a las piezas vecinas?" : serviceTranslationCopy[locale].faq.colour[0], answer: finishing }
     : { question: timingQuestions[locale], answer: frameCopy[locale].time };
@@ -81,7 +83,7 @@ export function getBodyPanelPage(path: string): ArchitecturePage | undefined {
     h1: `${name} ${ui.location}`, description: `${name} ${ui.location}. ${lead}`,
     eyebrow: ui.service, lead, cta: ui.cta, whatsappMessage: ui.message.replace("{service}", name),
     sections: [
-      { heading: c.inspection, paragraphs: [...paragraphs, c.replacement] },
+      { heading: c.inspection, paragraphs: [...paragraphs, c.replacement, ...(commercial ? [commercial] : [])] },
       ...(topic !== "underbody" ? [{ heading: ui.preparation, paragraphs: [preparation, ...(topic === "metal" ? [rust.paint] : [finishing]), ...(paintDetail ? [paintDetail] : [])] }] : []),
       { heading: ui.costTitle, paragraphs: [ui.cost, c.photos] },
       { heading: geo.heading, paragraphs: [geo.workshop, frameCopy[locale].geo, geo.visit], links: [{ href: citiesHubPaths[locale], label: geo.links[5] }] },

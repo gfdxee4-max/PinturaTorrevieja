@@ -1,6 +1,7 @@
 import { locales, type Locale } from "@/config/i18n";
 import type { Project } from "@/data/projects";
 import { mercedesTranslations } from "@/data/mercedes-v-class-i18n";
+import { getLightCommercialCopy } from "@/config/light-commercial-repair-copy";
 
 export type MercedesProjectCopy = {
   title: string;
@@ -156,7 +157,7 @@ export const mercedesVClassProject: Project = {
     afterImageWidth: 1200,
     afterImageHeight: 1600,
   }],
-  ctaText: localized((value) => value.cta),
+  ctaText: Object.fromEntries(locales.map((locale) => [locale, getLightCommercialCopy(locale, "caseEstimate")])) as Record<Locale, string>,
   relatedServicesTitle: { en: "Related services", ru: "Связанные услуги", uk: "Пов’язані послуги" },
   relatedLinks: {
     en: [
