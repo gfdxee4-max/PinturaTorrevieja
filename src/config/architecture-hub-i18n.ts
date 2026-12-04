@@ -108,7 +108,7 @@ export const architectureHubUi: Record<ArchitectureHubLocale, ArchitectureHubUiC
     home: "Inicio",
     informationHeading: "Informacion clara antes de reparar.",
     informationText:
-      "Cada pagina esta pensada para ayudar a elegir el siguiente paso sin promesas inventadas: enviar fotos, comparar servicios o pedir una consulta.",
+      "Consulta nuestros servicios y ejemplos de trabajos realizados. Envíanos fotos de tu coche por WhatsApp para una primera valoración de la reparación.",
     relatedPages: "Paginas relacionadas",
     faqHeading: "Preguntas frecuentes",
     consultation: "Consulta",
@@ -149,7 +149,7 @@ export const architectureHubUi: Record<ArchitectureHubLocale, ArchitectureHubUiC
     home: "Home",
     informationHeading: "Clear information before the repair.",
     informationText:
-      "Each page helps you choose the next practical step: send photos, compare services or request an initial assessment.",
+      "Explore our services and examples of completed work. Send us photos of your car via WhatsApp for an initial repair assessment.",
     relatedPages: "Related pages",
     faqHeading: "Frequently asked questions",
     consultation: "Enquiry",
@@ -170,7 +170,7 @@ export const architectureHubUi: Record<ArchitectureHubLocale, ArchitectureHubUiC
     home: "Главная",
     informationHeading: "Понятная информация до начала ремонта.",
     informationText:
-      "Каждая страница помогает выбрать следующий шаг: отправить фотографии, сравнить услуги или запросить предварительную оценку.",
+      "Ознакомьтесь с нашими услугами и примерами выполненных работ. Отправьте фотографии автомобиля через WhatsApp для предварительной оценки ремонта.",
     relatedPages: "Связанные страницы",
     faqHeading: "Частые вопросы",
     consultation: "Консультация",
@@ -191,7 +191,7 @@ export const architectureHubUi: Record<ArchitectureHubLocale, ArchitectureHubUiC
     home: "Головна",
     informationHeading: "Зрозуміла інформація до початку ремонту.",
     informationText:
-      "Кожна сторінка допомагає обрати наступний крок: надіслати фотографії, порівняти послуги або запросити попередню оцінку.",
+      "Ознайомтеся з нашими послугами та прикладами виконаних робіт. Надішліть фотографії автомобіля через WhatsApp для попередньої оцінки ремонту.",
     relatedPages: "Пов’язані сторінки",
     faqHeading: "Часті запитання",
     consultation: "Консультація",
