@@ -432,7 +432,7 @@ export const serviceArchitecturePages: ArchitecturePage[] = [
     h1: "Pintar coche completo",
     eyebrow: "Servicio",
     lead:
-      "Pagina para trabajos amplios donde no basta con una pieza aislada y se necesita valorar el vehiculo como conjunto.",
+      "¿La pintura está deteriorada en varias zonas? Envíanos fotos del coche por WhatsApp para valorar si conviene pintarlo entero o reparar solo algunas piezas.",
     cta: "Consultar pintura completa",
     sections: [
       {
