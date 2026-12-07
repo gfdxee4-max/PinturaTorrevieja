@@ -1,5 +1,27 @@
 import type { Locale } from "@/config/i18n";
 
+export const repairBridgeWeldingCopy = {
+  es: ["Si hay metal dañado, consulta nuestro servicio de", "soldadura de carrocería"],
+  en: ["For damaged metal panels, see our service for", "car body welding"],
+  ru: ["Если повреждён металл, узнайте, когда нужна", "сварка кузова"],
+  uk: ["Якщо метал пошкоджено, дізнайтеся, коли потрібне", "зварювання кузова"],
+  de: ["Bei Schäden am Metall finden Sie hier Informationen über", "Schweißarbeiten an der Karosserie"],
+  fr: ["Si le métal est endommagé, découvrez notre service de", "soudure de carrosserie"],
+  pl: ["Przy uszkodzeniach blachy sprawdź, kiedy może pomóc", "spawanie karoserii"],
+  nl: ["Bij beschadigd plaatwerk leest u hier meer over", "laswerk aan de carrosserie"],
+  it: ["Se il metallo è danneggiato, scopri quando serve la", "saldatura della carrozzeria"],
+  nb: ["Ved skader i metallet kan du lese mer om", "sveising av bilkarosseri"],
+  fi: ["Jos pelti on vaurioitunut, lue, milloin voi olla tarpeen tehdä", "auton korihitsaus"],
+  da: ["Hvis metallet er beskadiget, kan du læse mere om", "svejsning af bilkarrosseri"],
+  sv: ["Om plåten är skadad kan du läsa mer om", "svetsning av bilkaross"],
+  sk: ["Ak je plech poškodený, zistite, kedy je potrebné", "zváranie karosérie"],
+  hu: ["Sérült lemez esetén nézze meg, mikor lehet szükséges a", "karosszériahegesztés"],
+  bg: ["Ако металът е повреден, вижте кога е необходимо", "заваряване на автомобилна каросерия"],
+  pt: ["Se a chapa estiver danificada, consulte o nosso serviço de", "soldadura de carroçaria"],
+  el: ["Αν έχει υποστεί ζημιά η λαμαρίνα, δείτε πότε χρειάζεται", "συγκόλληση αμαξώματος"],
+  cs: ["Pokud je plech poškozený, zjistěte, kdy je potřeba", "svařování karoserie"],
+} as const satisfies Record<Locale, readonly [string, string]>;
+
 export const repairBridgePriorityCopy = {
   es: ["Si el daño afecta a varias zonas, consulta cuándo conviene la {fullPaint} o valorar los {frame}.","pintura completa del coche","trabajos de bancada"],
   en: ["For a finish that needs renewing across the whole car, see {fullPaint}. If a collision has distorted the structure, read about {frame}.","full car resprays","frame straightening"],
