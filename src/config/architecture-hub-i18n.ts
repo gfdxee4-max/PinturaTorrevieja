@@ -10,7 +10,7 @@ import { getProjectsPath } from "@/config/projects-i18n";
 import { notFound } from "next/navigation";
 import { polishServicePages } from "@/config/polish-service-pages";
 import { locales } from "@/config/locales";
-import { newWheelHubPaths, newWheelHubUi, newWheelHubPages } from "@/config/new-wheel-hubs";
+import { newWheelHubPaths, sharedHubUi, newWheelHubPages } from "@/config/new-wheel-hubs";
 import { newWheelPages } from "@/config/wheel-locales";
 import { newInsurancePages } from "@/config/insurance-locales";
 import { getLocalizedServicePath, localizedServicePages } from "@/config/localized-service-pages";
@@ -89,7 +89,7 @@ const hubPaths: Record<ArchitectureHubKind, Partial<Record<ArchitectureHubLocale
 };
 
 export const architectureHubUi: Record<ArchitectureHubLocale, ArchitectureHubUiCopy> = {
-  ...newWheelHubUi,
+  ...sharedHubUi,
   pl: {
     navigation: "Nawigacja", languageMenu: "Język", menu: "Menu", services: "Usługi", cities: "Obszar obsługi", works: "Realizacje", faq: "FAQ", contact: "Kontakt", about: "O nas", call: "Zadzwoń", internalLinks: "Powiązane strony", home: "Strona główna", informationHeading: "Jasne informacje przed naprawą.", informationText: "Porównaj usługi, zobacz rzeczywiste realizacje lub prześlij zdjęcia do wstępnej oceny.", relatedPages: "Powiązane strony", faqHeading: "Najczęściej zadawane pytania", consultation: "Zapytanie", sendPhotos: "Prześlij zdjęcia samochodu przez WhatsApp.",
   },

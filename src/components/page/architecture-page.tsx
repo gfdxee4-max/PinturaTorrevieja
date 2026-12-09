@@ -62,7 +62,9 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
   const photoPrompt = getServicePhotoPrompt(locale, connections?.category);
   const usesSharedServiceCopy = locale !== "es" && connections && connections.category !== "wheels"
     && newWheelHubLocales.some(item => item === locale);
-  const informationHeading = usesSharedServiceCopy ? serviceTopicCopy[locale].details ?? page.serviceLabel ?? page.eyebrow : ui.informationHeading;
+  const informationHeading = usesSharedServiceCopy
+    ? serviceTopicCopy[locale].details ?? page.serviceLabel ?? page.eyebrow
+    : newWheelHubLocales.some(item => item === locale) ? serviceTopicCopy[locale].details ?? page.h1 : ui.informationHeading;
   const estimateHeading = photoPrompt ?? (usesSharedServiceCopy ? serviceTranslationCopy[locale].cta : ui.sendPhotos);
   const leadType = page.cityKey ? "city" : page.informationKind ?? (page.hubKind === "services" ? "service_hub" :
     page.hubKind === "cities" ? "city_hub" : page.brandDirectory ? "brands" : connections ? "service" : "other");

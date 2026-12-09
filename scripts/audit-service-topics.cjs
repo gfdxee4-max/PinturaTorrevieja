@@ -33,10 +33,10 @@ async function main() {
     const rows = [];
     for (let i = 0; i < routes.length; i += 24) {
       const batch = routes.slice(i, i + 24).map(route => [route, fs.readFileSync(path.join(app, route + ".html"), "utf8")]);
-      rows.push(...await page.evaluate(batch => batch.flatMap(([route, source]) => {
+      rows.push(...await page.evaluate(batch => batch.map(([route, source]) => {
         const doc = new DOMParser().parseFromString(source, "text/html");
-        const main = doc.querySelector('main[data-lead-type="service"][data-lead-service]');
-        if (!main) return [];
+        const main = doc.querySelector("main");
+        if (!main) throw new Error(route + ": missing SSR main");
         const text = nodes => [...nodes].map(node => node.textContent.trim()).filter(Boolean);
         const sectionLabels = text([...main.querySelectorAll("h2, p")].filter(node =>
           node.tagName === "H2" || node.classList.contains("uppercase")));
@@ -46,26 +46,44 @@ async function main() {
           const url = new URL(link.href);
           return [url.pathname, url.searchParams.get("text")];
         });
-        return [{ route, key: main.dataset.leadService, locale: doc.documentElement.lang, sectionLabels, cta, messages }];
+        return { route, key: main.dataset.leadType === "service" ? main.dataset.leadService : undefined,
+          locale: doc.documentElement.lang, sectionLabels, cta, messages,
+          headings: text(main.querySelectorAll("h1")),
+          steps: text(main.querySelectorAll("ol li")),
+          faq: text(main.querySelectorAll("#faq h3, #faq p, details")),
+          images: [...main.querySelectorAll("img")].map(img => [img.getAttribute("src"), img.getAttribute("alt")]),
+          links: [...main.querySelectorAll('a[href^="/"]')].map(a => [a.getAttribute("href"), a.textContent.trim()]),
+          video: [...doc.querySelectorAll('script[type="application/ld+json"]')].reduce((n, script) =>
+            n + (script.textContent.match(/"@type"\s*:\s*"VideoObject"/g) ?? []).length, 0) };
       }), batch));
     }
 
-    assert.equal(rows.length, 380);
-    assert.equal(new Set(rows.map(row => row.key)).size, 20);
+    assert.equal(rows.length, 874);
+    assert.equal(rows.reduce((n, row) => n + row.video, 0), 38);
+    const services = rows.filter(row => row.key);
+    assert.equal(services.length, 380);
+    assert.equal(new Set(services.map(row => row.key)).size, 20);
     const byLocale = {};
-    for (const { route, key, locale, sectionLabels, cta, messages } of rows) {
-      byLocale[locale] = (byLocale[locale] ?? 0) + 1;
-      assert(messages.length && messages.every(([number, text]) => number === "/34610960974" && text?.trim()), route + ": WhatsApp");
+    for (const { route, key, locale, sectionLabels, cta, messages, headings, images } of rows) {
+      if (key) byLocale[locale] = (byLocale[locale] ?? 0) + 1;
+      const prefix = route.split("/")[1];
+      assert.equal(locale, wheelTerms[prefix] ? prefix : "es", route + ": HTML language");
+      assert(headings.length === 1 && headings[0], route + ": localized H1");
+      assert(images.every(([, alt]) => alt !== null), route + ": missing ALT attribute");
+      assert((!key || messages.length) && messages.every(([number, text]) => number === "/34610960974" && text?.trim()), route + ": WhatsApp");
       if (key === "wheels") continue;
       const pattern = wheelTerms[locale];
       assert(pattern, route + ": missing locale-specific vocabulary");
-      const wrongLabel = [...sectionLabels, ...cta, ...messages.map(([, message]) => message)]
+      const labels = key ? sectionLabels : sectionLabels.filter(label =>
+        /^(?:Il lavoro parte dalle condizioni del cerchio|Arbeid tilpasset felgens tilstand|Kunnostus vanteen kunnon mukaan|Åtgärder efter fälgens skick|Recuperação de acordo com o estado da jante|Εργασία ανάλογα με την κατάσταση της ζάντας|Zo verloopt de velgenrenovatie|Invia le foto dei cerchi)$/iu.test(label));
+      const wrongLabel = [...labels, ...cta, ...(key ? messages.map(([, message]) => message) : [])]
         .find(label => pattern.test(label.replace(/\bwheel arches?\b/gi, "").replace(/\bwheel arch\b/gi, "")));
       assert(!wrongLabel, route + ": wheel-specific interface copy: " + wrongLabel);
     }
     assert.equal(Object.keys(byLocale).length, 19);
     assert(Object.values(byLocale).every(count => count === 20));
-    console.log({ servicePages: rows.length, locales: Object.keys(byLocale).length, sitemapUrls: routes.length, imageLocations: images });
+    if (process.env.AUDIT_TOPIC_REPORT) fs.writeFileSync(process.env.AUDIT_TOPIC_REPORT, JSON.stringify(rows));
+    console.log({ pages: rows.length, servicePages: services.length, locales: Object.keys(byLocale).length, sitemapUrls: routes.length, imageLocations: images });
   } finally {
     await browser.close();
   }

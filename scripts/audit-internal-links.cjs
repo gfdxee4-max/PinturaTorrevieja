@@ -13,7 +13,7 @@ async function main() {
   if (!response.ok) throw new Error("Sitemap unavailable");
   const xml = await response.text();
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => decode(match[1]));
-  if (urls.length !== 836 || new Set(urls).size !== urls.length) throw new Error("Unexpected or duplicate sitemap URLs");
+  if (urls.length !== 874 || new Set(urls).size !== urls.length) throw new Error("Unexpected or duplicate sitemap URLs");
   const errors = [], rows = {}, externalTargets = new Set(), queue = urls.slice();
   await Promise.all(Array.from({ length: 10 }, async () => {
     while (queue.length) {
