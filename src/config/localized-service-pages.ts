@@ -1276,7 +1276,7 @@ export const localizedServicePages: readonly LocalizedServicePage[] = [
       {
         heading: "Bumper Respray or Wider Body Repair?",
         paragraphs: [
-          "A bumper repair page should remain focused on the bumper itself. If an impact also affects a wing, bonnet, boot lid or the alignment of neighbouring panels, those areas are assessed as car body repair rather than being included automatically in a bumper respray.",
+          "If an impact also affects a wing, bonnet, boot lid or the alignment of neighbouring panels, those areas are assessed as car body repair rather than being included automatically in a bumper respray.",
           "PaintLab separates the work so the customer understands which damage belongs to the bumper and which requires a broader bodywork plan. Each area can then be prepared and painted using the appropriate method.",
         ],
       },

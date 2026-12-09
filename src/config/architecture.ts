@@ -556,7 +556,7 @@ export const serviceArchitecturePages: ArchitecturePage[] = [
     h1: "Reparacion de aranazos de coche",
     eyebrow: "Servicio",
     lead:
-      "Pagina para distinguir entre marcas que pueden mejorar con pulido y aranazos que requieren pintura.",
+      "Algunas marcas superficiales pueden mejorar con un pulido. Si el arañazo ha atravesado el barniz, puede ser necesario repintar la zona.",
     cta: "Consultar aranazos",
     sections: [
       {
