@@ -15,7 +15,7 @@ import { Container } from "@/components/ui/container";
 import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import {
   getLocalizedServicePath,
-  localizedServicePageUi,
+  getLocalizedServicePageUi,
   type LocalizedServicePage as LocalizedServicePageData,
 } from "@/config/localized-service-pages";
 import { dictionaries, localizedPath } from "@/config/i18n";
@@ -27,6 +27,8 @@ import { createWhatsAppUrl } from "@/lib/whatsapp";
 import { getServiceLanguagePaths } from "@/lib/service-language-paths";
 import { getServiceConnections, projectLinks } from "@/config/thematic-links";
 import { ThematicLinks } from "@/components/ui/thematic-links";
+import { getServicePhotoAlt } from "@/config/service-photo-alt";
+import { getServicePhotoPrompt } from "@/config/service-topic-copy";
 
 type LocalizedServicePageProps = {
   page: LocalizedServicePageData;
@@ -36,14 +38,10 @@ const benefitIcons = [ShieldCheck, SprayCan, Camera] as const;
 
 export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
   const dictionary = dictionaries[page.locale];
-  const baseUi = localizedServicePageUi[page.locale];
-  const isNewInsurancePage = page.key === "insurance" && !["en", "ru", "uk", "de", "pl"].includes(page.locale);
-  const ui = isNewInsurancePage ? {
-    ...baseUi,
-    benefitsEyebrow: page.eyebrow,
-    detailsEyebrow: page.eyebrow,
-    processEyebrow: page.processTitle ?? page.h1,
-  } : baseUi;
+  const ui = getLocalizedServicePageUi(page);
+  const photoPrompt = getServicePhotoPrompt(page.locale, page.key);
+  const imageAlt = page.heroImage && (page.key === "bumper" || page.key === "door" || page.key === "bonnet" || page.key === "wing")
+    ? getServicePhotoAlt(page.locale, page.heroImage) : undefined;
   const currentPath = getLocalizedServicePath(page);
   const languagePaths = getServiceLanguagePaths(currentPath);
   const whatsappUrl = createWhatsAppUrl(page.whatsapp);
@@ -67,7 +65,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
           {page.heroImage ? (
             <Image
               src={page.heroImage}
-              alt={page.heroAlt ?? ""}
+              alt={imageAlt ?? page.heroAlt ?? ""}
               fill
               priority
               fetchPriority="high"
@@ -158,7 +156,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
             <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
               <div className="lg:sticky lg:top-32 lg:self-start">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff4d4d]">
-                  {ui.detailsEyebrow}
+                  {page.detailsEyebrow ?? ui.detailsEyebrow}
                 </p>
                 {page.hideDetailsTitle ? null : (
                   <h2 className="mt-4 text-3xl font-semibold uppercase leading-tight text-white sm:text-4xl">
@@ -189,7 +187,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
         <section className="border-b border-white/[0.09] py-12 sm:py-16">
           <Container>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff4d4d]">
-              {ui.processEyebrow}
+              {page.processEyebrow ?? ui.processEyebrow}
             </p>
             <h2 className="mt-4 text-3xl font-semibold uppercase leading-tight text-white sm:text-4xl">
               {page.processTitle ?? ui.processTitle}
@@ -216,7 +214,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
               <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
                 <div className="lg:sticky lg:top-32 lg:self-start">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#ff4d4d]">
-                    {ui.detailsEyebrow}
+                    {page.detailsEyebrow ?? ui.detailsEyebrow}
                   </p>
                   {page.postProcessIntro ? (
                     <p className="mt-4 max-w-md text-base leading-8 text-white/62">
@@ -370,7 +368,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
             <div className="grid min-w-0 gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
               <div className="min-w-0">
                 <h2 className="max-w-4xl text-2xl font-semibold uppercase leading-tight text-white [overflow-wrap:anywhere] sm:text-4xl">
-                  {page.ctaTitle ?? ui.ctaTitle}
+                  {photoPrompt ?? page.ctaTitle ?? ui.ctaTitle}
                 </h2>
                 <p className="mt-4 max-w-4xl text-base leading-8 text-white/66">
                   {page.ctaText ?? ui.ctaText}

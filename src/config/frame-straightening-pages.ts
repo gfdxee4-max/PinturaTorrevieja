@@ -35,7 +35,7 @@ export function getFrameStraighteningPage(locale: string, slug: string): Archite
     path: getFrameStraighteningPath(l), locale: l, alternatePaths: frameStraighteningPaths,
     title: `${h1} | PaintLab`, h1,
     description: l === "es" ? "Reparación de carrocería en bancada en Torrevieja. Enderezado tras accidentes, evaluación de daños y posterior chapa y pintura. Solicita presupuesto por WhatsApp." : `${h1}. ${c.photos.split(". ")[0]}.`,
-    eyebrow: s.frame[0], lead: s.frame[2], cta: geoCoverageCopy[l].links[6], whatsappMessage: c.message,
+    eyebrow: s.frame[0], serviceLabel: s.frame[0], lead: s.frame[2], cta: geoCoverageCopy[l].links[6], whatsappMessage: c.message,
     sections: [
       { heading: s.frame[0], paragraphs: [s.frame[2], s.frame[3]] },
       { heading: c.questions[1], paragraphs: [s.frame[3], d.structure, collisionAssessmentCopy[l][1], getLightCommercialCopy(l, "frame")] },

@@ -15,6 +15,8 @@ import type { TranslatedServiceKey } from "@/config/service-translation-paths";
 import { getPaintColourSection, getPaintDetailParagraph } from "@/config/paint-colour-copy";
 import { getLightCommercialCopy } from "@/config/light-commercial-repair-copy";
 import { collisionAssessmentCopy } from "@/config/collision-assessment-copy";
+import { serviceTranslationCopy } from "@/config/service-translations";
+import { serviceTopicCopy } from "@/config/service-topic-copy";
 
 export type ServicePageLocale = Locale;
 export type ServicePageKey = TranslatedServiceKey | "insurance" | "wheels";
@@ -62,9 +64,12 @@ export type LocalizedServicePage = {
   sections: readonly ContentSection[];
   postProcessSections?: readonly ContentSection[];
   postProcessIntro?: string;
+  serviceLabel?: string;
+  detailsEyebrow?: string;
   detailsTitle?: string;
   hideDetailsTitle?: boolean;
   process: readonly ProcessStep[];
+  processEyebrow?: string;
   processTitle?: string;
   faq: readonly FaqItem[];
   faqTitle?: string;
@@ -76,8 +81,9 @@ export type LocalizedServicePage = {
   whatsapp: string;
 };
 
-export const localizedServicePageUi = {
-  ...newWheelServiceUi,
+type ServicePageUi = (typeof newWheelServiceUi)[keyof typeof newWheelServiceUi];
+
+const existingServiceUi: Partial<Record<Locale, ServicePageUi>> = {
   pl: {
     home: "Strona główna", benefitsEyebrow: "Zakres usługi", benefitsTitle: "Prace dopasowane do stanu samochodu",
     detailsEyebrow: "O usłudze", detailsTitle: "Przejrzysty zakres prac", processEyebrow: "Etapy", processTitle: "Jak przebiega realizacja",
@@ -170,7 +176,38 @@ export const localizedServicePageUi = {
     whatsapp: "Написати у WhatsApp",
     phone: "Зателефонувати",
   },
-} as const;
+};
+
+export function getLocalizedServicePageUi(page: LocalizedServicePage): ServicePageUi {
+  const { locale, key } = page;
+  const copy = locale === "es" ? undefined : serviceTranslationCopy[locale];
+  const existing = existingServiceUi[locale];
+  if (existing) {
+    return locale === "en" && key !== "wheels"
+      ? { ...existing, benefitsTitle: page.h1, ctaText: serviceTranslationCopy.en.quote }
+      : existing;
+  }
+
+  const wheel = newWheelServiceUi[locale as keyof typeof newWheelServiceUi];
+  if (key === "wheels") return wheel;
+
+  const { home, projectsEyebrow, projectsTitle, projectsText, viewProject, allProjects,
+    relatedEyebrow, relatedTitle, faqTitle, whatsapp, phone } = wheel;
+  const details = key === "insurance" ? page.eyebrow : serviceTopicCopy[locale].details ?? page.serviceLabel ?? page.eyebrow;
+  const process = key === "insurance" ? page.processTitle ?? page.h1 : serviceTopicCopy[locale].process;
+  const ctaTitle = page.ctaTitle ?? copy?.cta;
+  const ctaText = page.ctaText ?? copy?.quote;
+  if (!ctaTitle || !ctaText) throw new Error(`Missing service contact copy: ${locale}/${key}`);
+
+  return {
+    home, benefitsEyebrow: key === "insurance" ? page.eyebrow : wheel.benefitsEyebrow,
+    projectsEyebrow, projectsTitle, projectsText, viewProject, allProjects,
+    relatedEyebrow, relatedTitle, faqTitle, whatsapp, phone,
+    benefitsTitle: page.benefitsTitle ?? details, detailsEyebrow: details, detailsTitle: details,
+    processEyebrow: process, processTitle: page.processTitle ?? copy?.processTitle ?? process,
+    ctaTitle, ctaText,
+  };
+}
 
 export const localizedServicePages: readonly LocalizedServicePage[] = [
   ...translatedServicePages,

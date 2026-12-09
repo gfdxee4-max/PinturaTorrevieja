@@ -37,6 +37,9 @@ import { dictionaries } from "@/config/i18n";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 import { CookieSettingsButton } from "@/components/layout/cookie-consent";
 import { cookieConsentCopy } from "@/config/cookie-consent-copy";
+import { newWheelHubLocales } from "@/config/new-wheel-hubs";
+import { getServicePhotoPrompt, serviceTopicCopy } from "@/config/service-topic-copy";
+import { serviceTranslationCopy } from "@/config/service-translations";
 
 type ArchitecturePageProps = {
   page: ArchitecturePageData;
@@ -56,6 +59,11 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
   const servicesHref = getArchitectureHubPath(locale, "services");
   const contactHref = informationPaths.contact[locale];
   const connections = getServiceConnections(locale, page.path);
+  const photoPrompt = getServicePhotoPrompt(locale, connections?.category);
+  const usesSharedServiceCopy = locale !== "es" && connections && connections.category !== "wheels"
+    && newWheelHubLocales.some(item => item === locale);
+  const informationHeading = usesSharedServiceCopy ? serviceTopicCopy[locale].details ?? page.serviceLabel ?? page.eyebrow : ui.informationHeading;
+  const estimateHeading = photoPrompt ?? (usesSharedServiceCopy ? serviceTranslationCopy[locale].cta : ui.sendPhotos);
   const leadType = page.cityKey ? "city" : page.informationKind ?? (page.hubKind === "services" ? "service_hub" :
     page.hubKind === "cities" ? "city_hub" : page.brandDirectory ? "brands" : connections ? "service" : "other");
   const existingLinks = new Set([...page.links, ...page.sections.flatMap(section => section.links ?? [])].map(link => link.href));
@@ -202,7 +210,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                   {ui.home}
                 </Link>
                 <h2 className="mt-5 text-3xl font-black uppercase leading-tight text-white sm:text-4xl">
-                  {ui.informationHeading}
+                  {informationHeading}
                 </h2>
                 <p className="mt-5 text-base leading-7 text-white/64">
                   {ui.informationText}
@@ -315,7 +323,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                 {ui.consultation}
               </p>
               <h2 className="mt-3 max-w-3xl text-3xl font-black uppercase leading-tight text-white sm:text-4xl">
-                {ui.sendPhotos}
+                {estimateHeading}
               </h2>
               <Link
                 href={whatsappUrl}

@@ -8,7 +8,7 @@ import { serviceTranslationPaths } from "@/config/service-translation-paths";
 import { structuralServiceCopy } from "@/config/structural-service-copy";
 import { structuralRepairDetails } from "@/config/structural-repair-details";
 import { bodyRestorationCopy } from "@/config/body-restoration-copy";
-import { underbodyCopy } from "@/config/underbody-copy";
+import { underbodyCopy, underbodyEstimateCopy } from "@/config/underbody-copy";
 import { frameCopy } from "@/config/frame-straightening-copy";
 import { geoCoverageCopy } from "@/config/geo-coverage-i18n";
 import { getFrameStraighteningPath } from "@/config/frame-straightening-paths";
@@ -76,20 +76,21 @@ export function getBodyPanelPage(path: string): ArchitecturePage | undefined {
   const paintDetail = getPaintDetailParagraph(locale, topic);
   const commercial = getLightCommercialCopy(locale, topic);
   const firstFaq = text ? { question: text.question, answer: text.answer } : { question: c.protectionQuestion, answer: c.protection };
+  const cost = topic === "underbody" && locale !== "es" ? underbodyEstimateCopy[locale] : ui.cost;
   const lastFaq = text ? { question: locale === "es" ? "¿Cómo se valora el color respecto a las piezas vecinas?" : serviceTranslationCopy[locale].faq.colour[0], answer: finishing }
     : { question: timingQuestions[locale], answer: frameCopy[locale].time };
   return {
-    path, locale, serviceTopic: true, alternatePaths: bodyPanelPaths[topic], title: `${name} ${ui.location} | PaintLab`,
+    path, locale, serviceTopic: true, serviceLabel: name, alternatePaths: bodyPanelPaths[topic], title: `${name} ${ui.location} | PaintLab`,
     h1: `${name} ${ui.location}`, description: `${name} ${ui.location}. ${lead}`,
     eyebrow: ui.service, lead, cta: ui.cta, whatsappMessage: ui.message.replace("{service}", name),
     sections: [
       { heading: c.inspection, paragraphs: [...paragraphs, c.replacement, ...(commercial ? [commercial] : [])] },
       ...(topic !== "underbody" ? [{ heading: ui.preparation, paragraphs: [preparation, ...(topic === "metal" ? [rust.paint] : [finishing]), ...(paintDetail ? [paintDetail] : [])] }] : []),
-      { heading: ui.costTitle, paragraphs: [ui.cost, c.photos] },
+      { heading: ui.costTitle, paragraphs: [cost, c.photos] },
       { heading: geo.heading, paragraphs: [geo.workshop, frameCopy[locale].geo, geo.visit], links: [{ href: citiesHubPaths[locale], label: geo.links[5] }] },
     ],
     links,
-    faq: [firstFaq, { question: c.replacementQuestion, answer: c.replacement }, { question: c.costQuestion, answer: ui.cost }, { question: c.photosQuestion, answer: c.photos }, lastFaq],
+    faq: [firstFaq, { question: c.replacementQuestion, answer: c.replacement }, { question: c.costQuestion, answer: cost }, { question: c.photosQuestion, answer: c.photos }, lastFaq],
   };
 }
 

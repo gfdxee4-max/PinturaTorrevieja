@@ -14,6 +14,8 @@ import { getServiceAreaSchema } from "@/config/service-areas";
 import type { ServicePage } from "@/config/service-pages";
 import { siteConfig } from "@/config/site";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
+import { getServicePhotoAlt } from "@/config/service-photo-alt";
+import { getServicePhotoPrompt } from "@/config/service-topic-copy";
 import { getServiceLanguagePaths } from "@/lib/service-language-paths";
 import { CookieSettingsButton } from "@/components/layout/cookie-consent";
 import { cookieConsentCopy } from "@/config/cookie-consent-copy";
@@ -144,6 +146,10 @@ function getServiceSchema(page: ServicePage) {
 
 export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
   const whatsappUrl = createWhatsAppUrl(page.whatsapp);
+  const topic = findServiceTranslationGroup(`/${page.slug}`);
+  const photoPrompt = getServicePhotoPrompt("es", topic);
+  const imageAlt = page.image && (topic === "door" || topic === "bonnet" || topic === "wing" || topic === "bumper")
+    ? getServicePhotoAlt("es", page.image) : undefined;
 
   return (
     <>
@@ -204,7 +210,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
             <div className="relative min-h-[23rem] overflow-hidden rounded border border-white/12 shadow-soft sm:min-h-[34rem] lg:min-h-[43rem]">
               <Image
                 src={page.image}
-                alt={page.h1}
+                alt={imageAlt ?? page.h1}
                 fill
                 priority
                 fetchPriority="high"
@@ -235,7 +241,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
                 Estimacion previa
               </p>
               <h2 className="mt-3 max-w-3xl text-3xl font-black uppercase leading-tight text-white sm:text-4xl">
-                Envia fotos del vehiculo por WhatsApp.
+                {photoPrompt ?? "Envia fotos del vehiculo por WhatsApp."}
               </h2>
               <Link
                 href={whatsappUrl}

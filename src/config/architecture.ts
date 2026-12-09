@@ -43,6 +43,7 @@ export type ArchitecturePage = {
   serviceAreaName?: string;
   brandDirectory?: boolean;
   serviceTopic?: boolean;
+  serviceLabel?: string;
   coverageAreas?: readonly string[];
   serviceArea?: ServiceAreaContent;
   path: string;

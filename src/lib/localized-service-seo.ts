@@ -3,7 +3,7 @@ import { dictionaries } from "@/config/i18n";
 import {
   getLocalizedServiceAlternates,
   getLocalizedServicePath,
-  localizedServicePageUi,
+  getLocalizedServicePageUi,
   type LocalizedServicePage,
 } from "@/config/localized-service-pages";
 import { getServiceAreaSchema } from "@/config/service-areas";
@@ -58,7 +58,7 @@ export function getLocalizedServiceMetadata(page: LocalizedServicePage): Metadat
 }
 
 export function getLocalizedServiceStructuredData(page: LocalizedServicePage) {
-  const ui = localizedServicePageUi[page.locale];
+  const ui = getLocalizedServicePageUi(page);
   const pageUrl = getAbsoluteUrl(getLocalizedServicePath(page));
   const homeUrl = getAbsoluteUrl(`/${page.locale}`);
   const businessId = `${siteConfig.url}/#autobodyshop`;
