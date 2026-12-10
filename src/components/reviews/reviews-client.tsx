@@ -143,7 +143,7 @@ export function ReviewsClient({ copy, initialReviews, locale }: ReviewsClientPro
             <Image src="/images/paint-booth.webp" alt="" fill sizes="(min-width: 1024px) 35vw, 100vw" className="-z-20 object-cover object-center opacity-30" />
             <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#080808_18%,rgba(8,8,8,0.86)_55%,rgba(8,8,8,0.62))]" />
             <div className="flex items-center gap-3"><ShieldCheck className="size-7 text-redline" strokeWidth={1.4} aria-hidden="true" /><h3 className="text-sm font-semibold uppercase tracking-[0.05em] text-white">{copy.trustTitle}</h3></div>
-            <ul className="mt-8 space-y-6">{copy.trustItems.map((item) => <li key={item} className="flex items-center gap-4 text-sm text-white/76"><Check className="size-5 shrink-0 text-redline" strokeWidth={2} aria-hidden="true" />{item}</li>)}</ul>
+            <ul className="mt-8 space-y-6">{copy.trustItems.map((item, index) => <li key={item} className="flex items-center gap-4 text-sm text-white/76"><Check className="size-5 shrink-0 text-redline" strokeWidth={2} aria-hidden="true" />{copy.trustDescriptions ? <span><strong className="block">{item}</strong>{copy.trustDescriptions[index]}</span> : item}</li>)}</ul>
           </aside>
         </div>
       </div>

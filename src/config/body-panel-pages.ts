@@ -84,7 +84,8 @@ export function getBodyPanelPage(path: string): ArchitecturePage | undefined {
     h1: `${name} ${ui.location}`, description: `${name} ${ui.location}. ${lead}`,
     eyebrow: ui.service, lead, cta: ui.cta, whatsappMessage: ui.message.replace("{service}", name),
     sections: [
-      { heading: c.inspection, paragraphs: [...paragraphs, c.replacement, ...(commercial ? [commercial] : [])] },
+      { heading: c.inspection, paragraphs: [...paragraphs, c.replacement, ...(commercial ? [commercial] : []),
+        ...(locale === "es" && topic === "metal" ? ["Una foto muestra el óxido visible, pero no siempre permite valorar el estado del metal que lo rodea. Revisamos la zona antes de confirmar si se puede reparar mediante soldadura y qué parte es necesario intervenir."] : [])] },
       ...(topic !== "underbody" ? [{ heading: ui.preparation, paragraphs: [preparation, ...(topic === "metal" ? [rust.paint] : [finishing]), ...(paintDetail ? [paintDetail] : [])] }] : []),
       { heading: ui.costTitle, paragraphs: [cost, c.photos] },
       { heading: geo.heading, paragraphs: [geo.workshop, frameCopy[locale].geo, geo.visit], links: [{ href: citiesHubPaths[locale], label: geo.links[5] }] },

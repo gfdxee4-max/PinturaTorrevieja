@@ -71,7 +71,12 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
   const existingLinks = new Set([...page.links, ...page.sections.flatMap(section => section.links ?? [])].map(link => link.href));
   const contextualLinks = [
     ...(connections?.services ?? []), ...(connections?.areas ?? []), ...(connections?.areas.length ? [connections.directory] : []),
-    ...(connections?.projects ?? []).map(project => ({ href: getProjectPath(locale, project.slug), label: project.headline[locale] })),
+    ...(connections?.projects ?? []).map(project => ({
+      href: getProjectPath(locale, project.slug), label: project.headline[locale],
+      text: page.path === "/servicios/pintura-coche" && locale === "es" && project.slug === "reparacion-pintura-aleta-trasera-tesla-model-3"
+        ? "En este Tesla Model 3 se reparó y pintó la aleta trasera izquierda. Fíjate en cómo queda el acabado de la zona reparada junto a las piezas contiguas."
+        : undefined,
+    })),
   ].filter(link => !existingLinks.has(link.href));
   const infoFaqLinks = new Map([
     [0, getThematicServiceLinks(locale, ["body"])], [2, getThematicServiceLinks(locale, ["frame"])],

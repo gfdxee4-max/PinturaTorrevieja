@@ -18,6 +18,14 @@ const spanishTopics: Record<string, Topic> = {
   "/servicios/pintura-coche": "paint",
   "/servicios/pintar-paragolpes": "bumper",
 };
+const spanishProjectCaptions: Record<string, Record<string, string>> = {
+  "/servicios/reparacion-carroceria": {
+    "/trabajos-realizados/reparacion-pintura-aleta-delantera-bmw-torrevieja": "En este BMW, el golpe deformó la aleta delantera y alteró la línea de la pieza. En las fotos del antes y el después se aprecia cómo recuperó su forma antes del acabado final.",
+  },
+  "/servicios/pintar-coche-completo": {
+    "/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja": "Pintura completa de un BMW E46 Cabriolet en PaintLab. Las imágenes muestran el acabado de este coche; el alcance de la preparación y el desmontaje se valora por separado para cada vehículo.",
+  },
+};
 
 function projectLinks(locale: Locale, topic: Topic, scope: "service" | "hub" | "scratch" = "service") {
   return projects
@@ -86,6 +94,7 @@ export function addArchitectureMoneyCoverage(page: ArchitecturePage): Architectu
     isProblemHub ? "hub" : page.path === "/servicios/reparacion-aranazos-coche" ? "scratch" : "service"));
   const costText = locale === "es" ? spanishServiceCostText[page.path] : undefined;
   const costFaq = isProblemHub ? serviceCostFaq[locale] : undefined;
+  const captions = locale === "es" ? spanishProjectCaptions[page.path] : undefined;
   return {
     ...page,
     sections: [...page.sections.map((section, index) => costText && index === 0
@@ -96,6 +105,7 @@ export function addArchitectureMoneyCoverage(page: ArchitecturePage): Architectu
     faq: [...(page.faq ?? []), ...copy.map(([, , question, answer]) => ({ question, answer })), ...(costFaq ? [costFaq] : []), ...(topic === "paint" || isProblemHub ? [paintQuoteComparison[locale]] : [])],
     links: [...page.links, ...[...links, ...(isProblemHub ? restorationProof(locale) : [])]
       .filter((link, index, additions) => !page.links.some((existing) => existing.href === link.href)
-        && additions.findIndex((other) => other.href === link.href) === index)],
+        && additions.findIndex((other) => other.href === link.href) === index)]
+      .map(link => captions?.[link.href] ? { ...link, text: captions[link.href] } : link),
   };
 }

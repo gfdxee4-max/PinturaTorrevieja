@@ -49,7 +49,13 @@ export function getFrameStraighteningPage(locale: string, slug: string): Archite
       { heading: geoCoverageCopy[l].heading, paragraphs: [c.geo], links: [{ href: hub, label: geoCoverageCopy[l].links[0] }] },
     ],
     links: [...links, ...bodyPanelRelatedLinks(l, "frame"), { href: getProjectsPath(l), label: projectsTranslations[l].pageTitle }, ...projects.filter(p => p.slug === "restauracion-carroceria-danos-graves-torrevieja").map(p => ({ href: getProjectPath(l, p.slug), label: p.title[l] }))],
-    faq: c.questions.map((question, i) => ({ question, answer: answers[i] })),
+    faq: [
+      ...c.questions.map((question, i) => ({ question, answer: answers[i] })),
+      ...(l === "es" ? [{
+        question: "¿Una puerta desalineada significa que el coche necesita bancada?",
+        answer: "No necesariamente. En la inspección distinguimos si el desajuste viene de la pieza, de sus anclajes o de la estructura. Las fotos ayudan a localizar la zona, pero no permiten confirmar la geometría del vehículo.",
+      }] : []),
+    ],
   };
 }
 

@@ -22,13 +22,19 @@ export type ReviewCopy = {
   success: string;
   trustTitle: string;
   trustItems: readonly [string, string, string];
+  trustDescriptions?: readonly [string, string, string];
   errors: Record<"invalid" | "html" | "rate" | "storage" | "server", string>;
 };
 
 export const reviewTranslations: Record<Locale, ReviewCopy> = {
   es: {
     title: "Opiniones de clientes", intro: "Opiniones reales sobre nuestro trabajo y la calidad de los servicios", showAll: "Ver todas las opiniones", showLess: "Mostrar menos", empty: "Las opiniones verificadas aparecerán aquí después de su aprobación.",
-    formTitle: "Dejar una opinión", formIntro: "Tu opinión es importante. Comparte tu experiencia para ayudar a otros clientes a tomar una decisión.", name: "Tu nombre", rating: "Valoración", service: "Servicio / Vehículo", optional: "opcional", review: "Tu opinión", consent: "Acepto la", privacy: "política de privacidad", submit: "Enviar opinión", sending: "Enviando...", moderation: "Tu opinión se envía a moderación y se publicará después de su revisión.", success: "¡Gracias! Tu opinión se ha enviado a moderación.", trustTitle: "Por qué confían en nosotros", trustItems: ["Materiales profesionales", "Atención a los detalles", "Enfoque profesional"],
+    formTitle: "Dejar una opinión", formIntro: "Tu opinión es importante. Comparte tu experiencia para ayudar a otros clientes a tomar una decisión.", name: "Tu nombre", rating: "Valoración", service: "Servicio / Vehículo", optional: "opcional", review: "Tu opinión", consent: "Acepto la", privacy: "política de privacidad", submit: "Enviar opinión", sending: "Enviando...", moderation: "Tu opinión se envía a moderación y se publicará después de su revisión.", success: "¡Gracias! Tu opinión se ha enviado a moderación.", trustTitle: "Por qué confían en nosotros", trustItems: ["Trabajos reales", "Orientación antes de la visita", "Atención con cita previa en Torrevieja"],
+    trustDescriptions: [
+      "Compara el antes y el después de reparaciones hechas en PaintLab.",
+      "Envíanos una foto general y un primer plano por WhatsApp.",
+      "Confirmamos el alcance del trabajo tras revisar el coche.",
+    ],
     errors: { invalid: "Revisa los campos obligatorios.", html: "No se permite HTML ni código.", rate: "Has enviado demasiadas opiniones. Inténtalo más tarde.", storage: "El servicio no está disponible temporalmente.", server: "No se pudo enviar la opinión. Inténtalo de nuevo." },
   },
   en: {
