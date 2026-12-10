@@ -17,6 +17,7 @@ import { getLightCommercialCopy } from "@/config/light-commercial-repair-copy";
 import { collisionAssessmentCopy } from "@/config/collision-assessment-copy";
 import { serviceTranslationCopy } from "@/config/service-translations";
 import { serviceTopicCopy } from "@/config/service-topic-copy";
+import { getResprayBumperCopy } from "@/config/respray-bumper-copy";
 
 export type ServicePageLocale = Locale;
 export type ServicePageKey = TranslatedServiceKey | "insurance" | "wheels";
@@ -1613,7 +1614,7 @@ export function getLocalizedServicePage(locale: string, slug: string) {
   const commercial = getLightCommercialCopy(page.locale, page.key);
   const collision = page.key === "body" ? collisionAssessmentCopy[page.locale][0]
     : page.key === "insurance" ? collisionAssessmentCopy[page.locale][2] : undefined;
-  const additionsToCopy = [detail, commercial, collision].filter((paragraph): paragraph is string => Boolean(paragraph));
+  const additionsToCopy = [detail, commercial, collision, getResprayBumperCopy(page.locale, page.key)].filter((paragraph): paragraph is string => Boolean(paragraph));
   const sections = additionsToCopy.length ? result.sections.map((section, index) => index === 0
     ? { ...section, paragraphs: [...section.paragraphs, ...additionsToCopy] } : section) : result.sections;
   return {
