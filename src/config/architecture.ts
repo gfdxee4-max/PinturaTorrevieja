@@ -393,7 +393,7 @@ export const serviceArchitecturePages: ArchitecturePage[] = [
       {
         heading: "Preparacion y color",
         paragraphs: [
-          "El resultado depende de la base. Lijado, limpieza, proteccion de zonas cercanas e igualacion de color son pasos importantes para que la pieza no parezca aislada del resto del coche.",
+          "El lijado y la limpieza preparan la superficie para que el nuevo acabado se adhiera correctamente. Antes de pintar se protegen las piezas contiguas para evitar que reciban pintura. Cuando hace falta imprimación, se elige según el material de la pieza y el estado del fondo. En un acabado bicapa, la base aporta el color y el barniz lo protege y define el brillo. Al terminar, conviene revisar la uniformidad del acabado, los bordes y cómo se ve la pieza junto a las contiguas.",
         ],
       },
     ],
@@ -440,7 +440,7 @@ export const serviceArchitecturePages: ArchitecturePage[] = [
       {
         heading: "Pintura completa con valoracion previa",
         paragraphs: [
-          "Pintar un coche completo no debe decidirse solo por una foto de cerca. Hay que revisar techo, capo, laterales, paragolpes, estado de la laca y reparaciones antiguas.",
+          "No todas las zonas del coche necesitan la misma preparación. En el techo o el capó, un barniz levantado puede obligar a retirar parte del acabado; en los laterales, una reparación antigua mal adherida debe corregirse antes de repintar. En los paragolpes de plástico, la preparación se adapta al material. Si el acabado existente está bien adherido, no hay por qué retirarlo por completo.",
           "La pintura completa puede tener sentido cuando varias piezas estan deterioradas, cuando el coche ha perdido presencia o cuando se busca una restauracion estetica mas uniforme.",
         ],
       },
@@ -522,7 +522,7 @@ export const serviceArchitecturePages: ArchitecturePage[] = [
       {
         heading: "Valoracion segun el dano",
         paragraphs: [
-          "No todos los golpes requieren la misma solucion. Algunas marcas son esteticas; otras afectan forma, ajuste o preparacion de la pieza.",
+          "Restaurar el perfil de una aleta o una puerta corrige la forma de esa pieza. Si el golpe ha desplazado sus puntos de fijación o la estructura que la rodea, recuperar ese perfil no basta para dar por resuelto el daño.",
         ],
       },
     ],

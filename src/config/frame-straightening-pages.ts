@@ -43,7 +43,9 @@ export function getFrameStraighteningPage(locale: string, slug: string): Archite
       { heading: c.questions[1], paragraphs: [s.frame[3], d.structure, collisionAssessmentCopy[l][1], getLightCommercialCopy(l, "frame")] },
       { heading: c.questions[2], paragraphs: [d.panels] },
       { heading: c.questions[3], paragraphs: [s.welding[2], d.corrosion], links: [{ href: `${hub}#body-welding`, label: s.welding[0] }] },
-      { heading: c.processHeading, paragraphs: [c.process] },
+      { heading: c.processHeading, paragraphs: [c.process, ...(l === "es" ? [
+        "Que una puerta cierre bien o que las holguras se vean uniformes no demuestra por sí solo que la geometría se haya recuperado. Cuando el daño es estructural, la comprobación requiere mediciones de los puntos afectados y referencias del vehículo.",
+      ] : [])] },
       { heading: bodyRestorationCopy[l].paintHeading, paragraphs: [bodyRestorationCopy[l].paint, bodyWorkshopCommercialCopy[l].specialist] },
       { heading: c.questions[4], paragraphs: [c.cost] },
       { heading: c.questions[5], paragraphs: [c.time] },
