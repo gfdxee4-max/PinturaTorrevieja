@@ -17,6 +17,7 @@ import { getProjectPath, getProjectsPath, projectsTranslations } from "@/config/
 import { projects } from "@/data/projects";
 import { getPaintDetailParagraph } from "@/config/paint-colour-copy";
 import { getLightCommercialCopy } from "@/config/light-commercial-repair-copy";
+import { getRepairEvidence } from "@/config/repair-evidence-copy";
 
 const spanish = {
   location: "en Torrevieja", service: "Servicios de PaintLab", preparation: "Preparación y acabado", costTitle: "Valoración del coste de reparación",
@@ -75,6 +76,7 @@ export function getBodyPanelPage(path: string): ArchitecturePage | undefined {
     : serviceTranslationCopy[locale].faq.colour[1];
   const paintDetail = getPaintDetailParagraph(locale, topic);
   const commercial = getLightCommercialCopy(locale, topic);
+  const metalAssessment = topic === "metal" ? getRepairEvidence(locale)?.metal : undefined;
   const firstFaq = text ? { question: text.question, answer: text.answer } : { question: c.protectionQuestion, answer: c.protection };
   const cost = topic === "underbody" && locale !== "es" ? underbodyEstimateCopy[locale] : ui.cost;
   const lastFaq = text ? { question: locale === "es" ? "¿Cómo se valora el color respecto a las piezas vecinas?" : serviceTranslationCopy[locale].faq.colour[0], answer: finishing }
@@ -85,7 +87,7 @@ export function getBodyPanelPage(path: string): ArchitecturePage | undefined {
     eyebrow: ui.service, lead, cta: ui.cta, whatsappMessage: ui.message.replace("{service}", name),
     sections: [
       { heading: c.inspection, paragraphs: [...paragraphs, c.replacement, ...(commercial ? [commercial] : []),
-        ...(locale === "es" && topic === "metal" ? ["Una foto muestra el óxido visible, pero no siempre permite valorar el estado del metal que lo rodea. Revisamos la zona antes de confirmar si se puede reparar mediante soldadura y qué parte es necesario intervenir."] : [])] },
+        ...(locale === "es" && topic === "metal" ? ["Una foto muestra el óxido visible, pero no siempre permite valorar el estado del metal que lo rodea. Revisamos la zona antes de confirmar si se puede reparar mediante soldadura y qué parte es necesario intervenir."] : metalAssessment ? [metalAssessment] : [])] },
       ...(topic !== "underbody" ? [{ heading: ui.preparation, paragraphs: [preparation, ...(topic === "metal" ? [rust.paint] : [finishing]), ...(paintDetail ? [paintDetail] : [])] }] : []),
       { heading: ui.costTitle, paragraphs: [cost, c.photos] },
       { heading: geo.heading, paragraphs: [geo.workshop, frameCopy[locale].geo, geo.visit], links: [{ href: citiesHubPaths[locale], label: geo.links[5] }] },

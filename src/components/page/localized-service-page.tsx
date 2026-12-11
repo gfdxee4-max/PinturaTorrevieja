@@ -27,6 +27,7 @@ import { createWhatsAppUrl } from "@/lib/whatsapp";
 import { getServiceLanguagePaths } from "@/lib/service-language-paths";
 import { getServiceConnections, projectLinks } from "@/config/thematic-links";
 import { ThematicLinks } from "@/components/ui/thematic-links";
+import { getRepairEvidenceCaption } from "@/config/repair-evidence-copy";
 import { getServicePhotoAlt } from "@/config/service-photo-alt";
 import { getServicePhotoPrompt } from "@/config/service-topic-copy";
 
@@ -48,7 +49,10 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
   const connections = getServiceConnections(page.locale, currentPath);
   const matchedProjects = getProjectsNewestFirst(connections?.projects ?? []);
   const featuredProjects = page.showProjects === false ? [] : matchedProjects.slice(0, 2);
-  const contextualLinks = [...(connections?.services ?? []), ...(connections?.areas ?? []), ...(connections?.areas.length ? [connections.directory] : []), ...projectLinks(page.locale, matchedProjects.slice(featuredProjects.length))]
+  const caption = (slug: string) => getRepairEvidenceCaption(page.locale, page.key, slug);
+  const contextualProjects = matchedProjects.slice(featuredProjects.length).flatMap(project =>
+    projectLinks(page.locale, [project]).map(link => ({ ...link, text: caption(project.slug) })));
+  const contextualLinks = [...(connections?.services ?? []), ...(connections?.areas ?? []), ...(connections?.areas.length ? [connections.directory] : []), ...contextualProjects]
     .filter(link => !page.relatedLinks.some(existing => existing.href === link.href));
 
   return (
@@ -292,6 +296,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
                       {project.title[page.locale]}
                     </h3>
                     <p className="mt-2 text-sm text-white/52">{project.vehicle}</p>
+                    {caption(project.slug) ? <p className="mt-2 text-sm leading-6 text-white/60">{caption(project.slug)}</p> : null}
                     <Link
                       href={getProjectPath(page.locale, project.slug)}
                       className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white transition hover:text-redline"
@@ -337,7 +342,10 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
                           aria-hidden="true"
                         />
                       </span>
-                      <span className="mt-2 block text-sm leading-6 text-white/60">{item.text}</span>
+                      <span className="mt-2 block text-sm leading-6 text-white/60">{
+                        featuredProjects.some(project => getProjectPath(page.locale, project.slug) === item.href)
+                          ? item.text : caption(item.href.split("/").at(-1) ?? "") ?? item.text
+                      }</span>
                     </Link>
                   ))}
                 </nav>

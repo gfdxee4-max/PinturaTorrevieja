@@ -17,6 +17,7 @@ import { commercialEstimateCopy } from "@/config/commercial-estimate-copy";
 import { repairAssessmentCopy } from "@/config/repair-assessment-copy";
 import { getLightCommercialCopy } from "@/config/light-commercial-repair-copy";
 import { collisionAssessmentCopy } from "@/config/collision-assessment-copy";
+import { getRepairEvidence } from "@/config/repair-evidence-copy";
 
 export function getFrameStraighteningPage(locale: string, slug: string): ArchitecturePage | undefined {
   if (!locales.includes(locale as Locale) || frameSlugs[locale as Locale] !== slug) return undefined;
@@ -24,6 +25,7 @@ export function getFrameStraighteningPage(locale: string, slug: string): Archite
   const c = frameCopy[l], s = structuralServiceCopy[l], d = structuralRepairDetails[l];
   const hub = l === "es" ? "/servicios" : `/${l}/servicios`;
   const h1 = l === "es" ? "Bancada y enderezado de carrocería en Torrevieja" : s.frame[1];
+  const doorAssessment = getRepairEvidence(l)?.frame;
   const answers = [`${s.frame[2]} ${repairAssessmentCopy[l][0]}`, s.frame[3], d.panels, s.welding[2], c.cost, c.time, c.photos];
   const links = (["body", "insurance", "paint"] as const).flatMap(key => {
     const p = localizedServicePages.find(p => p.locale === l && p.key === key);
@@ -54,7 +56,7 @@ export function getFrameStraighteningPage(locale: string, slug: string): Archite
       ...(l === "es" ? [{
         question: "¿Una puerta desalineada significa que el coche necesita bancada?",
         answer: "No necesariamente. En la inspección distinguimos si el desajuste viene de la pieza, de sus anclajes o de la estructura. Las fotos ayudan a localizar la zona, pero no permiten confirmar la geometría del vehículo.",
-      }] : []),
+      }] : doorAssessment ? [{ question: doorAssessment[0], answer: doorAssessment[1] }] : []),
     ],
   };
 }
