@@ -182,9 +182,9 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                 {ui.internalLinks}
               </p>
               <div className="mt-5 grid gap-3">
-                {page.links.slice(0, 5).map((item) => (
+                {page.links.slice(0, 5).map((item, index) => (
                   <Link
-                    key={item.href}
+                    key={`${item.href}:${index}`}
                     href={item.href}
                     className="group rounded border border-white/12 bg-black/30 p-4 transition hover:border-redline/70"
                   >
@@ -269,9 +269,9 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                 {ui.relatedPages}
               </h2>
               <div className="mt-7 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-                {page.links.slice(5).map((item) => (
+                {page.links.slice(5).map((item, index) => (
                   <Link
-                    key={item.href}
+                    key={`${item.href}:${index}`}
                     href={item.href}
                     className="group rounded border border-white/12 bg-white/[0.035] p-5 transition hover:border-redline/70"
                   >

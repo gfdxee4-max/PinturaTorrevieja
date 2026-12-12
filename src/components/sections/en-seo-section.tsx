@@ -21,7 +21,7 @@ export function EnSeoSection() {
             <p>Our car body repair services in Torrevieja include repairs and repainting of bumpers, doors, bonnets and wings. Each job involves careful surface preparation, colour matching and professional spray painting to achieve a consistent finish.</p>
             <p>
               Whether your vehicle needs a single panel repainted or a{" "}
-              <Link href="/en/car-respray-torrevieja" className={linkClassName}>full car respray</Link>,{" "}
+              <Link href="/en/full-car-respray-torrevieja" className={linkClassName}>full car respray</Link>,{" "}
               we assess the condition of the paintwork and explain the available repair options before starting the job.
             </p>
             <p>

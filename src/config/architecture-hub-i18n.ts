@@ -4,6 +4,7 @@ import { addArchitectureMoneyCoverage } from "@/config/money-service-coverage";
 import { addPaintFinishingCoverage } from "@/config/paint-finishing-coverage";
 import { addUnderbodyCoverage } from "@/config/underbody-coverage";
 import { addStructuralServiceCoverage } from "@/config/structural-service-coverage";
+import { getTranslatedServiceHref } from "@/config/service-translation-paths";
 import { getArchitecturePage } from "@/config/architecture";
 import type { Locale } from "@/config/i18n";
 import { getProjectsPath } from "@/config/projects-i18n";
@@ -416,8 +417,8 @@ const localizedHubPages: Record<Exclude<ArchitectureHubLocale, "es">, Partial<Re
         { href: "/en/bumper-repair-paint-torrevieja", label: "Bumper repair and painting", text: "Repair and refinishing for suitable bumper damage." },
         { href: "/en/insurance-car-repair-torrevieja", label: "Insurance and accident repair", text: "Assessment and body repair after an accident or insurance claim." },
         { href: "/servicios/chapa-y-pintura", label: "Car painting in Torrevieja", text: "Vehicle painting and restoration of damaged paintwork." },
-        { href: "/servicios/pintura-coche", label: "Car painting", text: "Painting and refinishing damaged body panels." },
-        { href: "/servicios/pintar-coche-completo", label: "Complete car painting", text: "Full vehicle painting and exterior restoration." },
+        { href: "/en/car-respray-torrevieja", label: "Car painting", text: "Painting and refinishing damaged body panels." },
+        { href: "/en/full-car-respray-torrevieja", label: "Complete car painting", text: "Full vehicle painting and exterior restoration." },
         { href: "/en/alloy-wheel-refurbishment-torrevieja", label: "Alloy wheel refurbishment", text: "Wheel inspection, straightening when suitable, sandblasting and powder coating." },
         { href: "/servicios/pintar-paragolpes", label: "Bumper painting", text: "Scratch repair, plastic repair and bumper painting." },
         { href: "/servicios/reparacion-carroceria", label: "Car body repair", text: "Restoration of damaged vehicle body panels." },
@@ -528,11 +529,20 @@ export function getArchitectureHubPage(locale: ArchitectureHubLocale, kind: Arch
   const page = localizedHubPages[locale][kind];
   const path = hubPaths[kind][locale];
   if (!page || !path) notFound();
-  return addTranslatedServiceLinks(addStructuralServiceCoverage(addUnderbodyCoverage(addHubGeoCoverage(addPaintFinishingCoverage(addArchitectureMoneyCoverage({
+  const hub = addTranslatedServiceLinks(addStructuralServiceCoverage(addUnderbodyCoverage(addHubGeoCoverage(addPaintFinishingCoverage(addArchitectureMoneyCoverage({
     ...page,
     path,
     alternatePaths,
     locale,
     hubKind: kind,
   }))))));
+  if (kind !== "services" || (locale !== "en" && locale !== "ru" && locale !== "uk")) return hub;
+
+  // Resolve legacy Spanish destinations after coverage has assembled the card list.
+  return {
+    ...hub,
+    links: hub.links.map(link => link.href.startsWith("/servicios/")
+      ? { ...link, href: getTranslatedServiceHref(link.href, locale) }
+      : link),
+  };
 }

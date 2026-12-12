@@ -59,6 +59,7 @@ export type LocalizedServicePage = {
   h1: string;
   eyebrow: string;
   lead: string;
+  leadLink?: { href: string; label: string };
   heroImage?: string;
   heroAlt?: string;
   benefits: readonly Benefit[];
@@ -1011,7 +1012,8 @@ export const localizedServicePages: readonly LocalizedServicePage[] = [
     h1: "Car Respray and Car Painting in Torrevieja",
     eyebrow: "Vehicle painting at PaintLab Torrevieja",
     lead:
-      "PaintLab provides car respray and vehicle painting services in Torrevieja for complete vehicles and individual body panels. Each job begins with an inspection of the existing paintwork and the underlying surface so that preparation, colour matching and the appropriate refinishing process can be agreed before painting starts.",
+      "PaintLab offers car painting and respray services in Torrevieja for one or more body panels, including bumpers, doors, wings and bonnets. We assess the existing paintwork and match the colour to the surrounding panels when restoring the finish. Send us an overall photo of the car and close-ups of the affected areas via WhatsApp for an initial assessment. If the paintwork needs renewing across the whole car, see our",
+    leadLink: { href: "/en/full-car-respray-torrevieja", label: "full car respray service" },
     benefitsTitle: "Car Painting Based on the Condition of the Vehicle",
     benefits: [
       {

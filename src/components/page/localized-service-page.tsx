@@ -102,6 +102,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
               </h1>
               <p className="mt-7 max-w-3xl text-base leading-8 text-white/74 sm:text-lg sm:leading-9">
                 {page.lead}
+                {page.leadLink ? <> <Link href={page.leadLink.href} className="underline">{page.leadLink.label}</Link>.</> : null}
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Link
