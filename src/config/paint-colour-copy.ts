@@ -1,4 +1,5 @@
 import type { Locale } from "@/config/locales";
+import { getRepairTechnology } from "@/config/repair-technology-copy";
 
 type PaintCopy = readonly [
   heading: string, matching: string, finishes: string, estimate: string,
@@ -300,7 +301,8 @@ const detailIndex = {
 
 export function getPaintColourSection(locale: Locale) {
   const [heading, matching, finishes, estimate] = paintColourCopy[locale];
-  return { heading, paragraphs: [matching, finishes, estimate] };
+  const sample = getRepairTechnology(locale)?.sample;
+  return { heading, paragraphs: [sample ? `${matching} ${sample}` : matching, finishes, estimate] };
 }
 
 export function getPaintDetailParagraph(locale: Locale, topic: keyof typeof detailIndex): string;

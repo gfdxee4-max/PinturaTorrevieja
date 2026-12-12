@@ -18,6 +18,7 @@ import { repairAssessmentCopy } from "@/config/repair-assessment-copy";
 import { getLightCommercialCopy } from "@/config/light-commercial-repair-copy";
 import { collisionAssessmentCopy } from "@/config/collision-assessment-copy";
 import { getRepairEvidence } from "@/config/repair-evidence-copy";
+import { getRepairTechnology } from "@/config/repair-technology-copy";
 
 export function getFrameStraighteningPage(locale: string, slug: string): ArchitecturePage | undefined {
   if (!locales.includes(locale as Locale) || frameSlugs[locale as Locale] !== slug) return undefined;
@@ -45,7 +46,7 @@ export function getFrameStraighteningPage(locale: string, slug: string): Archite
       { heading: c.questions[3], paragraphs: [s.welding[2], d.corrosion], links: [{ href: `${hub}#body-welding`, label: s.welding[0] }] },
       { heading: c.processHeading, paragraphs: [c.process, ...(l === "es" ? [
         "Que una puerta cierre bien o que las holguras se vean uniformes no demuestra por sí solo que la geometría se haya recuperado. Cuando el daño es estructural, la comprobación requiere mediciones de los puntos afectados y referencias del vehículo.",
-      ] : [])] },
+      ] : [getRepairTechnology(l)!.frame])] },
       { heading: bodyRestorationCopy[l].paintHeading, paragraphs: [bodyRestorationCopy[l].paint, bodyWorkshopCommercialCopy[l].specialist] },
       { heading: c.questions[4], paragraphs: [c.cost] },
       { heading: c.questions[5], paragraphs: [c.time] },

@@ -13,6 +13,7 @@ import { structuralServiceCopy } from "@/config/structural-service-copy";
 import { translatedServicePages } from "@/config/translated-service-pages";
 import type { TranslatedServiceKey } from "@/config/service-translation-paths";
 import { getPaintColourSection, getPaintDetailParagraph } from "@/config/paint-colour-copy";
+import { getRepairTechnology } from "@/config/repair-technology-copy";
 import { getLightCommercialCopy } from "@/config/light-commercial-repair-copy";
 import { collisionAssessmentCopy } from "@/config/collision-assessment-copy";
 import { serviceTranslationCopy } from "@/config/service-translations";
@@ -1614,7 +1615,10 @@ export function getLocalizedServicePage(locale: string, slug: string) {
   const commercial = getLightCommercialCopy(page.locale, page.key);
   const collision = page.key === "body" ? collisionAssessmentCopy[page.locale][0]
     : page.key === "insurance" ? collisionAssessmentCopy[page.locale][2] : undefined;
-  const additionsToCopy = [detail, commercial, collision, getResprayBumperCopy(page.locale, page.key)].filter((paragraph): paragraph is string => Boolean(paragraph));
+  const technology = getRepairTechnology(page.locale);
+  const principles = page.key === "body" || page.key === "paint" || page.key === "fullPaint"
+    ? technology?.[page.key] : undefined;
+  const additionsToCopy = [detail, commercial, collision, getResprayBumperCopy(page.locale, page.key), principles].filter((paragraph): paragraph is string => Boolean(paragraph));
   const sections = additionsToCopy.length ? result.sections.map((section, index) => index === 0
     ? { ...section, paragraphs: [...section.paragraphs, ...additionsToCopy] } : section) : result.sections;
   return {

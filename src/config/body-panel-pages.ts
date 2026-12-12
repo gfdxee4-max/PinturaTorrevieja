@@ -6,7 +6,6 @@ import { bodyPanelPaths, findBodyPanelTopic } from "@/config/body-panel-paths";
 import { serviceTranslationCopy } from "@/config/service-translations";
 import { serviceTranslationPaths } from "@/config/service-translation-paths";
 import { structuralServiceCopy } from "@/config/structural-service-copy";
-import { structuralRepairDetails } from "@/config/structural-repair-details";
 import { bodyRestorationCopy } from "@/config/body-restoration-copy";
 import { underbodyCopy, underbodyEstimateCopy } from "@/config/underbody-copy";
 import { frameCopy } from "@/config/frame-straightening-copy";
@@ -18,6 +17,7 @@ import { projects } from "@/data/projects";
 import { getPaintDetailParagraph } from "@/config/paint-colour-copy";
 import { getLightCommercialCopy } from "@/config/light-commercial-repair-copy";
 import { getRepairEvidence } from "@/config/repair-evidence-copy";
+import { getRepairTechnology } from "@/config/repair-technology-copy";
 
 const spanish = {
   location: "en Torrevieja", service: "Servicios de PaintLab", preparation: "Preparación y acabado", costTitle: "Valoración del coste de reparación",
@@ -55,11 +55,11 @@ export function getBodyPanelPage(path: string): ArchitecturePage | undefined {
   const locale = locales.find(l => bodyPanelPaths[topic][l] === path)!;
   const c = bodyPanelCopy[locale], ui = locale === "es" ? spanish : serviceTranslationCopy[locale];
   const name = getBodyPanelName(locale, topic), text = topic === "metal" || topic === "underbody" ? undefined : c.topics[topic];
-  const rust = bodyRestorationCopy[locale], structure = structuralRepairDetails[locale], welding = structuralServiceCopy[locale].welding;
+  const rust = bodyRestorationCopy[locale], welding = structuralServiceCopy[locale].welding;
   const paragraphs = topic === "underbody" ? [...underbodyCopy[locale].paragraphs]
     : topic === "metal" ? [welding[2], locale === "es"
       ? "Si la corrosión es superficial y la chapa conserva su espesor, puede bastar con limpiar la zona y protegerla. Si hay pérdida de espesor o perforaciones, primero hay que valorar si procede reparar el metal o sustituir la sección afectada. La protección anticorrosiva se aplica después: protege la superficie, pero no devuelve al metal la resistencia que ha perdido."
-      : structure.corrosion, rust.body, welding[4]] : [text!.repair, text!.finish];
+      : getRepairTechnology(locale)!.metal, rust.body, welding[4]] : [text!.repair, text!.finish];
   const lead = text?.lead ?? paragraphs[0].split(/(?<=[.!?])\s/)[0];
   const geo = geoCoverageCopy[locale];
   const caseProject = projects.find(p => p.slug === caseSlugs[topic]);
