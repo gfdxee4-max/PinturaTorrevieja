@@ -2,7 +2,19 @@ name: Site audit
 
 on:
   pull_request:
+  push:
+    branches: [main]
   workflow_dispatch:
+
+# Isolate manual runs from both automatic groups and other manual runs.
+concurrency:
+  group: >-
+    ${{ github.workflow }}-${{ github.event_name }}-${{
+      github.event_name == 'workflow_dispatch' && format('{0}-{1}', github.run_id, github.run_attempt) ||
+      github.event_name == 'pull_request' && github.event.pull_request.number ||
+      github.ref
+    }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 permissions:
   contents: read
