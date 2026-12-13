@@ -1,4 +1,5 @@
 const fs = require("node:fs");
+const { auditCatalog, catalogCards, loadServiceRoutes } = require("./audit-catalog-links.cjs");
 const base = process.env.AUDIT_BASE || "http://localhost:3000";
 const site = "https://www.pinturatorrevieja.com";
 const languages = "es en ru uk de fr pl nl it nb fi da sv sk hu bg pt el cs".split(" ");
@@ -37,7 +38,8 @@ async function main() {
         if (attr(tag, "data-language-option")) languageLinks.push([attr(tag, "hreflang"), target]);
         else anchors.push({ target, label: clean(content), href });
       }
-      rows[path] = { lang, alternates, anchors, languageLinks, incoming: 0, depth: null };
+      rows[path] = { lang, status: result.status, alternates, anchors, languageLinks, incoming: 0, depth: null };
+      if (path === "/servicios" || path === `/${expected}/servicios`) rows[path].catalogCards = catalogCards(main);
     }
   }));
   const targetQueue = [...externalTargets].filter(path => !rows[path]);
@@ -59,6 +61,16 @@ async function main() {
     for (const [locale, target] of row.languageLinks) if (rows[target]?.lang !== locale || (alternates[locale] && alternates[locale] !== site + target)) errors.push(`Language menu: ${path} → ${target}`);
     for (const target of new Set(row.anchors.map(link => link.target))) if (target !== path && rows[target]) rows[target].incoming++;
   }
+  const serviceRoutes = loadServiceRoutes();
+  let catalogCount = 0, cardCount = 0;
+  for (const locale of languages) {
+    const path = locale === "es" ? "/servicios" : `/${locale}/servicios`;
+    const cards = rows[path]?.catalogCards;
+    if (cards) { catalogCount++; cardCount += cards.length; }
+    for (const error of auditCatalog(path, locale, cards ?? [], rows, serviceRoutes)) {
+      errors.push(`Catalog: ${JSON.stringify(error)}`);
+    }
+  }
   const stats = {};
   for (const locale of languages) {
     const home = `/${locale}`, pending = [home];
@@ -72,7 +84,7 @@ async function main() {
     stats[locale] = { pages: group.length, links: group.reduce((n, row) => n + row.anchors.length, 0), unreachable: group.filter(row => row.depth === null).length, maxDepth: Math.max(...group.map(row => row.depth ?? 0)) };
   }
   if (process.env.AUDIT_REPORT) fs.writeFileSync(process.env.AUDIT_REPORT, JSON.stringify({ urls, stats, rows, errors }, null, 2));
-  console.log({ urls: urls.length, targets: externalTargets.size, errors: errors.length });
+  console.log({ urls: urls.length, targets: externalTargets.size, catalogs: catalogCount, cards: cardCount, errors: errors.length });
   if (errors.length) { console.error(errors.slice(0, 30)); process.exitCode = 1; }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

@@ -24,6 +24,7 @@ jobs:
       - run: pnpm run typecheck
       - run: pnpm run lint
       - run: pnpm run build
+      - run: node --test scripts/audit-catalog-links.test.cjs
       - run: npm install --prefix "$RUNNER_TEMP/site-audit" playwright@1.62.1
       - run: '"$RUNNER_TEMP/site-audit/node_modules/.bin/playwright" install --with-deps chromium'
       - name: Audit localized topics in production HTML
