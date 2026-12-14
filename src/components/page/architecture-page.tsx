@@ -4,6 +4,8 @@ import { CityServiceSection } from "@/components/sections/city-service-section";
 import { TerritoryDirectorySection } from "@/components/sections/territory-directory-section";
 import { ServiceAreaSection } from "@/components/sections/service-area-section";
 import { WorkshopProjectsSection } from "@/components/sections/workshop-projects-section";
+import { NissanJukeComparison } from "@/components/projects/nissan-juke-comparison";
+import { nissanJukeProject } from "@/data/nissan-juke-project";
 import { informationPaths } from "@/config/information-paths";
 import { getProjectPath } from "@/config/projects-i18n";
 import { getServiceConnections, getThematicServiceLinks } from "@/config/thematic-links";
@@ -59,6 +61,8 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
   const servicesHref = getArchitectureHubPath(locale, "services");
   const contactHref = informationPaths.contact[locale];
   const connections = getServiceConnections(locale, page.path);
+  const jukeCasePath = page.path === "/servicios/pintar-paragolpes" ? getProjectPath(locale, nissanJukeProject.slug) : undefined;
+  const jukeCaseLink = page.links.slice(0, 5).find(link => link.href === jukeCasePath);
   const photoPrompt = getServicePhotoPrompt(locale, connections?.category);
   const usesSharedServiceCopy = locale !== "es" && connections && connections.category !== "wheels"
     && newWheelHubLocales.some(item => item === locale);
@@ -182,7 +186,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                 {ui.internalLinks}
               </p>
               <div className="mt-5 grid gap-3">
-                {page.links.slice(0, 5).map((item, index) => (
+                {page.links.slice(0, 5).map((item, index) => item === jukeCaseLink ? null : (
                   <Link
                     key={`${item.href}:${index}`}
                     href={item.href}
@@ -207,6 +211,16 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
 
         <section className="border-b border-white/10 py-12 sm:py-16">
           <Container>
+            {jukeCaseLink && jukeCasePath ? (
+              <article className="mb-8 max-w-[42rem] overflow-hidden rounded-[6px] border border-white/14 bg-[#0a0a0a]">
+                <h3 className="p-3 text-lg font-semibold">{nissanJukeProject.title[locale]}</h3>
+                <NissanJukeComparison
+                  locale={locale}
+                  sizes="(min-width: 736px) 317px, (min-width: 640px) calc(50vw - 51px), calc(100vw - 66px)"
+                />
+                <div className="px-3 pb-3"><ThematicLinks links={[{ ...jukeCaseLink, href: jukeCasePath }]} /></div>
+              </article>
+            ) : null}
             <div className="grid gap-7 lg:grid-cols-[0.82fr_1.18fr]">
               <div>
                 <Link

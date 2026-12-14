@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { NissanJukeComparison } from "@/components/projects/nissan-juke-comparison";
 import { Container } from "@/components/ui/container";
 import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import {
@@ -22,6 +23,7 @@ import { dictionaries, localizedPath } from "@/config/i18n";
 import { getProjectPath, getProjectsPath } from "@/config/projects-i18n";
 import { siteConfig } from "@/config/site";
 import { getProjectsNewestFirst } from "@/data/projects";
+import { nissanJukeProject } from "@/data/nissan-juke-project";
 import { getLocalizedServiceStructuredData } from "@/lib/localized-service-seo";
 import { createWhatsAppUrl } from "@/lib/whatsapp";
 import { getServiceLanguagePaths } from "@/lib/service-language-paths";
@@ -54,6 +56,8 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
     projectLinks(page.locale, [project]).map(link => ({ ...link, text: caption(project.slug) })));
   const contextualLinks = [...(connections?.services ?? []), ...(connections?.areas ?? []), ...(connections?.areas.length ? [connections.directory] : []), ...contextualProjects]
     .filter(link => !page.relatedLinks.some(existing => existing.href === link.href));
+  const jukeCasePath = page.key === "bumper" ? getProjectPath(page.locale, nissanJukeProject.slug) : undefined;
+  const jukeFeatured = jukeCasePath !== undefined && featuredProjects.some(project => project.slug === nissanJukeProject.slug);
 
   return (
     <>
@@ -278,7 +282,12 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
                   key={project.slug}
                   className="overflow-hidden rounded-[6px] border border-white/14 bg-[#0a0a0a]"
                 >
-                  <div className="relative aspect-video border-b border-white/12 bg-black">
+                  {page.key === "bumper" && project.slug === nissanJukeProject.slug ? (
+                    <NissanJukeComparison
+                      locale={page.locale}
+                      sizes="(min-width: 1536px) 328px, (min-width: 1280px) calc(25vw - 58px), (min-width: 1024px) calc(25vw - 50px), (min-width: 640px) calc(50vw - 51px), calc(100vw - 66px)"
+                    />
+                  ) : <div className="relative aspect-video border-b border-white/12 bg-black">
                     <Image
                       src={project.afterImage}
                       alt={project.altAfter[page.locale]}
@@ -288,7 +297,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       className="object-cover"
                     />
-                  </div>
+                  </div>}
                   <div className="p-5 sm:p-6">
                     <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#ff4d4d]">
                       {project.category[page.locale]}
@@ -330,10 +339,12 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
                   </h2>
                 )}
                 <nav className="mt-7 grid gap-3" aria-label={ui.relatedTitle}>
-                  {page.relatedLinks.map((item) => (
+                  {page.relatedLinks.map((item) => {
+                    if (item.href === jukeCasePath && jukeFeatured) return null;
+                    const link = (
                     <Link
                       key={item.href}
-                      href={item.href}
+                      href={item.href === jukeCasePath ? jukeCasePath : item.href}
                       className="group border-b border-white/14 py-4 transition hover:border-redline/70"
                     >
                       <span className="flex items-center justify-between gap-4 text-lg font-semibold text-white">
@@ -347,8 +358,18 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
                         featuredProjects.some(project => getProjectPath(page.locale, project.slug) === item.href)
                           ? item.text : caption(item.href.split("/").at(-1) ?? "") ?? item.text
                       }</span>
-                    </Link>
-                  ))}
+                    </Link>);
+                    return item.href === jukeCasePath ? (
+                      <article key={item.href} className="min-w-0 max-w-[42rem] overflow-hidden rounded-[6px] border border-white/14 bg-[#0a0a0a]">
+                        <h3 className="p-3 text-lg font-semibold">{nissanJukeProject.title[page.locale]}</h3>
+                        <NissanJukeComparison
+                          locale={page.locale}
+                          sizes="(min-width: 1536px) 317px, (min-width: 1280px) calc(25vw - 68px), (min-width: 1024px) calc(25vw - 60px), (min-width: 736px) 317px, (min-width: 640px) calc(50vw - 51px), calc(100vw - 66px)"
+                        />
+                        <div className="grid px-3">{link}</div>
+                      </article>
+                    ) : link;
+                  })}
                 </nav>
               </div>
 
