@@ -68,7 +68,7 @@ export function TerritoryDirectorySection({ locale, city }: { locale: Locale; ci
               <summary className={disclosure}>{geoCoverageCopy[locale].links[0]}</summary>
               <ul className="mb-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
                 {getCityServiceLinks(locale).map(({ href, label }) => (
-                  <li key={href}><Link href={href} className="text-sm leading-6 text-[#ff4d4d] underline underline-offset-4">{label}</Link></li>
+                  <li key={href}><Link prefetch={false} href={href} className="text-sm leading-6 text-[#ff4d4d] underline underline-offset-4">{label}</Link></li>
                 ))}
               </ul>
             </details>

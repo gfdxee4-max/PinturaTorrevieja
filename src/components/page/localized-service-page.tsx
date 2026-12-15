@@ -53,8 +53,9 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
   const featuredProjects = page.showProjects === false ? [] : matchedProjects.slice(0, 2);
   const caption = (slug: string) => getRepairEvidenceCaption(page.locale, page.key, slug);
   const contextualProjects = matchedProjects.slice(featuredProjects.length).flatMap(project =>
-    projectLinks(page.locale, [project]).map(link => ({ ...link, text: caption(project.slug) })));
-  const contextualLinks = [...(connections?.services ?? []), ...(connections?.areas ?? []), ...(connections?.areas.length ? [connections.directory] : []), ...contextualProjects]
+    projectLinks(page.locale, [project]).map(link => ({ ...link, text: caption(project.slug), prefetch: false as const })));
+  const relatedServices = connections?.services.map(link => ({ ...link, prefetch: false as const })) ?? [];
+  const contextualLinks = [...relatedServices, ...(connections?.areas ?? []), ...(connections?.areas.length ? [connections.directory] : []), ...contextualProjects]
     .filter(link => !page.relatedLinks.some(existing => existing.href === link.href));
   const jukeCasePath = page.key === "bumper" ? getProjectPath(page.locale, nissanJukeProject.slug) : undefined;
   const jukeFeatured = jukeCasePath !== undefined && featuredProjects.some(project => project.slug === nissanJukeProject.slug);
@@ -308,6 +309,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
                     <p className="mt-2 text-sm text-white/52">{project.vehicle}</p>
                     {caption(project.slug) ? <p className="mt-2 text-sm leading-6 text-white/60">{caption(project.slug)}</p> : null}
                     <Link
+                      prefetch={false}
                       href={getProjectPath(page.locale, project.slug)}
                       className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white transition hover:text-redline"
                     >
@@ -343,6 +345,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
                     if (item.href === jukeCasePath && jukeFeatured) return null;
                     const link = (
                     <Link
+                      prefetch={false}
                       key={item.href}
                       href={item.href === jukeCasePath ? jukeCasePath : item.href}
                       className="group border-b border-white/14 py-4 transition hover:border-redline/70"

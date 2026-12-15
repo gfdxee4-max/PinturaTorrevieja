@@ -18,7 +18,7 @@ export function LanguageSwitcher({ locale, paths }: {
         {locales.map((item) => {
           const content = <><span>{languageNames[item]}</span><span className="font-bold uppercase tracking-[0.12em] text-white/42">{shortLanguageNames[item]}</span></>;
           return paths[item] ? (
-            <LanguageLink key={item} href={paths[item]!} targetLocale={item} hrefLang={item} data-language-option={item} aria-current={item === locale ? "page" : undefined} className="flex items-center justify-between px-3 py-3 text-xs font-semibold text-white/66 transition hover:bg-white/[0.07] hover:text-white focus-visible:outline focus-visible:outline-white aria-[current=page]:bg-redline/15 aria-[current=page]:text-white">{content}</LanguageLink>
+            <LanguageLink key={item} prefetch={false} href={paths[item]!} targetLocale={item} hrefLang={item} data-language-option={item} aria-current={item === locale ? "page" : undefined} className="flex items-center justify-between px-3 py-3 text-xs font-semibold text-white/66 transition hover:bg-white/[0.07] hover:text-white focus-visible:outline focus-visible:outline-white aria-[current=page]:bg-redline/15 aria-[current=page]:text-white">{content}</LanguageLink>
           ) : (
             <span key={item} data-language-option={item} aria-disabled="true" className="flex cursor-not-allowed items-center justify-between px-3 py-3 text-xs font-semibold text-white/30">{content}</span>
           );

@@ -188,6 +188,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
               <div className="mt-5 grid gap-3">
                 {page.links.slice(0, 5).map((item, index) => item === jukeCaseLink ? null : (
                   <Link
+                    prefetch={false}
                     key={`${item.href}:${index}`}
                     href={item.href}
                     className="group rounded border border-white/12 bg-black/30 p-4 transition hover:border-redline/70"
@@ -218,7 +219,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                   locale={locale}
                   sizes="(min-width: 736px) 317px, (min-width: 640px) calc(50vw - 51px), calc(100vw - 66px)"
                 />
-                <div className="px-3 pb-3"><ThematicLinks links={[{ ...jukeCaseLink, href: jukeCasePath }]} /></div>
+                <div className="px-3 pb-3"><ThematicLinks prefetch={false} links={[{ ...jukeCaseLink, href: jukeCasePath }]} /></div>
               </article>
             ) : null}
             <div className="grid gap-7 lg:grid-cols-[0.82fr_1.18fr]">
@@ -258,7 +259,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                       <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-3 text-sm leading-6">
                         {section.links.map((link) => (
                           <li key={link.href} className="min-w-0">
-                            <Link href={link.href} className="text-white/80 underline decoration-redline/70 underline-offset-4 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-redline">
+                            <Link prefetch={false} href={link.href} className="text-white/80 underline decoration-redline/70 underline-offset-4 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-redline">
                               {link.label}
                             </Link>
                           </li>
@@ -285,6 +286,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
               <div className="mt-7 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
                 {page.links.slice(5).map((item, index) => (
                   <Link
+                    prefetch={false}
                     key={`${item.href}:${index}`}
                     href={item.href}
                     className="group rounded border border-white/12 bg-white/[0.035] p-5 transition hover:border-redline/70"
@@ -328,7 +330,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                       {item.question}
                     </h3>
                     <p className="mt-3 text-sm leading-6 text-white/68">{item.answer}</p>
-                    {page.informationKind === "faq" ? <ThematicLinks links={infoFaqLinks.get(index) ?? []} /> : null}
+                    {page.informationKind === "faq" ? <ThematicLinks prefetch={false} links={infoFaqLinks.get(index) ?? []} /> : null}
                   </article>
                 ))}
               </div>
@@ -336,7 +338,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
           </section>
         ) : null}
 
-        {contextualLinks.length ? <section className="border-b border-white/10 py-8"><Container><h2 className="text-xl font-semibold">{ui.relatedPages}</h2><ThematicLinks links={contextualLinks} /></Container></section> : null}
+        {contextualLinks.length ? <section className="border-b border-white/10 py-8"><Container><h2 className="text-xl font-semibold">{ui.relatedPages}</h2><ThematicLinks prefetch={false} links={contextualLinks} /></Container></section> : null}
         <section className="py-12 sm:py-16">
           <Container>
             <div className="rounded border border-white/12 bg-[linear-gradient(135deg,rgba(255,255,255,0.07),rgba(255,255,255,0.018))] p-7 sm:p-9">
