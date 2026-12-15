@@ -1,0 +1,3686 @@
+{
+ "results": [
+  {
+   "width": 1320,
+   "path": "/es",
+   "run": 1,
+   "lcp": {
+    "ms": 328,
+    "url": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=1080&q=75",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 272,
+     "height": 80,
+     "y": 12
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=1080&q=75",
+     "sizes": "(min-width: 1024px) 70vw, 100vw",
+     "loading": "eager",
+     "priority": "high",
+     "cssWidth": 924,
+     "height": 796,
+     "y": 90.6580810546875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-front-wing%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-front-wing%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-door-repair%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-door-repair%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 717,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Funderbody-protection%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Funderbody-protection%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-juke-front-bumper%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-juke-front-bumper%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fmercedes-v-class-rear-door%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fmercedes-v-class-rear-door%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 314px, (min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1086,
+     "height": 1448,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbody-restoration-torrevieja%2Frear-quarter-before.jpeg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1152,
+     "height": 1536,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbody-restoration-torrevieja%2Frear-quarter-after.jpeg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1152,
+     "height": 1536,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ffiat-500%2Fbefore.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 720,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ffiat-500%2Fafter.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 720,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 9248,
+     "height": 5204,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 9248,
+     "height": 5204,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 2048,
+     "height": 1152,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 2879,
+     "height": 1620,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaint-booth.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1024px) 35vw, 100vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 439,
+     "height": 519,
+     "y": 3295.359375
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 240,
+     "height": 76,
+     "y": 4960.546875
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=1080&q=75",
+     "w": 1080,
+     "transfer": 26925,
+     "encoded": 26625,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "w": 256,
+     "transfer": 11666,
+     "encoded": 11366,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 1320,
+   "path": "/es",
+   "run": 2,
+   "lcp": {
+    "ms": 360,
+    "url": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=1080&q=75",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 272,
+     "height": 80,
+     "y": 12
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=1080&q=75",
+     "sizes": "(min-width: 1024px) 70vw, 100vw",
+     "loading": "eager",
+     "priority": "high",
+     "cssWidth": 924,
+     "height": 796,
+     "y": 90.67721557617188
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-front-wing%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-front-wing%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-door-repair%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-door-repair%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 717,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Funderbody-protection%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Funderbody-protection%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-juke-front-bumper%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-juke-front-bumper%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fmercedes-v-class-rear-door%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fmercedes-v-class-rear-door%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 314px, (min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1086,
+     "height": 1448,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbody-restoration-torrevieja%2Frear-quarter-before.jpeg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1152,
+     "height": 1536,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbody-restoration-torrevieja%2Frear-quarter-after.jpeg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1152,
+     "height": 1536,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ffiat-500%2Fbefore.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 720,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ffiat-500%2Fafter.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 720,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 9248,
+     "height": 5204,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 9248,
+     "height": 5204,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 2048,
+     "height": 1152,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 2879,
+     "height": 1620,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaint-booth.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1024px) 35vw, 100vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 439,
+     "height": 519,
+     "y": 3295.359375
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 240,
+     "height": 76,
+     "y": 4960.546875
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=1080&q=75",
+     "w": 1080,
+     "transfer": 26925,
+     "encoded": 26625,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "w": 256,
+     "transfer": 11666,
+     "encoded": 11366,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 1320,
+   "path": "/es",
+   "run": 3,
+   "lcp": {
+    "ms": 348,
+    "url": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=1080&q=75",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 272,
+     "height": 80,
+     "y": 12
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=1080&q=75",
+     "sizes": "(min-width: 1024px) 70vw, 100vw",
+     "loading": "eager",
+     "priority": "high",
+     "cssWidth": 924,
+     "height": 796,
+     "y": 90.67721557617188
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-front-wing%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-front-wing%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-door-repair%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-door-repair%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 717,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Funderbody-protection%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Funderbody-protection%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-juke-front-bumper%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-juke-front-bumper%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fmercedes-v-class-rear-door%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fmercedes-v-class-rear-door%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 314px, (min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1086,
+     "height": 1448,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbody-restoration-torrevieja%2Frear-quarter-before.jpeg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1152,
+     "height": 1536,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbody-restoration-torrevieja%2Frear-quarter-after.jpeg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1152,
+     "height": 1536,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ffiat-500%2Fbefore.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 720,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ffiat-500%2Fafter.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 720,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 9248,
+     "height": 5204,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 9248,
+     "height": 5204,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 2048,
+     "height": 1152,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 2879,
+     "height": 1620,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaint-booth.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1024px) 35vw, 100vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 439,
+     "height": 519,
+     "y": 3295.359375
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 240,
+     "height": 76,
+     "y": 4960.546875
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=1080&q=75",
+     "w": 1080,
+     "transfer": 26925,
+     "encoded": 26625,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "w": 256,
+     "transfer": 11666,
+     "encoded": 11366,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 1320,
+   "path": "/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",
+   "run": 1,
+   "lcp": {
+    "ms": 336,
+    "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=1920&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 272,
+     "height": 80,
+     "y": 12
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=1920&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 1320,
+     "height": 482,
+     "y": 105
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 708
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 708
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 708
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-4.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-4.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 1239.5625
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-5.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-5.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 1239.5625
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 640px) 384px, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 382,
+     "height": 681,
+     "y": 2036.125
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 240,
+     "height": 76,
+     "y": 3159.78125
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=1920&q=95",
+     "w": 1920,
+     "transfer": 141755,
+     "encoded": 141455,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "w": 256,
+     "transfer": 11666,
+     "encoded": 11366,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 70072,
+     "encoded": 69772,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 62466,
+     "encoded": 62166,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 54193,
+     "encoded": 53893,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-4.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 69269,
+     "encoded": 68969,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-5.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 63974,
+     "encoded": 63674,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 1320,
+   "path": "/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",
+   "run": 2,
+   "lcp": {
+    "ms": 316,
+    "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=1920&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 272,
+     "height": 80,
+     "y": 12
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=1920&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 1320,
+     "height": 482,
+     "y": 105
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 708
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 708
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 708
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-4.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-4.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 1239.5625
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-5.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-5.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 1239.5625
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 640px) 384px, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 382,
+     "height": 681,
+     "y": 2036.125
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 240,
+     "height": 76,
+     "y": 3159.78125
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=1920&q=95",
+     "w": 1920,
+     "transfer": 141755,
+     "encoded": 141455,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "w": 256,
+     "transfer": 11666,
+     "encoded": 11366,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 70072,
+     "encoded": 69772,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 62466,
+     "encoded": 62166,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 54193,
+     "encoded": 53893,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-4.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 69269,
+     "encoded": 68969,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-5.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 63974,
+     "encoded": 63674,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 1320,
+   "path": "/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",
+   "run": 3,
+   "lcp": {
+    "ms": 328,
+    "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=1920&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 272,
+     "height": 80,
+     "y": 12
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=1920&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 1320,
+     "height": 482,
+     "y": 105
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 708
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 708
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 708
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-4.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-4.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 1239.5625
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-5.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-5.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 387,
+     "height": 516,
+     "y": 1239.5625
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=640&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 640px) 384px, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 382,
+     "height": 681,
+     "y": 2036.125
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 240,
+     "height": 76,
+     "y": 3159.78125
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=1920&q=95",
+     "w": 1920,
+     "transfer": 141755,
+     "encoded": 141455,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "w": 256,
+     "transfer": 11666,
+     "encoded": 11366,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 70072,
+     "encoded": 69772,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 62466,
+     "encoded": 62166,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 54193,
+     "encoded": 53893,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-4.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 69269,
+     "encoded": 68969,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-5.webp&w=640&q=95",
+     "w": 640,
+     "transfer": 63974,
+     "encoded": 63674,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 1320,
+   "path": "/trabajos-realizados/reparacion-aleta-delantera-nissan-qashqai",
+   "run": 1,
+   "lcp": {
+    "ms": 624,
+    "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 272,
+     "height": 80,
+     "y": 12
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 1320,
+     "height": 482,
+     "y": 105
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=1920&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1190,
+     "height": 669,
+     "y": 653
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=1920&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1190,
+     "height": 669,
+     "y": 653
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 240,
+     "height": 76,
+     "y": 2360.5
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+     "w": 1920,
+     "transfer": 203884,
+     "encoded": 203584,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "w": 256,
+     "transfer": 11666,
+     "encoded": 11366,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=1920&q=90",
+     "w": 1920,
+     "transfer": 111623,
+     "encoded": 111323,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=1920&q=90",
+     "w": 1920,
+     "transfer": 106841,
+     "encoded": 106541,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 1320,
+   "path": "/trabajos-realizados/reparacion-aleta-delantera-nissan-qashqai",
+   "run": 2,
+   "lcp": {
+    "ms": 516,
+    "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 272,
+     "height": 80,
+     "y": 12
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 1320,
+     "height": 482,
+     "y": 105
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=1920&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1190,
+     "height": 669,
+     "y": 653
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=1920&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1190,
+     "height": 669,
+     "y": 653
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 240,
+     "height": 76,
+     "y": 2360.5
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+     "w": 1920,
+     "transfer": 203884,
+     "encoded": 203584,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "w": 256,
+     "transfer": 11666,
+     "encoded": 11366,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=1920&q=90",
+     "w": 1920,
+     "transfer": 111623,
+     "encoded": 111323,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=1920&q=90",
+     "w": 1920,
+     "transfer": 106841,
+     "encoded": 106541,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 1320,
+   "path": "/trabajos-realizados/reparacion-aleta-delantera-nissan-qashqai",
+   "run": 3,
+   "lcp": {
+    "ms": 488,
+    "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 272,
+     "height": 80,
+     "y": 12
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 1320,
+     "height": 482,
+     "y": 105
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=1920&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1190,
+     "height": 669,
+     "y": 653
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=1920&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1190,
+     "height": 669,
+     "y": 653
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 240,
+     "height": 76,
+     "y": 2360.5
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+     "w": 1920,
+     "transfer": 203884,
+     "encoded": 203584,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "w": 256,
+     "transfer": 11666,
+     "encoded": 11366,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=1920&q=90",
+     "w": 1920,
+     "transfer": 111623,
+     "encoded": 111323,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=1920&q=90",
+     "w": 1920,
+     "transfer": 106841,
+     "encoded": 106541,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 1320,
+   "path": "/trabajos-realizados/reparacion-pintura-aleta-trasera-tesla-model-3",
+   "run": 1,
+   "lcp": {
+    "ms": 340,
+    "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 272,
+     "height": 80,
+     "y": 12
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 1320,
+     "height": 464,
+     "y": 105
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=1920&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1190,
+     "height": 669,
+     "y": 635
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=1920&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1190,
+     "height": 669,
+     "y": 635
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 240,
+     "height": 76,
+     "y": 2342.5
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+     "w": 1920,
+     "transfer": 203884,
+     "encoded": 203584,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "w": 256,
+     "transfer": 11666,
+     "encoded": 11366,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=1920&q=90",
+     "w": 1920,
+     "transfer": 85881,
+     "encoded": 85581,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=1920&q=90",
+     "w": 1920,
+     "transfer": 75426,
+     "encoded": 75126,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 1320,
+   "path": "/trabajos-realizados/reparacion-pintura-aleta-trasera-tesla-model-3",
+   "run": 2,
+   "lcp": {
+    "ms": 424,
+    "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 272,
+     "height": 80,
+     "y": 12
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 1320,
+     "height": 464,
+     "y": 105
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=1920&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1190,
+     "height": 669,
+     "y": 635
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=1920&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1190,
+     "height": 669,
+     "y": 635
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 240,
+     "height": 76,
+     "y": 2342.5
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+     "w": 1920,
+     "transfer": 203884,
+     "encoded": 203584,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "w": 256,
+     "transfer": 11666,
+     "encoded": 11366,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=1920&q=90",
+     "w": 1920,
+     "transfer": 75426,
+     "encoded": 75126,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=1920&q=90",
+     "w": 1920,
+     "transfer": 85881,
+     "encoded": 85581,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 1320,
+   "path": "/trabajos-realizados/reparacion-pintura-aleta-trasera-tesla-model-3",
+   "run": 3,
+   "lcp": {
+    "ms": 424,
+    "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 272,
+     "height": 80,
+     "y": 12
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 1320,
+     "height": 464,
+     "y": 105
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=1920&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1190,
+     "height": 669,
+     "y": 635
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=1920&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1190,
+     "height": 669,
+     "y": 635
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 240,
+     "height": 76,
+     "y": 2342.5
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=1920&q=95",
+     "w": 1920,
+     "transfer": 203884,
+     "encoded": 203584,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=256&q=75",
+     "w": 256,
+     "transfer": 11666,
+     "encoded": 11366,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=1920&q=90",
+     "w": 1920,
+     "transfer": 85881,
+     "encoded": 85581,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=1920&q=90",
+     "w": 1920,
+     "transfer": 75426,
+     "encoded": 75126,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "path": "/es",
+   "run": 1,
+   "lcp": {
+    "ms": 300,
+    "url": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=828&q=75",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 148,
+     "height": 68,
+     "y": 8
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=828&q=75",
+     "sizes": "(min-width: 1024px) 70vw, 100vw",
+     "loading": "eager",
+     "priority": "high",
+     "cssWidth": 390,
+     "height": 760,
+     "y": 71.21527099609375
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-front-wing%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-front-wing%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-door-repair%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-door-repair%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 717,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Funderbody-protection%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Funderbody-protection%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-juke-front-bumper%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-juke-front-bumper%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fmercedes-v-class-rear-door%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fmercedes-v-class-rear-door%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 314px, (min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1086,
+     "height": 1448,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbody-restoration-torrevieja%2Frear-quarter-before.jpeg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1152,
+     "height": 1536,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbody-restoration-torrevieja%2Frear-quarter-after.jpeg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1152,
+     "height": 1536,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ffiat-500%2Fbefore.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 720,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ffiat-500%2Fafter.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 720,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 9248,
+     "height": 5204,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 9248,
+     "height": 5204,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 2048,
+     "height": 1152,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 2879,
+     "height": 1620,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaint-booth.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1024px) 35vw, 100vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 398,
+     "y": 4837.78125
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 208,
+     "height": 68,
+     "y": 7307.78125
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=828&q=75",
+     "w": 828,
+     "transfer": 19708,
+     "encoded": 19408,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "w": 640,
+     "transfer": 28040,
+     "encoded": 27740,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "path": "/es",
+   "run": 2,
+   "lcp": {
+    "ms": 268,
+    "url": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=828&q=75",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 148,
+     "height": 68,
+     "y": 8
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=828&q=75",
+     "sizes": "(min-width: 1024px) 70vw, 100vw",
+     "loading": "eager",
+     "priority": "high",
+     "cssWidth": 390,
+     "height": 760,
+     "y": 71.270263671875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-front-wing%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-front-wing%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-door-repair%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-door-repair%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 717,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Funderbody-protection%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Funderbody-protection%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-juke-front-bumper%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-juke-front-bumper%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fmercedes-v-class-rear-door%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fmercedes-v-class-rear-door%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 314px, (min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1086,
+     "height": 1448,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbody-restoration-torrevieja%2Frear-quarter-before.jpeg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1152,
+     "height": 1536,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbody-restoration-torrevieja%2Frear-quarter-after.jpeg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1152,
+     "height": 1536,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ffiat-500%2Fbefore.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 720,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ffiat-500%2Fafter.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 720,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 9248,
+     "height": 5204,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 9248,
+     "height": 5204,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 2048,
+     "height": 1152,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 2879,
+     "height": 1620,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaint-booth.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1024px) 35vw, 100vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 398,
+     "y": 4837.78125
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 208,
+     "height": 68,
+     "y": 7307.78125
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=828&q=75",
+     "w": 828,
+     "transfer": 19708,
+     "encoded": 19408,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "w": 640,
+     "transfer": 28040,
+     "encoded": 27740,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "path": "/es",
+   "run": 3,
+   "lcp": {
+    "ms": 276,
+    "url": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=828&q=75",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 148,
+     "height": 68,
+     "y": 8
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=828&q=75",
+     "sizes": "(min-width: 1024px) 70vw, 100vw",
+     "loading": "eager",
+     "priority": "high",
+     "cssWidth": 390,
+     "height": 760,
+     "y": 71.2884521484375
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-front-wing%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-front-wing%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-door-repair%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-door-repair%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 717,
+     "height": 1280,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Funderbody-protection%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Funderbody-protection%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-juke-front-bumper%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-juke-front-bumper%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fmercedes-v-class-rear-door%2Fbefore-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fmercedes-v-class-rear-door%2Fafter-main.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1200,
+     "height": 1600,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 314px, (min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1086,
+     "height": 1448,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbody-restoration-torrevieja%2Frear-quarter-before.jpeg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1152,
+     "height": 1536,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbody-restoration-torrevieja%2Frear-quarter-after.jpeg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 1152,
+     "height": 1536,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ffiat-500%2Fbefore.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 720,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ffiat-500%2Fafter.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 960,
+     "height": 720,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 9248,
+     "height": 5204,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 9248,
+     "height": 5204,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 2048,
+     "height": 1152,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 2879,
+     "height": 1620,
+     "y": 0
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaint-booth.webp&w=3840&q=75",
+     "currentSrc": "",
+     "sizes": "(min-width: 1024px) 35vw, 100vw",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 398,
+     "y": 4837.78125
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 208,
+     "height": 68,
+     "y": 7307.78125
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-approved-car.png&w=828&q=75",
+     "w": 828,
+     "transfer": 19708,
+     "encoded": 19408,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "w": 640,
+     "transfer": 28040,
+     "encoded": 27740,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "path": "/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",
+   "run": 1,
+   "lcp": {
+    "ms": 320,
+    "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=828&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 148,
+     "height": 68,
+     "y": 8
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=828&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 390,
+     "height": 471,
+     "y": 85
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=750&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 676.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=750&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 1159.53125
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=750&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 1642.1875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-4.webp&w=3840&q=95",
+     "currentSrc": "",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 2124.84375
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-5.webp&w=3840&q=95",
+     "currentSrc": "",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 2607.5
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=750&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 640px) 384px, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 620,
+     "y": 3467.15625
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 208,
+     "height": 68,
+     "y": 5238.375
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=828&q=95",
+     "w": 828,
+     "transfer": 87993,
+     "encoded": 87693,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "w": 640,
+     "transfer": 28040,
+     "encoded": 27740,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=750&q=95",
+     "w": 750,
+     "transfer": 87573,
+     "encoded": 87273,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=750&q=95",
+     "w": 750,
+     "transfer": 77762,
+     "encoded": 77462,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=750&q=95",
+     "w": 750,
+     "transfer": 67404,
+     "encoded": 67104,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "path": "/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",
+   "run": 2,
+   "lcp": {
+    "ms": 256,
+    "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=828&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 148,
+     "height": 68,
+     "y": 8
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=828&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 390,
+     "height": 471,
+     "y": 85
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=750&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 676.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=750&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 1159.53125
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=750&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 1642.1875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-4.webp&w=3840&q=95",
+     "currentSrc": "",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 2124.84375
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-5.webp&w=3840&q=95",
+     "currentSrc": "",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 2607.5
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=750&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 640px) 384px, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 620,
+     "y": 3467.15625
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 208,
+     "height": 68,
+     "y": 5238.375
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=828&q=95",
+     "w": 828,
+     "transfer": 87993,
+     "encoded": 87693,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "w": 640,
+     "transfer": 28040,
+     "encoded": 27740,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=750&q=95",
+     "w": 750,
+     "transfer": 87573,
+     "encoded": 87273,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=750&q=95",
+     "w": 750,
+     "transfer": 77762,
+     "encoded": 77462,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=750&q=95",
+     "w": 750,
+     "transfer": 67404,
+     "encoded": 67104,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "path": "/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",
+   "run": 3,
+   "lcp": {
+    "ms": 268,
+    "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=828&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 148,
+     "height": 68,
+     "y": 8
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=828&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 390,
+     "height": 471,
+     "y": 85
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=750&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 676.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=750&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 1159.53125
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=750&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 1642.1875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-4.webp&w=3840&q=95",
+     "currentSrc": "",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 2124.84375
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-5.webp&w=3840&q=95",
+     "currentSrc": "",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 350,
+     "height": 467,
+     "y": 2607.5
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=750&q=95",
+     "sizes": "(min-width: 1800px) 560px, (min-width: 1200px) 32vw, (min-width: 640px) 384px, calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 620,
+     "y": 3467.15625
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 208,
+     "height": 68,
+     "y": 5238.375
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=828&q=95",
+     "w": 828,
+     "transfer": 87993,
+     "encoded": 87693,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "w": 640,
+     "transfer": 28040,
+     "encoded": 27740,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-2.webp&w=750&q=95",
+     "w": 750,
+     "transfer": 77762,
+     "encoded": 77462,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-1.webp&w=750&q=95",
+     "w": 750,
+     "transfer": 87573,
+     "encoded": 87273,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fbmw-e46-cabriolet%2Fafter-3.webp&w=750&q=95",
+     "w": 750,
+     "transfer": 67404,
+     "encoded": 67104,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "path": "/trabajos-realizados/reparacion-aleta-delantera-nissan-qashqai",
+   "run": 1,
+   "lcp": {
+    "ms": 260,
+    "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 148,
+     "height": 68,
+     "y": 8
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 390,
+     "height": 447,
+     "y": 85
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=750&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 261,
+     "y": 573.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=750&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 261,
+     "y": 573.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 208,
+     "height": 68,
+     "y": 2823.375
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+     "w": 828,
+     "transfer": 73471,
+     "encoded": 73171,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "w": 640,
+     "transfer": 28040,
+     "encoded": 27740,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=750&q=90",
+     "w": 750,
+     "transfer": 29043,
+     "encoded": 28743,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=750&q=90",
+     "w": 750,
+     "transfer": 30084,
+     "encoded": 29784,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "path": "/trabajos-realizados/reparacion-aleta-delantera-nissan-qashqai",
+   "run": 2,
+   "lcp": {
+    "ms": 240,
+    "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 148,
+     "height": 68,
+     "y": 8
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 390,
+     "height": 447,
+     "y": 85
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=750&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 261,
+     "y": 573.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=750&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 261,
+     "y": 573.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 208,
+     "height": 68,
+     "y": 2823.375
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+     "w": 828,
+     "transfer": 73471,
+     "encoded": 73171,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "w": 640,
+     "transfer": 28040,
+     "encoded": 27740,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=750&q=90",
+     "w": 750,
+     "transfer": 29043,
+     "encoded": 28743,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=750&q=90",
+     "w": 750,
+     "transfer": 30084,
+     "encoded": 29784,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "path": "/trabajos-realizados/reparacion-aleta-delantera-nissan-qashqai",
+   "run": 3,
+   "lcp": {
+    "ms": 252,
+    "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 148,
+     "height": 68,
+     "y": 8
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 390,
+     "height": 447,
+     "y": 85
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=750&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 261,
+     "y": 573.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=750&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 261,
+     "y": 573.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 208,
+     "height": 68,
+     "y": 2823.375
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+     "w": 828,
+     "transfer": 73471,
+     "encoded": 73171,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "w": 640,
+     "transfer": 28040,
+     "encoded": 27740,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fafter-face-blurred-2880.webp&w=750&q=90",
+     "w": 750,
+     "transfer": 29043,
+     "encoded": 28743,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Fnissan-qashqai%2Fbefore-enhanced.webp&w=750&q=90",
+     "w": 750,
+     "transfer": 30084,
+     "encoded": 29784,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "path": "/trabajos-realizados/reparacion-pintura-aleta-trasera-tesla-model-3",
+   "run": 1,
+   "lcp": {
+    "ms": 308,
+    "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 148,
+     "height": 68,
+     "y": 8
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 390,
+     "height": 447,
+     "y": 85
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=750&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 261,
+     "y": 573.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=750&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 261,
+     "y": 573.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 208,
+     "height": 68,
+     "y": 2855.375
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+     "w": 828,
+     "transfer": 73471,
+     "encoded": 73171,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "w": 640,
+     "transfer": 28040,
+     "encoded": 27740,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=750&q=90",
+     "w": 750,
+     "transfer": 21705,
+     "encoded": 21405,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=750&q=90",
+     "w": 750,
+     "transfer": 20586,
+     "encoded": 20286,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "path": "/trabajos-realizados/reparacion-pintura-aleta-trasera-tesla-model-3",
+   "run": 2,
+   "lcp": {
+    "ms": 256,
+    "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 148,
+     "height": 68,
+     "y": 8
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 390,
+     "height": 447,
+     "y": 85
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=750&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 261,
+     "y": 573.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=750&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 261,
+     "y": 573.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 208,
+     "height": 68,
+     "y": 2855.375
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+     "w": 828,
+     "transfer": 73471,
+     "encoded": 73171,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "w": 640,
+     "transfer": 28040,
+     "encoded": 27740,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=750&q=90",
+     "w": 750,
+     "transfer": 21705,
+     "encoded": 21405,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=750&q=90",
+     "w": 750,
+     "transfer": 20586,
+     "encoded": 20286,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "path": "/trabajos-realizados/reparacion-pintura-aleta-trasera-tesla-model-3",
+   "run": 3,
+   "lcp": {
+    "ms": 260,
+    "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+    "tag": "IMG"
+   },
+   "cls": 0,
+   "imgs": [
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 148,
+     "height": 68,
+     "y": 8
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=3840&q=95",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+     "sizes": "100vw",
+     "loading": "auto",
+     "priority": "auto",
+     "cssWidth": 390,
+     "height": 447,
+     "y": 85
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=750&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 261,
+     "y": 573.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=3840&q=90",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=750&q=90",
+     "sizes": "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 348,
+     "height": 261,
+     "y": 573.875
+    },
+    {
+     "src": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=3840&q=75",
+     "currentSrc": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "sizes": "(min-width: 640px) 240px, 216px",
+     "loading": "lazy",
+     "priority": "auto",
+     "cssWidth": 208,
+     "height": 68,
+     "y": 2855.375
+    }
+   ],
+   "responses": [
+    {
+     "url": "/_next/image?url=%2Fimages%2Fhero-works-premium.webp&w=828&q=95",
+     "w": 828,
+     "transfer": 73471,
+     "encoded": 73171,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fpaintlab-logo.png&w=640&q=75",
+     "w": 640,
+     "transfer": 28040,
+     "encoded": 27740,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fafter.jpg&w=750&q=90",
+     "w": 750,
+     "transfer": 21705,
+     "encoded": 21405,
+     "status": 200,
+     "type": "image/avif"
+    },
+    {
+     "url": "/_next/image?url=%2Fimages%2Fprojects%2Ftesla-model-3%2Fbefore.jpg&w=750&q=90",
+     "w": 750,
+     "transfer": 20586,
+     "encoded": 20286,
+     "status": 200,
+     "type": "image/avif"
+    }
+   ]
+  }
+ ],
+ "tests": [
+  [
+   1320,
+   "/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",
+   "gallery",
+   5
+  ],
+  [
+   1320,
+   "/trabajos-realizados/reparacion-aleta-delantera-nissan-qashqai",
+   "slider"
+  ],
+  [
+   1320,
+   "/trabajos-realizados/reparacion-pintura-aleta-trasera-tesla-model-3",
+   "slider"
+  ],
+  [
+   390,
+   "/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",
+   "gallery",
+   5
+  ],
+  [
+   390,
+   "/trabajos-realizados/reparacion-aleta-delantera-nissan-qashqai",
+   "slider"
+  ],
+  [
+   390,
+   "/trabajos-realizados/reparacion-pintura-aleta-trasera-tesla-model-3",
+   "slider"
+  ]
+ ]
+}
