@@ -1,0 +1,322 @@
+[
+  {
+    "file": "projects/tesla-model-3/before.jpg",
+    "width": 750,
+    "format": "webp",
+    "quality": 85,
+    "bytes": 25634,
+    "PSNR": 40.53
+  },
+  {
+    "file": "projects/tesla-model-3/before.jpg",
+    "width": 750,
+    "format": "webp",
+    "quality": 95,
+    "bytes": 53800,
+    "PSNR": 43.98
+  },
+  {
+    "file": "projects/tesla-model-3/before.jpg",
+    "width": 750,
+    "format": "avif",
+    "quality": 65,
+    "bytes": 18117,
+    "PSNR": 41.19
+  },
+  {
+    "file": "projects/tesla-model-3/before.jpg",
+    "width": 750,
+    "format": "avif",
+    "quality": 80,
+    "bytes": 27398,
+    "PSNR": 43.38
+  },
+  {
+    "file": "projects/tesla-model-3/before.jpg",
+    "width": 1200,
+    "format": "webp",
+    "quality": 85,
+    "bytes": 49514,
+    "PSNR": 41.56
+  },
+  {
+    "file": "projects/tesla-model-3/before.jpg",
+    "width": 1200,
+    "format": "webp",
+    "quality": 95,
+    "bytes": 115524,
+    "PSNR": 44.91
+  },
+  {
+    "file": "projects/tesla-model-3/before.jpg",
+    "width": 1200,
+    "format": "avif",
+    "quality": 65,
+    "bytes": 32874,
+    "PSNR": 41.93
+  },
+  {
+    "file": "projects/tesla-model-3/before.jpg",
+    "width": 1200,
+    "format": "avif",
+    "quality": 80,
+    "bytes": 51857,
+    "PSNR": 43.93
+  },
+  {
+    "file": "projects/nissan-qashqai/after-face-blurred-2880.webp",
+    "width": 750,
+    "format": "webp",
+    "quality": 85,
+    "bytes": 34482,
+    "PSNR": 39.28
+  },
+  {
+    "file": "projects/nissan-qashqai/after-face-blurred-2880.webp",
+    "width": 750,
+    "format": "webp",
+    "quality": 95,
+    "bytes": 72766,
+    "PSNR": 42.67
+  },
+  {
+    "file": "projects/nissan-qashqai/after-face-blurred-2880.webp",
+    "width": 750,
+    "format": "avif",
+    "quality": 65,
+    "bytes": 25269,
+    "PSNR": 39.97
+  },
+  {
+    "file": "projects/nissan-qashqai/after-face-blurred-2880.webp",
+    "width": 750,
+    "format": "avif",
+    "quality": 80,
+    "bytes": 39117,
+    "PSNR": 42.15
+  },
+  {
+    "file": "projects/nissan-qashqai/after-face-blurred-2880.webp",
+    "width": 1200,
+    "format": "webp",
+    "quality": 85,
+    "bytes": 67838,
+    "PSNR": 40.18
+  },
+  {
+    "file": "projects/nissan-qashqai/after-face-blurred-2880.webp",
+    "width": 1200,
+    "format": "webp",
+    "quality": 95,
+    "bytes": 153234,
+    "PSNR": 43.97
+  },
+  {
+    "file": "projects/nissan-qashqai/after-face-blurred-2880.webp",
+    "width": 1200,
+    "format": "avif",
+    "quality": 65,
+    "bytes": 48248,
+    "PSNR": 40.59
+  },
+  {
+    "file": "projects/nissan-qashqai/after-face-blurred-2880.webp",
+    "width": 1200,
+    "format": "avif",
+    "quality": 80,
+    "bytes": 77276,
+    "PSNR": 42.6
+  },
+  {
+    "file": "projects/bmw-e46-cabriolet/after-1.webp",
+    "width": 750,
+    "format": "webp",
+    "quality": 85,
+    "bytes": 88164,
+    "PSNR": 39.48
+  },
+  {
+    "file": "projects/bmw-e46-cabriolet/after-1.webp",
+    "width": 750,
+    "format": "webp",
+    "quality": 95,
+    "bytes": 190844,
+    "PSNR": 43.89
+  },
+  {
+    "file": "projects/bmw-e46-cabriolet/after-1.webp",
+    "width": 750,
+    "format": "avif",
+    "quality": 65,
+    "bytes": 66791,
+    "PSNR": 39.98
+  },
+  {
+    "file": "projects/bmw-e46-cabriolet/after-1.webp",
+    "width": 750,
+    "format": "avif",
+    "quality": 80,
+    "bytes": 103233,
+    "PSNR": 42.49
+  },
+  {
+    "file": "projects/bmw-e46-cabriolet/after-1.webp",
+    "width": 1086,
+    "format": "webp",
+    "quality": 85,
+    "bytes": 177120,
+    "PSNR": 39.7
+  },
+  {
+    "file": "projects/bmw-e46-cabriolet/after-1.webp",
+    "width": 1086,
+    "format": "webp",
+    "quality": 95,
+    "bytes": 390886,
+    "PSNR": 43.99
+  },
+  {
+    "file": "projects/bmw-e46-cabriolet/after-1.webp",
+    "width": 1086,
+    "format": "avif",
+    "quality": 65,
+    "bytes": 130129,
+    "PSNR": 40.21
+  },
+  {
+    "file": "projects/bmw-e46-cabriolet/after-1.webp",
+    "width": 1086,
+    "format": "avif",
+    "quality": 80,
+    "bytes": 199690,
+    "PSNR": 42.62
+  },
+  {
+    "file": "hero-approved-car.png",
+    "width": 750,
+    "format": "webp",
+    "quality": 85,
+    "bytes": 29014,
+    "PSNR": 38.14
+  },
+  {
+    "file": "hero-approved-car.png",
+    "width": 750,
+    "format": "webp",
+    "quality": 95,
+    "bytes": 54370,
+    "PSNR": 39.19
+  },
+  {
+    "file": "hero-approved-car.png",
+    "width": 750,
+    "format": "avif",
+    "quality": 65,
+    "bytes": 22036,
+    "PSNR": 42.6
+  },
+  {
+    "file": "hero-approved-car.png",
+    "width": 750,
+    "format": "avif",
+    "quality": 80,
+    "bytes": 30077,
+    "PSNR": 44.95
+  },
+  {
+    "file": "hero-approved-car.png",
+    "width": 1200,
+    "format": "webp",
+    "quality": 85,
+    "bytes": 56636,
+    "PSNR": 39.2
+  },
+  {
+    "file": "hero-approved-car.png",
+    "width": 1200,
+    "format": "webp",
+    "quality": 95,
+    "bytes": 106832,
+    "PSNR": 40.2
+  },
+  {
+    "file": "hero-approved-car.png",
+    "width": 1200,
+    "format": "avif",
+    "quality": 65,
+    "bytes": 38848,
+    "PSNR": 43.31
+  },
+  {
+    "file": "hero-approved-car.png",
+    "width": 1200,
+    "format": "avif",
+    "quality": 80,
+    "bytes": 54293,
+    "PSNR": 45.56
+  },
+  {
+    "file": "hero-works-premium.webp",
+    "width": 750,
+    "format": "webp",
+    "quality": 85,
+    "bytes": 64892,
+    "PSNR": 39.61
+  },
+  {
+    "file": "hero-works-premium.webp",
+    "width": 750,
+    "format": "webp",
+    "quality": 95,
+    "bytes": 115758,
+    "PSNR": 44.08
+  },
+  {
+    "file": "hero-works-premium.webp",
+    "width": 750,
+    "format": "avif",
+    "quality": 65,
+    "bytes": 51121,
+    "PSNR": 39.6
+  },
+  {
+    "file": "hero-works-premium.webp",
+    "width": 750,
+    "format": "avif",
+    "quality": 80,
+    "bytes": 72047,
+    "PSNR": 42.37
+  },
+  {
+    "file": "hero-works-premium.webp",
+    "width": 1200,
+    "format": "webp",
+    "quality": 85,
+    "bytes": 133544,
+    "PSNR": 40.44
+  },
+  {
+    "file": "hero-works-premium.webp",
+    "width": 1200,
+    "format": "webp",
+    "quality": 95,
+    "bytes": 246278,
+    "PSNR": 45.2
+  },
+  {
+    "file": "hero-works-premium.webp",
+    "width": 1200,
+    "format": "avif",
+    "quality": 65,
+    "bytes": 99229,
+    "PSNR": 40.3
+  },
+  {
+    "file": "hero-works-premium.webp",
+    "width": 1200,
+    "format": "avif",
+    "quality": 80,
+    "bytes": 142692,
+    "PSNR": 42.95
+  }
+]

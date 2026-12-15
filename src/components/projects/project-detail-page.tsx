@@ -28,6 +28,12 @@ type ProjectDetailPageProps = {
   project: Project;
 };
 
+// At 1200px the gallery slot (32vw) reaches the 384px poster width.
+// Reuse the gallery candidate above that point without downsizing the poster.
+const wideGallerySizes = "(min-width: 1800px) 560px, (min-width: 1200px) 32vw";
+const gallerySizes = `${wideGallerySizes}, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)`;
+const galleryPosterSizes = `${wideGallerySizes}, (min-width: 640px) 384px, calc(100vw - 2.5rem)`;
+
 function LinkedSectionText({ text, links, locale }: { text: string; links?: readonly { href: string; label: string }[]; locale: Locale }) {
   if (!links?.length) return text;
 
@@ -112,7 +118,7 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
                         height={photo.height}
                         quality={project.imageQuality ?? 95}
                         loading="lazy"
-                        sizes="(min-width: 1800px) 560px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 2.5rem)"
+                        sizes={gallerySizes}
                         className="aspect-[3/4] h-auto w-full object-contain"
                       />
                     </a>
@@ -202,7 +208,14 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
                   {project.video ? (
                     <section className="mt-8" aria-labelledby="project-video-heading">
                       <h2 id="project-video-heading" className="mb-5 text-xl font-semibold">{project.video.title[locale]}</h2>
-                      <ProjectVideo videoId={project.video.id} title={project.video.title[locale]} playLabel={project.video.playLabel[locale]} poster={project.afterImage} privacyEnhanced={project.video.privacyEnhanced} />
+                      <ProjectVideo
+                        videoId={project.video.id}
+                        title={project.video.title[locale]}
+                        playLabel={project.video.playLabel[locale]}
+                        poster={project.afterImage}
+                        posterSizes={project.mediaKind === "gallery" ? galleryPosterSizes : undefined}
+                        privacyEnhanced={project.video.privacyEnhanced}
+                      />
                     </section>
                   ) : null}
                 </div>
