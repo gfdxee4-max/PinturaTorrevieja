@@ -6,10 +6,14 @@ import Link from "next/link";
 import { CarFront, Check, LockKeyhole, PenLine, ShieldCheck, Star, UserRound } from "lucide-react";
 import type { Locale } from "@/config/i18n";
 import type { ReviewCopy } from "@/config/review-i18n";
-import { interfaceTranslations } from "@/config/interface-i18n";
 import type { ReviewRecord } from "@/lib/reviews/types";
 
-type ReviewsClientProps = { copy: ReviewCopy; initialReviews: ReviewRecord[]; locale: Locale };
+type ReviewsClientProps = {
+  copy: ReviewCopy;
+  initialReviews: ReviewRecord[];
+  locale: Locale;
+  ui: { dateLocale: string; ratingOutOfFive: string; ratingAction: string };
+};
 type SubmissionState = "idle" | "sending" | "success" | "error";
 
 function errorMessage(copy: ReviewCopy, code?: string) {
@@ -21,8 +25,7 @@ function errorMessage(copy: ReviewCopy, code?: string) {
   return copy.errors.server;
 }
 
-export function ReviewsClient({ copy, initialReviews, locale }: ReviewsClientProps) {
-  const ui = interfaceTranslations[locale];
+export function ReviewsClient({ copy, initialReviews, locale, ui }: ReviewsClientProps) {
   const [expanded, setExpanded] = useState(false);
   const [rating, setRating] = useState(0);
   const [reviewLength, setReviewLength] = useState(0);
