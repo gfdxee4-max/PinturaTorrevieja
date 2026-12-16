@@ -20,7 +20,7 @@ type ServiceRouteProps = {
 };
 
 export const dynamicParams = false;
-export const revalidate = 86400;
+export const revalidate = false;
 
 export function generateStaticParams() {
   return [...localizedServicePages.filter((page) => page.locale !== "es").map((page) => ({

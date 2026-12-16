@@ -1,0 +1,19 @@
+"build","path","run","cache","TTFB ms","LCP ms","encoded HTML bytes","transfer bytes","requests"
+"base","/es",1,"HIT",14,348,32898,238877,16
+"base","/es",2,"HIT",9,312,32898,238877,16
+"base","/es",3,"HIT",10.6,320,32898,238877,16
+"base","/en/car-body-repair-torrevieja",1,"HIT",12.4,272,32010,227213,16
+"base","/en/car-body-repair-torrevieja",2,"HIT",13.8,384,32010,227213,16
+"base","/en/car-body-repair-torrevieja",3,"HIT",14.2,284,32010,227213,16
+"base","/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",1,"HIT",15.7,308,22429,681228,23
+"base","/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",2,"HIT",14.3,328,22429,681228,23
+"base","/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",3,"HIT",8.7,360,22429,681228,23
+"candidate","/es",1,"HIT",11.2,400,32897,238877,16
+"candidate","/es",2,"HIT",15.1,528,32897,238877,16
+"candidate","/es",3,"HIT",11.2,424,32897,238877,16
+"candidate","/en/car-body-repair-torrevieja",1,"HIT",26.1,460,32040,227242,16
+"candidate","/en/car-body-repair-torrevieja",2,"HIT",37.8,424,32040,227242,16
+"candidate","/en/car-body-repair-torrevieja",3,"HIT",25.9,528,32040,227242,16
+"candidate","/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",1,"HIT",30.7,772,22429,681228,23
+"candidate","/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",2,"HIT",11.5,464,22429,681228,23
+"candidate","/trabajos-realizados/polnaya-pokraska-bmw-e46-cabriolet-torrevieja",3,"HIT",21.2,424,22429,681228,23
