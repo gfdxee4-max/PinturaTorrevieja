@@ -44,7 +44,7 @@ function cityAlternates(path: string) {
 }
 
 export const dynamic = "force-static";
-export const revalidate = 86400;
+export const revalidate = false;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const homepageLastModified = new Date("2026-07-23T18:12:05.000Z");

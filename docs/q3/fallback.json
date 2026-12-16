@@ -1,0 +1,44 @@
+{
+ "/blog/categoria/[category]": {
+  "fallback": null
+ },
+ "/blog/[slug]": {
+  "fallback": null
+ },
+ "/servicios/[slug]": {
+  "fallback": null
+ },
+ "/trabajos-realizados/[slug]": {
+  "fallback": null
+ },
+ "/ciudades/[slug]": {
+  "fallback": null
+ },
+ "/[lang]/ciudades/[slug]": {
+  "fallback": false
+ },
+ "/[lang]/marcas": {
+  "fallback": false
+ },
+ "/[lang]/[serviceSlug]": {
+  "fallback": false
+ },
+ "/[lang]/ciudades": {
+  "fallback": null
+ },
+ "/[lang]/privacy": {
+  "fallback": null
+ },
+ "/[lang]": {
+  "fallback": null
+ },
+ "/[lang]/servicios": {
+  "fallback": null
+ },
+ "/[lang]/trabajos-realizados": {
+  "fallback": null
+ },
+ "/[lang]/trabajos-realizados/[slug]": {
+  "fallback": null
+ }
+}
