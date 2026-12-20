@@ -40,6 +40,7 @@ export function BlogIndexPage({ category }: BlogIndexPageProps) {
               Contacto
             </Link>
           </nav>
+          <FloatingWhatsApp whatsappUrl={blogWhatsappUrl} />
           <LanguageSwitcher locale="es" paths={{ es: category ? `/blog/categoria/${category.slug}` : "/blog" }} />
         </Container>
       </header>
@@ -89,7 +90,6 @@ export function BlogIndexPage({ category }: BlogIndexPageProps) {
         </section>
       </main>
 
-      <FloatingWhatsApp whatsappUrl={blogWhatsappUrl} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getBlogIndexStructuredData(category)) }}

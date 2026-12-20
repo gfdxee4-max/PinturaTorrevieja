@@ -5,16 +5,17 @@ import { cn } from "@/lib/utils";
 type BrandLogoProps = {
   href?: string;
   className?: string;
+  sizes?: string;
   priority?: boolean;
 };
 
-export function BrandLogo({ href = "/es", className, priority = false }: BrandLogoProps) {
+export function BrandLogo({ href = "/es", className, sizes = "(min-width: 640px) 240px, 216px", priority = false }: BrandLogoProps) {
   return (
     <Link
       href={href}
       aria-label="PaintLab Torrevieja"
       className={cn(
-        "relative block h-[4.25rem] w-[13.5rem] shrink-0 sm:h-[4.75rem] sm:w-[15rem]",
+        "brand-logo relative block h-[4.25rem] w-[13.5rem] shrink-0 sm:h-[4.75rem] sm:w-[15rem]",
         className,
       )}
     >
@@ -23,7 +24,7 @@ export function BrandLogo({ href = "/es", className, priority = false }: BrandLo
         alt="PaintLab Torrevieja - Auto Paint & Body Repair"
         fill
         priority={priority}
-        sizes="(min-width: 640px) 240px, 216px"
+        sizes={sizes}
         className="object-contain object-left"
       />
     </Link>

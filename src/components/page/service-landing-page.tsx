@@ -163,6 +163,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
             <ArrowLeft className="size-4" aria-hidden="true" />
             Inicio
           </Link>
+          <FloatingWhatsApp whatsappUrl={whatsappUrl} />
           <LanguageSwitcher locale="es" paths={{ ...getServiceLanguagePaths(`/${page.slug}`), es: `/${page.slug}` }} />
         </Container>
       </header>
@@ -406,7 +407,6 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
       <footer className="border-t border-white/10 bg-black py-3">
         <Container><CookieSettingsButton label={cookieConsentCopy.es[0]} /></Container>
       </footer>
-      <FloatingWhatsApp whatsappUrl={whatsappUrl} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getServiceSchema(page)) }}

@@ -111,6 +111,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
+            <FloatingWhatsApp whatsappUrl={whatsappUrl} locale={locale} />
             <LanguageSwitcher locale={locale} paths={{ ...getServiceLanguagePaths(page.path), ...page.alternatePaths, [locale]: page.path }} />
 
             <details className={`group relative ${compactNavigation ? "xl:hidden" : "lg:hidden"}`}>
@@ -373,7 +374,6 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
         </Container>
       </footer>
 
-      <FloatingWhatsApp whatsappUrl={whatsappUrl} locale={locale} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getArchitectureStructuredData(page)) }}
