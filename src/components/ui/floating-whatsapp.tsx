@@ -16,9 +16,9 @@ export function FloatingWhatsApp({ whatsappUrl, locale = defaultLocale }: Floati
       target="_blank"
       rel="noreferrer"
       aria-label={interfaceTranslations[locale].whatsappLabel}
-      className="fixed bottom-5 right-5 z-50 inline-flex size-14 items-center justify-center rounded-full bg-signal text-black shadow-[0_18px_48px_rgba(0,0,0,0.45)] transition hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
+      className="inline-flex size-11 shrink-0 sm:size-12 items-center justify-center rounded-full bg-signal text-black transition hover:scale-105 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
     >
-      <MessageCircle className="size-7" aria-hidden="true" />
+      <MessageCircle className="size-6 sm:size-7" aria-hidden="true" />
     </Link>
   );
 }

@@ -81,7 +81,7 @@ export function HeroSection({ dictionary, whatsappUrl }: HeroSectionProps) {
       <div className="absolute inset-0 bg-[linear-gradient(90deg,#050505_0%,#050505_26%,rgba(5,5,5,0.93)_40%,rgba(5,5,5,0.5)_63%,rgba(5,5,5,0.2)_100%)] max-lg:bg-[linear-gradient(180deg,rgba(5,5,5,0.8)_0%,rgba(5,5,5,0.9)_38%,#050505_82%)]" />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.08)_0%,transparent_62%,#050505_100%)]" />
 
-      <Container className="relative z-10 flex min-h-[calc(100svh-5.25rem)] flex-col justify-center pb-8 pt-12 lg:min-h-[calc(100svh-6.5rem)] lg:pb-10 lg:pt-16">
+      <Container className="hero-content relative z-10 flex min-h-[calc(100svh-5.25rem)] flex-col justify-center pb-8 pt-12 lg:min-h-[calc(100svh-6.5rem)] lg:pb-10 lg:pt-16">
         <div className="max-w-[58rem] lg:w-[62%]">
           <h1 className="silver-text text-[clamp(1.6rem,7.4vw,1.9rem)] font-extrabold uppercase leading-[1.02] tracking-normal drop-shadow-[0_4px_18px_rgba(0,0,0,0.8)] sm:text-[clamp(2.2rem,4.4vw,4.35rem)]">
             <span className="block [overflow-wrap:anywhere]">{content.headline[0]}</span>
@@ -89,18 +89,18 @@ export function HeroSection({ dictionary, whatsappUrl }: HeroSectionProps) {
             <span className="block [overflow-wrap:anywhere]">{content.headline[1]}</span>
           </h1>
 
-          <div className="mt-6 flex max-w-[38rem] items-center gap-6 sm:mt-7">
+          <div className="hero-location mt-6 flex max-w-[38rem] items-center gap-6 sm:mt-7">
             <p className="shrink-0 text-sm font-medium uppercase tracking-[0.48em] text-white/82 sm:text-lg sm:tracking-[0.62em]">
               Torrevieja
             </p>
             <span className="h-px flex-1 bg-gradient-to-r from-redline to-transparent" />
           </div>
 
-          <p className="mt-6 max-w-[34rem] text-sm leading-7 text-white/68 sm:text-base">
+          <p className="hero-description mt-6 max-w-[34rem] text-sm leading-7 text-white/68 sm:text-base">
             {dictionary.hero.text}
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="hero-actions mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href={whatsappUrl}
               data-lead-position="hero"

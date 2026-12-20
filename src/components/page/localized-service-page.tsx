@@ -13,7 +13,6 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { NissanJukeComparison } from "@/components/projects/nissan-juke-comparison";
 import { Container } from "@/components/ui/container";
-import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import {
   getLocalizedServicePath,
   getLocalizedServicePageUi,
@@ -63,6 +62,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
   return (
     <>
       <Header
+        whatsappUrl={whatsappUrl}
         dictionary={dictionary}
         locale={page.locale}
         activeItem="services"
@@ -434,7 +434,6 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
       </main>
 
       <Footer dictionary={dictionary} locale={page.locale} whatsappUrl={whatsappUrl} />
-      <FloatingWhatsApp whatsappUrl={whatsappUrl} locale={page.locale} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

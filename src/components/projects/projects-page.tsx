@@ -5,7 +5,6 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { Container } from "@/components/ui/container";
-import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import { dictionaries, type Locale } from "@/config/i18n";
 import {
   getProjectPath,
@@ -38,6 +37,7 @@ export function ProjectsPage({ locale, projects }: ProjectsPageProps) {
   return (
     <>
       <Header
+        whatsappUrl={whatsappUrl}
         dictionary={dictionary}
         locale={locale}
         activeItem="works"
@@ -214,7 +214,6 @@ export function ProjectsPage({ locale, projects }: ProjectsPageProps) {
         </section>
       </main>
       <Footer dictionary={dictionary} locale={locale} whatsappUrl={whatsappUrl} />
-      <FloatingWhatsApp whatsappUrl={whatsappUrl} locale={locale} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getProjectsStructuredData(locale, projects)) }} />
     </>
   );

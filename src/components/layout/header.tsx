@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Menu } from "lucide-react";
+import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import { BrandLogo } from "@/components/ui/brand-logo";
 import { Container } from "@/components/ui/container";
 import { LanguageSwitcher } from "@/components/ui/language-switcher";
@@ -17,11 +18,12 @@ import { getProjectsPath, projectsTranslations } from "@/config/projects-i18n";
 type HeaderProps = {
   dictionary: Dictionary;
   locale: Locale;
+  whatsappUrl?: string;
   activeItem?: "home" | "services" | "works" | "booking";
   languagePath?: (locale: Locale) => string | undefined;
 };
 
-export function Header({ dictionary, locale, activeItem = "home", languagePath }: HeaderProps) {
+export function Header({ dictionary, locale, whatsappUrl, activeItem = "home", languagePath }: HeaderProps) {
   const ui = interfaceTranslations[locale];
   const homePath = localizedPath(locale);
   const navItems = [
@@ -34,9 +36,9 @@ export function Header({ dictionary, locale, activeItem = "home", languagePath }
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.09] bg-[#050505]/95 backdrop-blur-xl">
       <Container className="flex h-[5.25rem] items-center justify-between gap-2 px-4 sm:px-8 lg:h-[6.5rem] lg:px-12 xl:px-16">
-        <BrandLogo href={homePath} className="h-[3.2rem] w-[9.25rem] sm:w-[13rem] lg:h-[5rem] lg:w-[17rem]" />
+        <BrandLogo href={homePath} sizes="(min-width: 640px) 240px, 148px" className="h-[3.2rem] w-[9.25rem] sm:w-[13rem] lg:h-[5rem] lg:w-[13.5rem] xl:w-[17rem]" />
 
-        <nav aria-label={ui.mainNavigation} className="hidden min-w-0 items-center gap-8 lg:flex xl:gap-12">
+        <nav aria-label={ui.mainNavigation} className="hidden min-w-0 items-center gap-4 lg:flex xl:gap-12">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -56,6 +58,7 @@ export function Header({ dictionary, locale, activeItem = "home", languagePath }
         <div className="flex shrink-0 items-center gap-2">
           <SocialLinks variant="desktop" />
 
+          {whatsappUrl && <FloatingWhatsApp whatsappUrl={whatsappUrl} locale={locale} />}
           <LanguageSwitcher locale={locale} paths={Object.fromEntries(locales.map((item) => [item, languagePath ? languagePath(item) : localizedPath(item)]))} />
 
           <details className="group relative lg:hidden">

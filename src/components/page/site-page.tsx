@@ -1,6 +1,5 @@
 import { EstimateSection } from "@/components/sections/estimate-section";
 import { FaqSection } from "@/components/sections/faq-section";
-import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { HeroSection } from "@/components/sections/hero-section";
@@ -28,7 +27,7 @@ export function SitePage({ locale }: SitePageProps) {
 
   return (
     <>
-      <Header dictionary={dictionary} locale={locale} />
+      <Header whatsappUrl={whatsappUrl} dictionary={dictionary} locale={locale} />
       <main data-lead-type="home">
         <HeroSection dictionary={dictionary} whatsappUrl={whatsappUrl} />
         <ServicesSection locale={locale} />
@@ -44,7 +43,6 @@ export function SitePage({ locale }: SitePageProps) {
         {locale === "ru" ? <RuServiceAreaNote /> : null}
       </main>
       <Footer dictionary={dictionary} locale={locale} whatsappUrl={whatsappUrl} />
-      <FloatingWhatsApp whatsappUrl={whatsappUrl} locale={locale} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

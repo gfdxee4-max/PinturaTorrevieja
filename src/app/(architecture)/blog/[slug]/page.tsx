@@ -65,6 +65,7 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           >
             Blog
           </Link>
+          <FloatingWhatsApp whatsappUrl={blogWhatsappUrl} />
           <LanguageSwitcher locale="es" paths={{ es: `/blog/${article.slug}` }} />
         </Container>
       </header>
@@ -196,7 +197,6 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         </article>
       </main>
 
-      <FloatingWhatsApp whatsappUrl={blogWhatsappUrl} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getBlogArticleStructuredData(article)) }}

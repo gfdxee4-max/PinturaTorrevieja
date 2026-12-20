@@ -7,7 +7,6 @@ import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
 import { ProjectVideo } from "@/components/projects/project-video";
 import { ProjectRepairStory } from "@/components/projects/project-repair-story";
 import { Container } from "@/components/ui/container";
-import { FloatingWhatsApp } from "@/components/ui/floating-whatsapp";
 import { dictionaries, type Locale } from "@/config/i18n";
 import { getProjectPath, getProjectsPath, projectsTranslations } from "@/config/projects-i18n";
 import type { Project } from "@/data/projects";
@@ -76,6 +75,7 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
   return (
     <>
       <Header
+        whatsappUrl={whatsappUrl}
         dictionary={dictionary}
         locale={locale}
         activeItem="works"
@@ -302,7 +302,6 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
         {serviceLinks.length ? <section className="border-t border-white/10 py-8"><Container><h2 className="text-xl font-semibold">{copy.services}</h2><ThematicLinks links={serviceLinks} /></Container></section> : null}
       </main>
       <Footer dictionary={dictionary} locale={locale} whatsappUrl={whatsappUrl} />
-      <FloatingWhatsApp whatsappUrl={whatsappUrl} locale={locale} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(getProjectStructuredData(project, locale)) }} />
     </>
   );
