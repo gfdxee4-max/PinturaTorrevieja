@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CarFront, Check, LockKeyhole, PenLine, ShieldCheck, Star, UserRound } from "lucide-react";
 import type { Locale } from "@/config/i18n";
+import { reviewMinimum } from "@/config/review-minimum";
 import type { ReviewCopy } from "@/config/review-i18n";
 import { interfaceTranslations } from "@/config/interface-i18n";
 import type { ReviewRecord } from "@/lib/reviews/types";
@@ -28,6 +29,19 @@ export function ReviewsClient({ copy, initialReviews, locale }: ReviewsClientPro
   const [reviewLength, setReviewLength] = useState(0);
   const [submission, setSubmission] = useState<SubmissionState>("idle");
   const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  function clearError(field: string) {
+    if (!errors[field]) return;
+    const remaining = { ...errors };
+    delete remaining[field];
+    setErrors(remaining);
+    if (!Object.keys(remaining).length) setMessage("");
+  }
+
+  function fieldProps(field: string) {
+    return errors[field] ? { "aria-invalid": true, "aria-describedby": `review-error-${field}` } : {};
+  }
+
   const submittingRef = useRef(false);
   const visibleReviews = useMemo(() => expanded ? initialReviews : initialReviews.slice(0, 3), [expanded, initialReviews]);
   const averageRating = useMemo(() => {
@@ -40,9 +54,25 @@ export function ReviewsClient({ copy, initialReviews, locale }: ReviewsClientPro
   async function submitReview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submittingRef.current) return;
-    submittingRef.current = true;
     const form = event.currentTarget;
     const data = new FormData(form);
+    const invalid: Record<string, string> = {};
+    const minimum = (n: number) => reviewMinimum[locale].replace("{n}", String(n));
+    if (String(data.get("name") ?? "").trim().length < 2) invalid.name = `${copy.name} — ${minimum(2)}`;
+    if (!rating) invalid.rating = `${copy.rating} — 1–5`;
+    if (String(data.get("review") ?? "").trim().length < 10) invalid.review = `${copy.review} — ${minimum(10)}`;
+    if (!data.has("consent")) invalid.consent = `${copy.consent} ${copy.privacy}`;
+    setErrors(invalid);
+    const first = Object.keys(invalid)[0];
+    if (first) {
+      setSubmission("error");
+      setMessage(copy.errors.invalid);
+      requestAnimationFrame(() => {
+        form.querySelector<HTMLElement>(first === "rating" ? "fieldset button" : `[name="${first}"]`)?.focus();
+      });
+      return;
+    }
+    submittingRef.current = true;
     setSubmission("sending");
     setMessage("");
     let succeeded = false;
@@ -124,15 +154,22 @@ export function ReviewsClient({ copy, initialReviews, locale }: ReviewsClientPro
             <span className="mt-3 block h-0.5 w-12 bg-redline" />
             <p className="mt-4 max-w-2xl text-sm leading-6 text-white/65">{copy.formIntro}</p>
 
-            <form id="review-form" className="scroll-mt-28 mt-6 grid gap-3" onSubmit={submitReview} noValidate>
+            <form id="review-form" className="scroll-mt-28 mt-6 grid gap-3" onSubmit={submitReview} onChange={(event) => clearError(event.target.getAttribute("name") ?? "")} noValidate>
               <div className="grid gap-3 sm:grid-cols-2">
-                <label className="relative"><UserRound className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-white/55" aria-hidden="true" /><span className="sr-only">{copy.name}</span><input required name="name" maxLength={80} autoComplete="name" placeholder={`${copy.name} *`} className="h-12 w-full rounded-[3px] border border-white/24 bg-black/55 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-white/45 focus:border-redline" /></label>
-                <fieldset className="flex min-h-12 items-center gap-0 rounded-[3px] border border-white/24 bg-black/55 px-2 sm:px-3"><legend className="sr-only">{copy.rating}</legend>{[1,2,3,4,5].map((value) => <button key={value} type="button" aria-label={ui.ratingAction.replace("{rating}", String(value))} aria-pressed={value <= rating} onClick={() => setRating(value)} className="flex size-11 shrink-0 items-center justify-center text-redline focus-visible:outline-white"><Star className={`size-5 ${value <= rating ? "fill-current" : "fill-transparent"}`} strokeWidth={1.5} aria-hidden="true" /></button>)}<span className="ml-2 hidden text-sm text-white/50 xl:inline">{copy.rating} *</span><input type="hidden" name="rating" value={rating} required /></fieldset>
+                <label className="relative"><UserRound className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-white/55" aria-hidden="true" /><span className="sr-only">{copy.name}</span><input required name="name" {...fieldProps("name")} maxLength={80} autoComplete="name" placeholder={`${copy.name} *`} className="h-12 w-full rounded-[3px] border border-white/24 bg-black/55 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-white/45 focus:border-redline" /></label>
+                <fieldset className="flex min-h-12 items-center gap-0 rounded-[3px] border border-white/24 bg-black/55 px-2 sm:px-3"><legend className="sr-only">{copy.rating}</legend>{[1,2,3,4,5].map((value) => <button key={value} type="button" aria-label={ui.ratingAction.replace("{rating}", String(value))} aria-pressed={value <= rating} {...fieldProps("rating")} onClick={() => { setRating(value); clearError("rating"); }} className="flex size-11 shrink-0 items-center justify-center text-redline focus-visible:outline-white"><Star className={`size-5 ${value <= rating ? "fill-current" : "fill-transparent"}`} strokeWidth={1.5} aria-hidden="true" /></button>)}<span className="ml-2 hidden text-sm text-white/50 xl:inline">{copy.rating} *</span><input type="hidden" name="rating" value={rating} required /></fieldset>
               </div>
               <label className="relative"><CarFront className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-white/55" aria-hidden="true" /><span className="sr-only">{copy.service}</span><input name="service" maxLength={120} placeholder={`${copy.service} (${copy.optional})`} className="h-12 w-full rounded-[3px] border border-white/24 bg-black/55 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-white/45 focus:border-redline" /></label>
-              <label className="relative"><PenLine className="pointer-events-none absolute left-4 top-4 size-5 text-white/55" aria-hidden="true" /><span className="sr-only">{copy.review}</span><textarea required name="review" maxLength={1000} rows={5} onChange={(event) => setReviewLength(event.target.value.length)} placeholder={`${copy.review} *`} className="min-h-32 w-full resize-y rounded-[3px] border border-white/24 bg-black/55 py-4 pl-12 pr-4 text-sm leading-6 text-white outline-none transition placeholder:text-white/45 focus:border-redline" /><span className="pointer-events-none absolute bottom-3 right-4 text-xs text-white/42">{reviewLength} / 1000</span></label>
+              <label className="relative"><PenLine className="pointer-events-none absolute left-4 top-4 size-5 text-white/55" aria-hidden="true" /><span className="sr-only">{copy.review}</span><textarea required name="review" {...fieldProps("review")} maxLength={1000} rows={5} onChange={(event) => setReviewLength(event.target.value.length)} placeholder={`${copy.review} *`} className="min-h-32 w-full resize-y rounded-[3px] border border-white/24 bg-black/55 py-4 pl-12 pr-4 text-sm leading-6 text-white outline-none transition placeholder:text-white/45 focus:border-redline" /><span className="pointer-events-none absolute bottom-3 right-4 text-xs text-white/42">{reviewLength} / 1000</span></label>
               <label className="hidden" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-              <label className="flex items-start gap-3 text-sm leading-5 text-white/62"><input required type="checkbox" name="consent" className="mt-0.5 size-5 shrink-0 accent-[#d60000]" /><span>{copy.consent} <Link className="text-[#ed3333] underline-offset-4 hover:underline" href={`/${locale}/privacy`}>{copy.privacy}</Link> *</span></label>
+              <label className="flex items-start gap-3 text-sm leading-5 text-white/62"><input required type="checkbox" name="consent" {...fieldProps("consent")} className="mt-0.5 size-5 shrink-0 accent-[#d60000]" /><span>{copy.consent} <Link className="text-[#ed3333] underline-offset-4 hover:underline" href={`/${locale}/privacy`}>{copy.privacy}</Link> *</span></label>
+              {Object.keys(errors).length > 0 && (
+                <ul className="list-disc space-y-1 pl-5 text-sm text-red-300">
+                  {Object.entries(errors).map(([field, hint]) => (
+                    <li key={field} id={`review-error-${field}`}>{hint}</li>
+                  ))}
+                </ul>
+              )}
               <div><button disabled={submission === "sending" || submission === "success"} type="submit" className="min-h-12 min-w-[14rem] border border-redline bg-[linear-gradient(135deg,#d60000,#850000)] px-7 text-xs font-semibold uppercase tracking-[0.07em] text-white transition hover:bg-redline disabled:cursor-wait disabled:opacity-65">{submission === "sending" ? copy.sending : copy.submit}</button></div>
               {message ? <p role="status" className={`text-sm ${submission === "success" ? "text-emerald-400" : "text-red-400"}`}>{message}</p> : null}
               <p className="flex items-center gap-2 text-xs leading-5 text-white/46"><LockKeyhole className="size-4 shrink-0" strokeWidth={1.5} aria-hidden="true" />{copy.moderation}</p>

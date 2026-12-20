@@ -121,7 +121,6 @@ export function ProjectsPage({ locale, projects }: ProjectsPageProps) {
                     <Link
                       href={getProjectPath(locale, project.slug)}
                       className="group/card grid min-h-32 flex-1 grid-cols-[minmax(0,1fr)_2.75rem] items-center gap-3 p-4 transition hover:bg-white/[0.025] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-redline sm:min-h-36 sm:p-5"
-                      aria-label={`${copy.viewProject}: ${project.title[locale]}, ${project.vehicle}`}
                     >
                       <div className="min-w-0">
                         <h2 className="text-base font-semibold leading-6 text-white">{project.title[locale]}</h2>
