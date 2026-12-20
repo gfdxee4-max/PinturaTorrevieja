@@ -216,7 +216,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
           <Container>
             {jukeCaseLink && jukeCasePath ? (
               <article className="mb-8 max-w-[42rem] overflow-hidden rounded-[6px] border border-white/14 bg-[#0a0a0a]">
-                <h3 className="p-3 text-lg font-semibold">{nissanJukeProject.title[locale]}</h3>
+                <h2 className="p-3 text-lg font-semibold">{nissanJukeProject.title[locale]}</h2>
                 <NissanJukeComparison
                   locale={locale}
                   sizes="(min-width: 736px) 317px, (min-width: 640px) calc(50vw - 51px), calc(100vw - 66px)"

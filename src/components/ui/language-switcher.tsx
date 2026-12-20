@@ -16,7 +16,7 @@ export function LanguageSwitcher({ locale, paths }: {
       </summary>
       <nav aria-label={`${shortLanguageNames[locale]} — ${interfaceTranslations[locale].languageMenu}`} className="absolute right-0 top-[calc(100%+0.6rem)] z-[60] grid max-h-[min(60dvh,32rem)] w-56 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain border border-white/16 bg-black/[0.98] p-1 shadow-soft backdrop-blur-xl">
         {locales.map((item) => {
-          const content = <><span>{languageNames[item]}</span><span className="font-bold uppercase tracking-[0.12em] text-white/42">{shortLanguageNames[item]}</span></>;
+          const content = <><span lang={item}>{languageNames[item]}</span><span className="font-bold uppercase tracking-[0.12em] text-white/42">{shortLanguageNames[item]}</span></>;
           return paths[item] ? (
             <LanguageLink key={item} prefetch={false} href={paths[item]!} targetLocale={item} hrefLang={item} data-language-option={item} aria-current={item === locale ? "page" : undefined} className="flex items-center justify-between px-3 py-3 text-xs font-semibold text-white/66 transition hover:bg-white/[0.07] hover:text-white focus-visible:outline focus-visible:outline-white aria-[current=page]:bg-redline/15 aria-[current=page]:text-white">{content}</LanguageLink>
           ) : (
