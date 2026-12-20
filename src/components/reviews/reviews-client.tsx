@@ -68,7 +68,7 @@ export function ReviewsClient({ copy, initialReviews, locale }: ReviewsClientPro
       setSubmission("error");
       setMessage(copy.errors.invalid);
       requestAnimationFrame(() => {
-        form.querySelector<HTMLElement>(first === "rating" ? "fieldset button" : `[name="${first}"]`)?.focus();
+        form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       });
       return;
     }
@@ -157,7 +157,19 @@ export function ReviewsClient({ copy, initialReviews, locale }: ReviewsClientPro
             <form id="review-form" className="scroll-mt-28 mt-6 grid gap-3" onSubmit={submitReview} onChange={(event) => clearError(event.target.getAttribute("name") ?? "")} noValidate>
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="relative"><UserRound className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-white/55" aria-hidden="true" /><span className="sr-only">{copy.name}</span><input required name="name" {...fieldProps("name")} maxLength={80} autoComplete="name" placeholder={`${copy.name} *`} className="h-12 w-full rounded-[3px] border border-white/24 bg-black/55 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-white/45 focus:border-redline" /></label>
-                <fieldset className="flex min-h-12 items-center gap-0 rounded-[3px] border border-white/24 bg-black/55 px-2 sm:px-3"><legend className="sr-only">{copy.rating}</legend>{[1,2,3,4,5].map((value) => <button key={value} type="button" aria-label={ui.ratingAction.replace("{rating}", String(value))} aria-pressed={value <= rating} {...fieldProps("rating")} onClick={() => { setRating(value); clearError("rating"); }} className="flex size-11 shrink-0 items-center justify-center text-redline focus-visible:outline-white"><Star className={`size-5 ${value <= rating ? "fill-current" : "fill-transparent"}`} strokeWidth={1.5} aria-hidden="true" /></button>)}<span className="ml-2 hidden text-sm text-white/50 xl:inline">{copy.rating} *</span><input type="hidden" name="rating" value={rating} required /></fieldset>
+                <fieldset className="flex min-h-12 items-center rounded-[3px] border border-white/24 bg-black/55 px-2 sm:px-3">
+                  <legend className="sr-only">{copy.rating}</legend>
+                  {[1, 2, 3, 4, 5].map((value) => (
+                    <label key={value} className="relative flex size-11 shrink-0 items-center justify-center text-[#ff4545]">
+                      <input type="radio" name="rating" value={value} required checked={rating === value}
+                        aria-label={ui.ratingAction.replace("{rating}", String(value))}
+                        {...fieldProps("rating")} onChange={() => setRating(value)}
+                        className="peer absolute inset-0 size-full cursor-pointer opacity-0" />
+                      <Star className={`pointer-events-none size-5 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-white ${value <= rating ? "fill-current" : "fill-transparent"}`} strokeWidth={1.5} aria-hidden="true" />
+                    </label>
+                  ))}
+                  <span className="ml-2 hidden text-sm text-white/50 xl:inline">{copy.rating} *</span>
+                </fieldset>
               </div>
               <label className="relative"><CarFront className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-white/55" aria-hidden="true" /><span className="sr-only">{copy.service}</span><input name="service" maxLength={120} placeholder={`${copy.service} (${copy.optional})`} className="h-12 w-full rounded-[3px] border border-white/24 bg-black/55 pl-12 pr-4 text-sm text-white outline-none transition placeholder:text-white/45 focus:border-redline" /></label>
               <label className="relative"><PenLine className="pointer-events-none absolute left-4 top-4 size-5 text-white/55" aria-hidden="true" /><span className="sr-only">{copy.review}</span><textarea required name="review" {...fieldProps("review")} maxLength={1000} rows={5} onChange={(event) => setReviewLength(event.target.value.length)} placeholder={`${copy.review} *`} className="min-h-32 w-full resize-y rounded-[3px] border border-white/24 bg-black/55 py-4 pl-12 pr-4 text-sm leading-6 text-white outline-none transition placeholder:text-white/45 focus:border-redline" /><span className="pointer-events-none absolute bottom-3 right-4 text-xs text-white/42">{reviewLength} / 1000</span></label>

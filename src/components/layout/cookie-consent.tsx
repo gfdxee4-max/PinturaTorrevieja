@@ -79,6 +79,7 @@ export function CookieConsent({ locale, copy }: Props) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [allowed, setAllowed] = useState(false);
+  const opener = useRef<HTMLElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -91,10 +92,11 @@ export function CookieConsent({ locale, copy }: Props) {
       else if (stopAnalytics()) location.reload();
     };
     const show = () => {
+      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setAllowed((window as AnalyticsWindow).paintLabAnalyticsAllowed === true);
       setOpen(true);
       setExpanded(true);
-      requestAnimationFrame(() => headingRef.current?.focus());
+      requestAnimationFrame(() => headingRef.current?.focus({ preventScroll: true }));
     };
     const onStorage = (event: StorageEvent) => {
       if (event.key === consentKey || event.key === null) sync();
@@ -117,6 +119,7 @@ export function CookieConsent({ locale, copy }: Props) {
     setAllowed(analyticsAllowed);
     setOpen(false);
     setExpanded(false);
+    opener.current?.focus();
     if (analyticsAllowed) startAnalytics();
     else if (stopAnalytics() && saved) location.reload();
   }
@@ -125,7 +128,7 @@ export function CookieConsent({ locale, copy }: Props) {
   const action = "min-h-11 min-w-0 rounded border border-white/30 bg-white/5 px-3 py-2 text-sm font-semibold text-white hover:border-redline focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
   return (
     <section aria-labelledby="cookie-consent-heading" data-cookie-panel
-      className="fixed inset-x-4 bottom-24 z-40 max-h-[calc(100dvh-7rem)] max-w-md overflow-y-auto rounded-md border border-white/25 border-t-redline bg-[#111] p-3.5 text-white shadow-xl [overflow-wrap:anywhere] sm:bottom-5 sm:right-auto">
+      className="fixed inset-x-4 bottom-5 z-40 max-h-[calc(100dvh-8.5rem-env(safe-area-inset-top))] max-w-md overflow-y-auto rounded-md border border-white/25 border-t-redline bg-[#111] p-3.5 text-white shadow-xl [overflow-wrap:anywhere] sm:right-auto">
       <h2 id="cookie-consent-heading" tabIndex={-1} ref={headingRef} className="text-base font-semibold">{settings}</h2>
       <p className="mt-1 text-sm text-white/80">{intro}</p>
       <div className="mt-2 grid grid-cols-2 gap-2">

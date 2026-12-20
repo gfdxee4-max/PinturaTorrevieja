@@ -113,7 +113,7 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
                     <a key={photo.src} href={photo.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-[6px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-redline">
                       <Image
                         src={photo.src}
-                        alt={photo.alt[locale]}
+                        alt={photo.view ? `${photo.alt[locale]} — ${photo.view[locale]}` : photo.alt[locale]}
                         width={photo.width}
                         height={photo.height}
                         quality={project.imageQuality ?? 95}
@@ -155,7 +155,7 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
                       <a href={photo.src} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-[6px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-redline">
                         <Image
                           src={photo.src}
-                          alt={photo.alt[locale]}
+                          alt={photo.view ? `${photo.alt[locale]} — ${photo.view[locale]}` : photo.alt[locale]}
                           width={photo.width}
                           height={photo.height}
                           quality={project.imageQuality ?? 95}
