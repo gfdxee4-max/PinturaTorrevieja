@@ -146,6 +146,16 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
                   : "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"}
               />
             </div>}
+            <a
+              href={whatsappUrl}
+              data-lead-position="project_gallery"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded bg-redline px-5 py-3 text-center text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+            >
+              <MessageCircle className="size-5 shrink-0" aria-hidden="true" />
+              {copy.ctaButton}
+            </a>
             {project.mediaKind !== "gallery" && project.gallery?.length ? (
               <section className="mt-8" aria-labelledby="project-gallery-heading">
                 <h2 id="project-gallery-heading" className="mb-6 text-xl font-semibold sm:text-2xl">{project.galleryTitle?.[locale]}</h2>

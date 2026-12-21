@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import Link from "next/link";
 import { Award, Car, Gauge, Medal, ThumbsUp } from "lucide-react";
 import { BrandLogo } from "@/components/ui/brand-logo";
@@ -53,6 +54,9 @@ export function Footer({ dictionary, locale, whatsappUrl }: FooterProps) {
                 {ui.footerLinks[item.translationIndex]}
               </Link>
             ))}
+            <a href={`tel:${siteConfig.schemaTelephone}`} data-lead-position="footer" className="inline-flex min-h-11 items-center whitespace-nowrap font-semibold text-white underline underline-offset-4">
+              {siteConfig.telephone}
+            </a>
             <CookieSettingsButton label={cookieConsentCopy[locale][0]} />
           </nav>
           <Link

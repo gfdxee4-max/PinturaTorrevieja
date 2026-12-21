@@ -18,6 +18,7 @@ type AnalyticsWindow = Window & {
 function startAnalytics() {
   const state = window as AnalyticsWindow;
   state.paintLabAnalyticsAllowed = true;
+  window.dispatchEvent(new Event("paintlab:analytics-start"));
   state[disabledKey] = false;
   if (document.getElementById("paintlab-ga4-tag")) return;
 
@@ -41,6 +42,7 @@ function stopAnalytics() {
   const state = window as AnalyticsWindow;
   const wasActive = state.paintLabAnalyticsAllowed === true;
   state.paintLabAnalyticsAllowed = false;
+  window.dispatchEvent(new Event("paintlab:analytics-stop"));
   state[disabledKey] = true;
 
   const domains = location.hostname.endsWith(".pinturatorrevieja.com")

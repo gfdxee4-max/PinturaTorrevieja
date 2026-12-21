@@ -3,6 +3,31 @@ import { informationPaths } from "@/config/information-paths";
 export const leadAnalyticsScript = `
   (() => {
     const contactPaths = new Set(${JSON.stringify(Object.values(informationPaths.contact))});
+    // A consented tab entry is distinct from GA4's session landing page.
+    const key = 'paintlab-tab-entry-v1';
+    let entry;
+    function remember(page) {
+      if (!window.paintLabAnalyticsAllowed || page.origin !== 'https://www.pinturatorrevieja.com') return;
+      const now = Date.now();
+      try {
+        entry ??= JSON.parse(sessionStorage.getItem(key) || 'null');
+      } catch { /* Memory only if storage is unavailable. */ }
+      if (!entry || typeof entry.path !== 'string' || !entry.path.startsWith('/') ||
+          /[?#]/.test(entry.path) || !Number.isFinite(entry.at) || now - entry.at >= 1800000 || now < entry.at) {
+        entry = { path: page.pathname };
+      }
+      entry.at = now;
+      try { sessionStorage.setItem(key, JSON.stringify(entry)); } catch {}
+      return entry.path;
+    }
+    window.addEventListener('paintlab:analytics-start', () => {
+      const canonical = document.querySelector('link[rel=canonical]');
+      if (canonical) remember(new URL(canonical.href));
+    });
+    window.addEventListener('paintlab:analytics-stop', () => {
+      entry = undefined;
+      try { sessionStorage.removeItem(key); } catch {}
+    });
     // One listener covers links rendered on the server and after client navigation.
     function track(event) {
       const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
@@ -45,7 +70,10 @@ export const leadAnalyticsScript = `
         }
         if (name) params.destination_path = target.pathname;
       }
-      if (name) window.gtag('event', name, params);
+      if (name) {
+        params.consented_entry_path = remember(page);
+        window.gtag('event', name, params);
+      }
     }
     window.addEventListener('click', track, true);
     window.addEventListener('auxclick', track, true);
