@@ -1,3 +1,4 @@
+import { GalleryContact } from "@/components/projects/gallery-contact";
 import Link from "next/link";
 import { ArrowLeft, Check, MessageCircle } from "lucide-react";
 import { BeforeAfterSlider } from "@/components/ui/before-after-slider";
@@ -25,6 +26,7 @@ export function ProjectRepairStory({ project, locale, whatsappUrl, relatedLinks,
               aspectClassName="aspect-[3/4]" beforeImageClassName="object-contain" afterImageClassName="object-contain"
               imageQuality={project.imageQuality ?? 90} sizes="(min-width: 864px) 768px, (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"
             />
+            <GalleryContact whatsappUrl={whatsappUrl} label={copy.ctaButton} />
           </div>
           <div className="space-y-4 text-base leading-8 text-white/70" data-project-description>
             {project.fullDescription[locale].map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
