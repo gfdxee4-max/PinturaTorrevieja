@@ -9,6 +9,7 @@ async function main() {
     "/ru", "/es", "/de/servicios", "/fi/servicios", "/el/servicios", "/faq",
     "/pl/naprawa-blacharska-torrevieja", "/en/ciudades/alicante", "/es/privacy",
     "/trabajos-realizados", "/de/marcas",
+    ...all.filter(path => path.endsWith("/restauracion-llantas-bmw-torrevieja")),
   ];
   const errors = [];
   let checks = 0;

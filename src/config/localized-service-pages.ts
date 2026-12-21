@@ -927,7 +927,7 @@ export const localizedServicePages: readonly LocalizedServicePage[] = [
         heading: "Результат после реставрации",
         paragraphs: [
           "После реставрации поверхность диска получает обновлённое равномерное покрытие, а следы износа старой краски, мелкие царапины и подготовленные участки коррозии перестают определять его внешний вид. Покраска литых дисков помогает привести комплект к единому визуальному состоянию и выбрать согласованный цвет без попыток замаскировать дефекты неподготовленной поверхности.",
-          "Готовый результат зависит от исходного состояния дисков и объёма согласованных работ. Поэтому предварительная оценка по фотографиям нужна для понимания задачи, а окончательное решение принимается после осмотра. Когда у PaintLab появится подходящий реальный кейс по реставрации дисков, его можно будет добавить в раздел выполненных работ и связать с этой страницей без использования стоковых или созданных изображений.",
+          "Готовый результат зависит от исходного состояния дисков и объёма согласованных работ. Поэтому предварительная оценка по фотографиям нужна для понимания задачи, а окончательное решение принимается после осмотра. В разделе выполненных работ представлен реальный пример полной реставрации дисков BMW с фотографиями повреждений и результата: от тёмно-серого покрытия с бордюрными царапинами до нового серебристого покрытия.",
         ],
       },
     ],
@@ -1453,7 +1453,7 @@ export const localizedServicePages: readonly LocalizedServicePage[] = [
         heading: "Alloy Wheel Painting in Torrevieja with Powder Coating",
         paragraphs: [
           "Alloy wheel powder coating creates an even, durable finish when the surface has been correctly cleaned and prepared. Powder material is applied to the prepared wheel and then cured at the temperature specified for the coating system being used. The result depends on the full sequence: stripping, cleaning, surface preparation, application and controlled curing all matter.",
-          "PaintLab can refinish individual wheels or a complete set after inspection. The work may restore a finish close to the previous appearance or change the colour, depending on the agreed coating option. Colour and preparation are confirmed before the work begins. We do not use stock or AI images to represent completed wheel projects; real examples can be added when suitable PaintLab work is documented.",
+          "PaintLab can refinish individual wheels or a complete set after inspection. The work may restore a finish close to the previous appearance or change the colour, depending on the agreed coating option. Colour and preparation are confirmed before the work begins. See the documented BMW alloy wheel refurbishment in our completed projects, with authentic before-and-after photos of the dark grey damaged coating and new silver finish.",
         ],
       },
       {

@@ -26,9 +26,9 @@ async function main() {
         images: doc.getElementsByTagNameNS("http://www.google.com/schemas/sitemap-image/1.1", "loc").length,
       };
     }, xml);
-    assert.equal(routes.length, 874);
+    assert.equal(routes.length, 893); // 874 existing URLs + 19 localized BMW wheel project URLs.
     assert.equal(new Set(routes).size, routes.length);
-    assert.equal(images, 703);
+    assert.equal(images, 817); // 703 existing image locations + 6 original photos × 19 locales.
 
     const rows = [];
     for (let i = 0; i < routes.length; i += 24) {
@@ -58,11 +58,26 @@ async function main() {
       }), batch));
     }
 
-    assert.equal(rows.length, 874);
+    assert.equal(rows.length, 893);
     assert.equal(rows.reduce((n, row) => n + row.video, 0), 38);
     const services = rows.filter(row => row.key);
     assert.equal(services.length, 380);
     assert.equal(new Set(services.map(row => row.key)).size, 20);
+    // A real portfolio project must be discoverable from its matching service
+    // in the same language, and retain all six original images in SSR.
+    const wheelProjectSlug = "restauracion-llantas-bmw-torrevieja";
+    const wheelProjects = rows.filter(row => row.route.endsWith("/" + wheelProjectSlug));
+    assert.equal(wheelProjects.length, 19);
+    for (const project of wheelProjects) {
+      assert.match(project.headings[0], /BMW/, project.route);
+      const projectImages = project.images.filter(([src]) => src && decodeURIComponent(src).includes("/images/projects/bmw-wheel-restoration/"));
+      assert.equal(new Set(projectImages.map(([src]) => src)).size, 6, project.route + ": project photographs");
+      assert(projectImages.every(([, alt]) => alt?.trim()), project.route + ": localized project image captions");
+      const service = services.find(row => row.key === "wheels" && row.locale === project.locale);
+      assert(service, project.route + ": corresponding wheel service");
+      assert(service.links.some(([href]) => href === project.route), service.route + ": link to BMW case");
+      assert(project.links.some(([href]) => href === service.route), project.route + ": link back to wheel service");
+    }
     const byLocale = {};
     for (const { route, key, locale, sectionLabels, cta, messages, headings, images } of rows) {
       if (key) byLocale[locale] = (byLocale[locale] ?? 0) + 1;
