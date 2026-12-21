@@ -35,4 +35,13 @@ async function main() {
   console.log({ checks, overflowsOrHttpErrors: errors.length });
   if (errors.length) throw new Error(errors.join("\n"));
 }
-main().catch(error => { console.error(error); process.exitCode = 1; });
+main().catch(error => {
+  console.error(error);
+  if (process.env.GITHUB_ACTIONS) {
+    // Limit annotations to local layout diagnostics and avoid multi-line workflow commands.
+    const lines = error.message.split("\n").filter(line => /^\/[a-z0-9/-]+(?: at \d+px: scroll width \d+px|: HTTP \d+)$/i.test(line));
+    const summary = lines.length ? lines.slice(0, 6).join(", ") : error.name;
+    console.log(`::error::Responsive check failed (${lines.length} layout or HTTP failures). ${summary}`);
+  }
+  process.exitCode = 1;
+});
