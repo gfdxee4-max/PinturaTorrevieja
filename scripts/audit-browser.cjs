@@ -7,6 +7,8 @@ const samples = [
   ["/es", 390], ["/ru", 320], ["/en", 1440],
   ["/en/car-body-repair-torrevieja", 390], ["/trabajos-realizados", 1440],
   ["/contacto", 390],
+  ["/trabajos-realizados/restauracion-llantas-bmw-torrevieja", 1440],
+  ["/ru/trabajos-realizados/restauracion-llantas-bmw-torrevieja", 390],
 ];
 
 async function main() {
