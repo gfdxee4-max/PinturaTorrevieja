@@ -38,7 +38,7 @@ export function SitePage({ locale }: SitePageProps) {
         {locale === "uk" ? <UkSeoSection /> : null}
         <RepairBridgeSection locale={locale} />
         <ReviewsSection locale={locale} />
-        <EstimateSection dictionary={dictionary} whatsappUrl={whatsappUrl} />
+        <EstimateSection locale={locale} dictionary={dictionary} whatsappUrl={whatsappUrl} />
         <FaqSection locale={locale} />
         {locale === "ru" ? <RuServiceAreaNote /> : null}
       </main>

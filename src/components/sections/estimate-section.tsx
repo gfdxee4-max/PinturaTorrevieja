@@ -2,14 +2,16 @@ import Link from "next/link";
 import { CalendarDays, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
-import type { Dictionary } from "@/config/i18n";
+import { photoInstructions } from "@/config/photo-estimate";
+import type { Dictionary, Locale } from "@/config/i18n";
 
 type EstimateSectionProps = {
+  locale: Locale;
   dictionary: Dictionary;
   whatsappUrl: string;
 };
 
-export function EstimateSection({ dictionary, whatsappUrl }: EstimateSectionProps) {
+export function EstimateSection({ dictionary, whatsappUrl, locale }: EstimateSectionProps) {
   const cards = [
     {
       id: "estimate",
@@ -53,9 +55,12 @@ export function EstimateSection({ dictionary, whatsappUrl }: EstimateSectionProp
                     {card.title}
                   </h2>
                   <p className="mt-4 max-w-xl text-base leading-7 text-white/62">{card.text}</p>
+                  {card.id === "estimate" && (
+                    <p className="mt-3 max-w-xl text-sm leading-6 text-white/80">{photoInstructions[locale]}</p>
+                  )}
                   <Link
                     href={whatsappUrl}
-                    data-lead-position="estimate"
+                    data-lead-position={card.id}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 border border-redline bg-[linear-gradient(135deg,#d60000,#850000)] px-5 py-3 text-center text-xs font-semibold uppercase leading-5 tracking-[0.07em] text-white shadow-red transition hover:-translate-y-0.5 hover:bg-redline"

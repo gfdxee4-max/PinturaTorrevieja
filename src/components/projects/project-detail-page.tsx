@@ -1,3 +1,4 @@
+import { GalleryContact } from "@/components/projects/gallery-contact";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Check, ChevronRight, MessageCircle } from "lucide-react";
@@ -146,6 +147,7 @@ export function ProjectDetailPage({ locale, project }: ProjectDetailPageProps) {
                   : "(min-width: 1536px) 1440px, (min-width: 1024px) calc(100vw - 6rem), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)"}
               />
             </div>}
+            <GalleryContact whatsappUrl={whatsappUrl} label={copy.ctaButton} />
             {project.mediaKind !== "gallery" && project.gallery?.length ? (
               <section className="mt-8" aria-labelledby="project-gallery-heading">
                 <h2 id="project-gallery-heading" className="mb-6 text-xl font-semibold sm:text-2xl">{project.galleryTitle?.[locale]}</h2>
