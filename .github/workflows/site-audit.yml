@@ -37,7 +37,7 @@ jobs:
       - run: pnpm run lint
       - run: pnpm run build
       - run: node --test scripts/audit-catalog-links.test.cjs
-      - run: npm install --prefix "$RUNNER_TEMP/site-audit" playwright@1.62.1
+      - run: npm install --prefix "$RUNNER_TEMP/site-audit" playwright@1.62.1 axe-core@4.14.1
       - run: '"$RUNNER_TEMP/site-audit/node_modules/.bin/playwright" install --with-deps chromium'
       - name: Audit localized topics in production HTML
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/site-audit/node_modules/playwright" node scripts/audit-service-topics.cjs
@@ -49,5 +49,11 @@ jobs:
             curl --fail --silent -o /dev/null http://localhost:3000/sitemap.xml && break
             sleep 1
           done
+          # Surface the failing phase even when the runner log archive is unavailable.
+          phase="internal links"
+          trap 'echo "::error::Failed local audit phase: $phase"' ERR
           node scripts/audit-internal-links.cjs
+          phase="responsive layouts"
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/site-audit/node_modules/playwright" node scripts/audit-responsive.cjs
+          phase="browser samples"
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/site-audit/node_modules/playwright" AXE_PATH="$RUNNER_TEMP/site-audit/node_modules/axe-core/axe.min.js" node scripts/audit-browser.cjs
