@@ -1,0 +1,381 @@
+locale,topic,path,priority,query_or_h1,basis,incoming_main,incoming_service,incoming_project,incoming_city,linked_projects,matching_projects,matching_linked,first_check
+bg,body,/bg/remont-karoseriya-torrevieja,P1,ремонт на каросерия Торевиеха,seed,32,13,5,8,5,1,1,review-overlap
+bg,bodyPaint,/bg/avtotenekedzhiyski-boyadzhiyski-serviz-torrevieja,P1,тенекеджийски и бояджийски сервиз Торевиеха,seed,11,1,0,8,0,0,0,review-overlap
+bg,bonnet,/bg/boyadisvane-preden-kapak-torrevieja,P2,Боядисване на преден капак в Торевиеха,existing-H1,13,2,1,8,1,0,0,verify-intent
+bg,bumper,/bg/remont-boyadisvane-bronya-torrevieja,P1,ремонт на броня Торевиеха,seed,17,5,1,8,1,1,1,verify-intent
+bg,door,/bg/boyadisvane-vrata-torrevieja,P2,ремонт на автомобилна врата Торевиеха,seed,16,3,3,8,3,3,3,verify-intent
+bg,frame,/bg/izpravyane-kupeto-torrevieja,P3,Изправяне и възстановяване на геометрията на купето в Торевиеха,existing-H1,22,6,2,8,1,0,0,verify-intent
+bg,fullPaint,/bg/tsyalostno-boyadisvane-avtomobil-torrevieja,P1,цена за цялостно боядисване на автомобил Торевиеха,seed,19,4,1,8,1,1,1,review-overlap
+bg,headlights,/bg/polirane-farove-torrevieja,P2,Възстановяване и полиране на фарове в Торевиеха,existing-H1,11,1,0,8,0,0,0,check-case
+bg,insurance,/bg/remont-sled-katastrofa-zastrahovka-torrevieja,P3,Ремонт на автомобил след ПТП и застрахователна щета в Торевиеха,existing-H1,13,2,0,8,0,0,0,check-case
+bg,metal,/bg/zavaryavane-karoseriya-razhda-torrevieja,P3,Заваряване на каросерия и ремонт на ръжда в Торевиеха,existing-H1,21,7,0,8,0,0,0,check-case
+bg,paint,/bg/avtoboyadisvane-torrevieja,P1,боядисване на автомобил Торевиеха,seed,31,13,4,8,3,0,0,review-overlap
+bg,polish,/bg/polirane-avtomobil-torrevieja,P2,Полиране и корекция на автомобилния лак в Торевиеха,existing-H1,15,5,0,8,0,0,0,check-case
+bg,quarter,/bg/remont-zaden-kalnik-torrevieja,P2,Ремонт на заден калник и заден страничен панел в Торевиеха,existing-H1,16,4,2,8,2,1,1,verify-intent
+bg,roof,/bg/remont-boyadisvane-pokriv-torrevieja,P2,Ремонт и боядисване на автомобилен покрив в Торевиеха,existing-H1,13,2,1,8,1,0,0,verify-intent
+bg,scratches,/bg/remont-draskotini-torrevieja,P1,Ремонт на драскотини по автомобила в Торевиеха,existing-H1,13,3,0,8,0,0,0,check-case
+bg,sills,/bg/remont-pragove-vezhdi-torrevieja,P3,Ремонт на прагове и вежди на калници в Торевиеха,existing-H1,17,5,1,8,1,0,0,verify-intent
+bg,tailgate,/bg/remont-boyadisvane-kapak-bagazhnik-torrevieja,P2,Ремонт и боядисване на капак на багажник и пета врата в Торевиеха,existing-H1,11,1,0,8,0,0,0,check-case
+bg,underbody,/bg/antikorozionna-zashtita-dano-torrevieja,P3,Антикорозионна защита на дъното в Торевиеха,existing-H1,17,3,1,8,1,1,1,verify-intent
+bg,wheels,/bg/remont-prahovo-boyadisvane-dzhanti-torrevieja,P1,Ремонт и възстановяване на джанти в Торевиеха,existing-H1,10,0,0,8,0,0,0,check-case
+bg,wing,/bg/boyadisvane-kalnik-torrevieja,P2,Ремонт и боядисване на калник в Торевиеха,existing-H1,14,2,2,8,2,2,2,verify-intent
+cs,body,/cs/oprava-karoserie-torrevieja,P1,oprava karoserie Torrevieja,seed,32,13,5,8,5,1,1,review-overlap
+cs,bodyPaint,/cs/klempirska-lakyrnicka-dilna-torrevieja,P1,klempířská a lakýrnická dílna Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+cs,bonnet,/cs/lakovani-kapoty-torrevieja,P2,Lakování kapoty v Torrevieji,existing-H1,13,2,1,8,1,0,0,verify-intent
+cs,bumper,/cs/oprava-lakovani-narazniku-torrevieja,P1,oprava nárazníku Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+cs,door,/cs/lakovani-dveri-torrevieja,P2,oprava dveří auta Torrevieja,seed,16,3,3,8,3,3,3,verify-intent
+cs,frame,/cs/rovnani-karoserie-torrevieja,P3,Rovnání a obnova geometrie karoserie v Torrevieje,existing-H1,22,6,2,8,1,0,0,verify-intent
+cs,fullPaint,/cs/celolak-auta-torrevieja,P1,cena celolaku auta Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+cs,headlights,/cs/renovace-svetlometu-torrevieja,P2,Renovace a leštění světlometů v Torrevieji,existing-H1,11,1,0,8,0,0,0,check-case
+cs,insurance,/cs/oprava-po-nehode-pojistovna-torrevieja,P3,Oprava auta po nehodě a pojistné události v Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+cs,metal,/cs/svarovani-karoserie-koroze-torrevieja,P3,Svařování karoserie a oprava koroze v Torrevieji,existing-H1,21,7,0,8,0,0,0,check-case
+cs,paint,/cs/lakovani-auta-torrevieja,P1,lakování auta Torrevieja,seed,31,13,4,8,3,0,0,review-overlap
+cs,polish,/cs/lesteni-karoserie-torrevieja,P2,Leštění karoserie a korekce laku v Torrevieji,existing-H1,15,5,0,8,0,0,0,check-case
+cs,quarter,/cs/oprava-zadniho-blatniku-torrevieja,P2,Oprava zadního blatníku a bočnice v Torrevieji,existing-H1,16,4,2,8,2,1,1,verify-intent
+cs,roof,/cs/oprava-lakovani-strechy-torrevieja,P2,Oprava a lakování střechy auta v Torrevieji,existing-H1,13,2,1,8,1,0,0,verify-intent
+cs,scratches,/cs/oprava-skrabancu-laku-torrevieja,P1,Oprava škrábanců na laku v Torrevieji,existing-H1,13,3,0,8,0,0,0,check-case
+cs,sills,/cs/oprava-prahu-lemu-torrevieja,P3,Oprava prahů a lemů blatníků v Torrevieji,existing-H1,17,5,1,8,1,0,0,verify-intent
+cs,tailgate,/cs/oprava-lakovani-vika-kufru-torrevieja,P2,Oprava a lakování víka kufru a pátých dveří v Torrevieji,existing-H1,11,1,0,8,0,0,0,check-case
+cs,underbody,/cs/antikorozni-ochrana-podvozku-torrevieja,P3,Antikorozní ochrana podvozku v Torrevieji,existing-H1,17,3,1,8,1,1,1,verify-intent
+cs,wheels,/cs/opravy-renovace-disku-torrevieja,P1,Opravy a renovace disků v Torrevieje,existing-H1,10,0,0,8,0,0,0,check-case
+cs,wing,/cs/lakovani-blatniku-torrevieja,P2,Oprava a lakování blatníku v Torrevieji,existing-H1,14,2,2,8,2,2,2,verify-intent
+da,body,/da/karrosserireparation-torrevieja,P1,karrosserireparation Torrevieja,seed,32,13,5,8,5,1,1,review-overlap
+da,bodyPaint,/da/karrosseri-og-lakvaerksted-torrevieja,P1,karrosseri- og lakværksted Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+da,bonnet,/da/lakering-motorhjelm-torrevieja,P2,Lakering af motorhjelm i Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+da,bumper,/da/kofanger-reparation-lakering-torrevieja,P1,reparation af kofanger Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+da,door,/da/lakering-bildor-torrevieja,P2,reparation af bildør Torrevieja,seed,16,3,3,8,3,3,3,verify-intent
+da,frame,/da/karrosseriopretning-torrevieja,P3,Karrosseriopretning på rettebænk i Torrevieja,existing-H1,22,6,2,8,1,0,0,verify-intent
+da,fullPaint,/da/hellakering-bil-torrevieja,P1,hellakering af bil pris Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+da,headlights,/da/polering-forlygter-torrevieja,P2,Polering og renovering af forlygter i Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+da,insurance,/da/skadereparation-forsikring-torrevieja,P3,Reparation efter biluheld og forsikringsskade i Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+da,metal,/da/karrosserisvejsning-rustreparation-torrevieja,P3,Karrosserisvejsning og rustreparation i Torrevieja,existing-H1,21,7,0,8,0,0,0,check-case
+da,paint,/da/autolakering-torrevieja,P1,autolakering Torrevieja,seed,31,13,4,8,3,0,0,review-overlap
+da,polish,/da/bilpolering-torrevieja,P2,Bilpolering og lakkorrektion i Torrevieja,existing-H1,15,5,0,8,0,0,0,check-case
+da,quarter,/da/reparation-bagskaerm-torrevieja,P2,Reparation af bagskærm og bageste sidepanel i Torrevieja,existing-H1,16,4,2,8,2,1,1,verify-intent
+da,roof,/da/reparation-lakering-biltag-torrevieja,P2,Reparation og lakering af biltag i Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+da,scratches,/da/reparation-lakridser-torrevieja,P1,Reparation af lakridser i Torrevieja,existing-H1,13,3,0,8,0,0,0,check-case
+da,sills,/da/reparation-paneler-hjulbuer-torrevieja,P3,Reparation af paneler og hjulbuer i Torrevieja,existing-H1,17,5,1,8,1,0,0,verify-intent
+da,tailgate,/da/reparation-lakering-bagklap-torrevieja,P2,Reparation og lakering af bagklap og bagagerumsklap i Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+da,underbody,/da/undervognsbehandling-rustbeskyttelse-torrevieja,P3,Undervognsbehandling og rustbeskyttelse i Torrevieja,existing-H1,17,3,1,8,1,1,1,verify-intent
+da,wheels,/da/faelgreparation-pulverlakering-torrevieja,P1,Reparation og renovering af fælge i Torrevieja,existing-H1,10,0,0,8,0,0,0,check-case
+da,wing,/da/lakering-skaerm-torrevieja,P2,Reparation og lakering af skærm i Torrevieja,existing-H1,14,2,2,8,2,2,2,verify-intent
+de,body,/de/karosseriereparatur-torrevieja,P1,Karosseriereparatur Torrevieja,seed,33,14,5,8,7,1,1,review-overlap
+de,bodyPaint,/de/karosserie-und-lackierwerkstatt-torrevieja,P1,Karosserie- und Lackierwerkstatt Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+de,bonnet,/de/motorhaube-lackieren-torrevieja,P2,Motorhaube lackieren in Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+de,bumper,/de/stossfaenger-reparatur-lackierung-torrevieja,P1,Stoßstange reparieren Torrevieja,seed,18,6,1,8,1,1,1,verify-intent
+de,door,/de/autotuer-lackieren-torrevieja,P2,Autotür reparieren Torrevieja,seed,15,2,3,8,3,3,3,verify-intent
+de,frame,/de/richtbank-karosserie-torrevieja,P3,Richtbankarbeiten und Karosserie-Richtarbeiten in Torrevieja,existing-H1,22,6,2,8,1,0,0,verify-intent
+de,fullPaint,/de/komplettlackierung-auto-torrevieja,P1,Auto komplett lackieren Kosten Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+de,headlights,/de/scheinwerferaufbereitung-torrevieja,P2,Scheinwerferaufbereitung in Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+de,insurance,/de/unfallreparatur-versicherung-torrevieja,P3,Unfallreparatur und Versicherungsschaden in Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+de,metal,/de/karosserie-schweissen-rostreparatur-torrevieja,P3,Karosserieschweißen und Rostreparatur in Torrevieja,existing-H1,21,7,0,8,0,0,0,check-case
+de,paint,/de/autolackierung-torrevieja,P1,Autolackierung Torrevieja,seed,33,15,4,8,3,0,0,review-overlap
+de,polish,/de/autopolitur-torrevieja,P2,Autopolitur und Lackkorrektur in Torrevieja,existing-H1,15,5,0,8,0,0,0,check-case
+de,quarter,/de/seitenteil-reparatur-torrevieja,P2,Hinteres Seitenteil und Radlauf reparieren in Torrevieja,existing-H1,16,4,2,8,2,1,1,verify-intent
+de,roof,/de/autodach-reparatur-lackierung-torrevieja,P2,Autodach reparieren und lackieren in Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+de,scratches,/de/autokratzer-reparatur-torrevieja,P1,Reparatur von Autokratzern in Torrevieja,existing-H1,12,2,0,8,0,0,0,check-case
+de,sills,/de/schweller-radlauf-reparatur-torrevieja,P3,Schweller und Radläufe reparieren in Torrevieja,existing-H1,17,5,1,8,1,0,0,verify-intent
+de,tailgate,/de/heckklappe-kofferraumdeckel-reparatur-torrevieja,P2,Heckklappe und Kofferraumdeckel reparieren und lackieren in Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+de,underbody,/de/unterbodenschutz-rostbehandlung-torrevieja,P3,Unterbodenschutz und Rostbehandlung in Torrevieja,existing-H1,17,3,1,8,1,1,1,verify-intent
+de,wheels,/de/felgenaufbereitung-pulverbeschichtung-torrevieja,P1,Felgenaufbereitung und Pulverbeschichtung in Torrevieja,existing-H1,10,0,0,8,0,0,0,check-case
+de,wing,/de/kotfluegel-lackieren-torrevieja,P2,Kotflügel reparieren und lackieren in Torrevieja,existing-H1,14,2,2,8,2,2,2,verify-intent
+el,body,/el/episkevi-amaxomatos-torrevieja,P1,επισκευή αμαξώματος Torrevieja,seed,32,13,5,8,5,1,1,review-overlap
+el,bodyPaint,/el/fanopoiio-vafeio-torrevieja,P1,φανοποιείο και βαφείο Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+el,bonnet,/el/vafi-kapo-torrevieja,P2,Βαφή καπό στην Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+el,bumper,/el/episkevi-vafi-profylaktira-torrevieja,P1,επισκευή προφυλακτήρα Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+el,door,/el/vafi-portas-aftokinitou-torrevieja,P2,επισκευή πόρτας αυτοκινήτου Torrevieja,seed,16,3,3,8,3,3,3,verify-intent
+el,frame,/el/efthygrammisi-amaxomatos-torrevieja,P3,Ευθυγράμμιση αμαξώματος σε καλίμπρα στην Torrevieja,existing-H1,22,6,2,8,1,0,0,verify-intent
+el,fullPaint,/el/oliki-vafi-aftokinitou-torrevieja,P1,κόστος ολικής βαφής αυτοκινήτου Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+el,headlights,/el/apokatastasi-fanariwn-torrevieja,P2,Αποκατάσταση και γυάλισμα φαναριών στην Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+el,insurance,/el/episkevi-atyxima-asfaleia-torrevieja,P3,Επισκευή αυτοκινήτου μετά από ατύχημα στην Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+el,metal,/el/sygkollisi-amaxomatos-skouria-torrevieja,P3,Συγκόλληση αμαξώματος και επισκευή σκουριάς στην Torrevieja,existing-H1,21,7,0,8,0,0,0,check-case
+el,paint,/el/vafi-aftokinitou-torrevieja,P1,βαφή αυτοκινήτου Torrevieja,seed,31,13,4,8,3,0,0,review-overlap
+el,polish,/el/gyalisma-aftokinitou-torrevieja,P2,Γυάλισμα και διόρθωση βαφής αυτοκινήτου στην Torrevieja,existing-H1,15,5,0,8,0,0,0,check-case
+el,quarter,/el/episkevi-piso-fterou-torrevieja,P2,Επισκευή πίσω φτερού και πίσω πλαϊνού τμήματος στην Torrevieja,existing-H1,16,4,2,8,2,1,1,verify-intent
+el,roof,/el/episkevi-vafi-ouranou-torrevieja,P2,Επισκευή και βαφή ουρανού αυτοκινήτου στην Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+el,scratches,/el/episkevi-gratzounion-torrevieja,P1,Επισκευή γρατζουνιών αυτοκινήτου στην Torrevieja,existing-H1,13,3,0,8,0,0,0,check-case
+el,sills,/el/episkevi-marspied-tholon-torrevieja,P3,Επισκευή μαρσπιέ και θόλων τροχών στην Torrevieja,existing-H1,17,5,1,8,1,0,0,verify-intent
+el,tailgate,/el/episkevi-vafi-portbagkaz-torrevieja,P2,Επισκευή και βαφή καπακιού πορτμπαγκάζ και πίσω πόρτας στην Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+el,underbody,/el/antiskoriaki-prostasia-patomatos-torrevieja,P3,Αντισκωριακή προστασία κάτω μέρους στην Torrevieja,existing-H1,17,3,1,8,1,1,1,verify-intent
+el,wheels,/el/episkevi-vafi-zanton-torrevieja,P1,Επισκευή και αποκατάσταση ζαντών στην Torrevieja,existing-H1,10,0,0,8,0,0,0,check-case
+el,wing,/el/vafi-fterou-torrevieja,P2,Επισκευή και βαφή φτερού στην Torrevieja,existing-H1,14,2,2,8,2,2,2,verify-intent
+en,body,/en/car-body-repair-torrevieja,P1,car body repair Torrevieja,seed,34,13,7,8,7,1,1,review-overlap
+en,bodyPaint,/en/bodywork-and-paint-shop-torrevieja,P1,bodywork and paint shop Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+en,bonnet,/en/bonnet-painting-torrevieja,P2,Bonnet painting in Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+en,bumper,/en/bumper-repair-paint-torrevieja,P1,bumper repair Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+en,door,/en/car-door-painting-torrevieja,P2,car door dent repair Torrevieja,seed,15,2,3,8,3,3,3,verify-intent
+en,frame,/en/frame-straightening-torrevieja,P3,Frame straightening and structural body repair in Torrevieja,existing-H1,22,6,2,8,1,0,0,verify-intent
+en,fullPaint,/en/full-car-respray-torrevieja,P1,full car respray cost Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+en,headlights,/en/headlight-restoration-torrevieja,P2,Headlight restoration in Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+en,insurance,/en/insurance-car-repair-torrevieja,P3,Insurance Car Repair and Accident Repair in Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+en,metal,/en/body-welding-rust-repair-torrevieja,P3,Body welding and rust repair in Torrevieja,existing-H1,21,7,0,8,0,0,0,check-case
+en,paint,/en/car-respray-torrevieja,P1,car painting Torrevieja,seed,32,13,5,8,3,0,0,review-overlap
+en,polish,/en/car-polishing-torrevieja,P2,Car polishing and paint correction in Torrevieja,existing-H1,15,5,0,8,0,0,0,check-case
+en,quarter,/en/rear-quarter-panel-repair-torrevieja,P2,Rear quarter panel repair in Torrevieja,existing-H1,16,4,2,8,2,1,1,verify-intent
+en,roof,/en/car-roof-repair-painting-torrevieja,P2,Car roof repair and painting in Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+en,scratches,/en/car-scratch-repair-torrevieja,P1,Car scratch repair in Torrevieja,existing-H1,12,2,0,8,0,0,0,check-case
+en,sills,/en/sill-wheel-arch-repair-torrevieja,P3,Sill and wheel arch repair in Torrevieja,existing-H1,17,5,1,8,1,0,0,verify-intent
+en,tailgate,/en/boot-lid-tailgate-repair-painting-torrevieja,P2,Boot lid and tailgate repair and painting in Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+en,underbody,/en/underbody-protection-rust-treatment-torrevieja,P3,Underbody protection and rust treatment in Torrevieja,existing-H1,17,3,1,8,1,1,1,verify-intent
+en,wheels,/en/alloy-wheel-refurbishment-torrevieja,P1,Alloy Wheel Refurbishment & Powder Coating in Torrevieja,existing-H1,10,0,0,8,0,0,0,check-case
+en,wing,/en/car-wing-painting-torrevieja,P2,Car wing repair and painting in Torrevieja,existing-H1,14,2,2,8,2,2,2,verify-intent
+es,body,/servicios/reparacion-carroceria,P1,reparación de carrocería Torrevieja,seed,32,13,5,8,7,1,1,review-overlap
+es,bodyPaint,/servicios/chapa-y-pintura,P1,taller de chapa y pintura Torrevieja,seed,15,4,0,8,0,0,0,review-overlap
+es,bonnet,/pintura-capo,P2,Pintura de capo,existing-H1,15,4,1,8,1,0,0,verify-intent
+es,bumper,/servicios/pintar-paragolpes,P1,reparación de paragolpes Torrevieja,seed,20,8,1,8,1,1,1,verify-intent
+es,door,/pintura-puerta,P2,reparación de puerta de coche Torrevieja,seed,18,5,3,8,3,3,3,verify-intent
+es,frame,/servicios/bancada-carroceria,P3,Bancada y enderezado de carrocería en Torrevieja,existing-H1,24,8,2,8,1,0,0,verify-intent
+es,fullPaint,/servicios/pintar-coche-completo,P1,precio pintar coche completo Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+es,headlights,/servicios/pulido-faros,P2,Pulido de faros,existing-H1,11,1,0,8,0,0,0,check-case
+es,insurance,/servicios/reparacion-seguro-accidente,P3,Reparación de coche por seguro y tras accidente en Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+es,metal,/servicios/soldadura-reparacion-oxido,P3,Soldadura de carrocería y reparación de óxido en Torrevieja,existing-H1,21,7,0,8,0,0,0,check-case
+es,paint,/servicios/pintura-coche,P1,pintura de coche Torrevieja,seed,32,13,5,8,3,0,0,review-overlap
+es,polish,/servicios/pulido-carroceria,P2,Pulido de carroceria,existing-H1,16,6,0,8,0,0,0,check-case
+es,quarter,/servicios/reparacion-aleta-cuarto-trasero,P2,Reparación de aleta y cuarto trasero en Torrevieja,existing-H1,16,4,2,8,2,1,1,verify-intent
+es,roof,/servicios/reparacion-pintura-techo,P2,Reparación y pintura del techo del coche en Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+es,scratches,/servicios/reparacion-aranazos-coche,P1,Reparacion de aranazos de coche,existing-H1,14,4,0,8,2,0,0,verify-intent
+es,sills,/servicios/reparacion-estribos-pasos-rueda,P3,Reparación de estribos y pasos de rueda en Torrevieja,existing-H1,17,5,1,8,1,0,0,verify-intent
+es,tailgate,/servicios/reparacion-pintura-porton-maletero,P2,Reparación y pintura de portón y tapa de maletero en Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+es,underbody,/servicios/proteccion-bajos-anticorrosion,P3,Protección de bajos y tratamiento anticorrosivo en Torrevieja,existing-H1,17,3,1,8,1,1,1,verify-intent
+es,wheels,/servicios/restauracion-pintura-llantas,P1,Reparación y restauración de llantas en Torrevieja,existing-H1,10,0,0,8,0,0,0,check-case
+es,wing,/pintura-aleta,P2,Pintura de aleta,existing-H1,19,6,3,8,2,2,2,verify-intent
+fi,body,/fi/korivaurioiden-korjaus-torrevieja,P1,korivaurioiden korjaus Torrevieja,seed,32,13,5,8,5,1,1,review-overlap
+fi,bodyPaint,/fi/autopeltikorjaamo-ja-maalaamo-torrevieja,P1,autopeltikorjaamo ja maalaamo Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+fi,bonnet,/fi/konepellin-maalaus-torrevieja,P2,Konepellin maalaus Torreviejassa,existing-H1,13,2,1,8,1,0,0,verify-intent
+fi,bumper,/fi/puskurin-korjaus-maalaus-torrevieja,P1,puskurin korjaus Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+fi,door,/fi/auton-oven-maalaus-torrevieja,P2,auton oven korjaus Torrevieja,seed,16,3,3,8,3,3,3,verify-intent
+fi,frame,/fi/korin-oikaisu-torrevieja,P3,Korin oikaisu oikaisupenkissä Torreviejassa,existing-H1,22,6,2,8,1,0,0,verify-intent
+fi,fullPaint,/fi/auton-ylimaalaus-torrevieja,P1,auton ylimaalaus hinta Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+fi,headlights,/fi/ajovalojen-kiillotus-torrevieja,P2,Ajovalojen kunnostus ja kiillotus Torreviejassa,existing-H1,11,1,0,8,0,0,0,check-case
+fi,insurance,/fi/kolarikorjaus-vakuutus-torrevieja,P3,Kolarikorjaus ja vakuutusvahingon arviointi Torreviejassa,existing-H1,13,2,0,8,0,0,0,check-case
+fi,metal,/fi/korihitsaus-ruostekorjaus-torrevieja,P3,Korihitsaus ja ruostevaurioiden korjaus Torreviejassa,existing-H1,21,7,0,8,0,0,0,check-case
+fi,paint,/fi/auton-maalaus-torrevieja,P1,auton maalaus Torrevieja,seed,31,13,4,8,3,0,0,review-overlap
+fi,polish,/fi/auton-kiillotus-torrevieja,P2,Auton kiillotus ja maalipinnan korjaus Torreviejassa,existing-H1,15,5,0,8,0,0,0,check-case
+fi,quarter,/fi/takalokasuojan-korjaus-torrevieja,P2,Takalokasuojan ja takakyljen korjaus Torreviejassa,existing-H1,16,4,2,8,2,1,1,verify-intent
+fi,roof,/fi/auton-katon-korjaus-maalaus-torrevieja,P2,Auton katon korjaus ja maalaus Torreviejassa,existing-H1,13,2,1,8,1,0,0,verify-intent
+fi,scratches,/fi/auton-naarmujen-korjaus-torrevieja,P1,Auton naarmujen korjaus Torreviejassa,existing-H1,13,3,0,8,0,0,0,check-case
+fi,sills,/fi/helmojen-pyorankaarien-korjaus-torrevieja,P3,Helmojen ja pyöränkaarien korjaus Torreviejassa,existing-H1,17,5,1,8,1,0,0,verify-intent
+fi,tailgate,/fi/takaluukun-korjaus-maalaus-torrevieja,P2,Takaluukun korjaus ja maalaus Torreviejassa,existing-H1,11,1,0,8,0,0,0,check-case
+fi,underbody,/fi/alustan-ruostesuojaus-torrevieja,P3,Alustan ruostesuojaus Torreviejassa,existing-H1,17,3,1,8,1,1,1,verify-intent
+fi,wheels,/fi/vanteiden-kunnostus-jauhemaalaus-torrevieja,P1,Vanteiden korjaus ja kunnostus Torreviejassa,existing-H1,10,0,0,8,0,0,0,check-case
+fi,wing,/fi/lokasuojan-maalaus-torrevieja,P2,Lokasuojan korjaus ja maalaus Torreviejassa,existing-H1,14,2,2,8,2,2,2,verify-intent
+fr,body,/fr/reparation-carrosserie-torrevieja,P1,réparation carrosserie Torrevieja,seed,32,13,5,8,5,1,1,review-overlap
+fr,bodyPaint,/fr/atelier-carrosserie-peinture-torrevieja,P1,atelier carrosserie peinture Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+fr,bonnet,/fr/peinture-capot-torrevieja,P2,Peinture de capot à Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+fr,bumper,/fr/reparation-peinture-pare-chocs-torrevieja,P1,réparation pare-chocs Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+fr,door,/fr/peinture-portiere-torrevieja,P2,réparation portière voiture Torrevieja,seed,16,3,3,8,3,3,3,verify-intent
+fr,frame,/fr/redressage-carrosserie-marbre-torrevieja,P3,Redressage sur marbre et réparation structurelle de carrosserie à Torrevieja,existing-H1,22,6,2,8,1,0,0,verify-intent
+fr,fullPaint,/fr/peinture-complete-voiture-torrevieja,P1,prix peinture complète voiture Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+fr,headlights,/fr/renovation-phares-torrevieja,P2,Rénovation et polissage des phares à Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+fr,insurance,/fr/reparation-accident-assurance-torrevieja,P3,Réparation automobile après accident et sinistre à Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+fr,metal,/fr/soudure-carrosserie-corrosion-torrevieja,P3,Soudure de carrosserie et réparation de corrosion à Torrevieja,existing-H1,21,7,0,8,0,0,0,check-case
+fr,paint,/fr/peinture-voiture-torrevieja,P1,peinture voiture Torrevieja,seed,31,13,4,8,3,0,0,review-overlap
+fr,polish,/fr/polissage-carrosserie-torrevieja,P2,Polissage de carrosserie et correction du vernis à Torrevieja,existing-H1,15,5,0,8,0,0,0,check-case
+fr,quarter,/fr/reparation-aile-arriere-torrevieja,P2,Réparation d’aile arrière et de panneau de custode à Torrevieja,existing-H1,16,4,2,8,2,1,1,verify-intent
+fr,roof,/fr/reparation-peinture-toit-torrevieja,P2,Réparation et peinture du toit de voiture à Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+fr,scratches,/fr/reparation-rayures-voiture-torrevieja,P1,Réparation des rayures de voiture à Torrevieja,existing-H1,13,3,0,8,0,0,0,check-case
+fr,sills,/fr/reparation-bas-caisse-passages-roue-torrevieja,P3,Réparation de bas de caisse et de passages de roue à Torrevieja,existing-H1,17,5,1,8,1,0,0,verify-intent
+fr,tailgate,/fr/reparation-peinture-hayon-coffre-torrevieja,P2,Réparation et peinture de hayon et de couvercle de coffre à Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+fr,underbody,/fr/protection-soubassement-anticorrosion-torrevieja,P3,Protection du soubassement et traitement anticorrosion à Torrevieja,existing-H1,17,3,1,8,1,1,1,verify-intent
+fr,wheels,/fr/renovation-thermolaquage-jantes-torrevieja,P1,Réparation et rénovation de jantes à Torrevieja,existing-H1,10,0,0,8,0,0,0,check-case
+fr,wing,/fr/peinture-aile-torrevieja,P2,Réparation et peinture d’aile à Torrevieja,existing-H1,14,2,2,8,2,2,2,verify-intent
+hu,body,/hu/karosszeriajavitas-torrevieja,P1,karosszériajavítás Torrevieja,seed,32,13,5,8,5,1,1,review-overlap
+hu,bodyPaint,/hu/karosszerias-fenyezo-muhely-torrevieja,P1,karosszéria és fényező műhely Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+hu,bonnet,/hu/motorhazteto-fenyezes-torrevieja,P2,Motorháztető fényezése Torreviejában,existing-H1,13,2,1,8,1,0,0,verify-intent
+hu,bumper,/hu/lokharito-javitas-fenyezes-torrevieja,P1,lökhárító javítás Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+hu,door,/hu/autoajto-fenyezes-torrevieja,P2,autóajtó javítás Torrevieja,seed,16,3,3,8,3,3,3,verify-intent
+hu,frame,/hu/karosszeria-egyengetes-torrevieja,P3,Karosszéria-egyengetés és húzatópados javítás Torreviejában,existing-H1,22,6,2,8,1,0,0,verify-intent
+hu,fullPaint,/hu/teljes-autofenyezes-torrevieja,P1,teljes autófényezés ára Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+hu,headlights,/hu/fenyszoro-polirozas-torrevieja,P2,Fényszóró-felújítás és -polírozás Torreviejában,existing-H1,11,1,0,8,0,0,0,check-case
+hu,insurance,/hu/karambolos-auto-biztositos-javitas-torrevieja,P3,Autójavítás baleset és biztosítási káresemény után Torreviejában,existing-H1,13,2,0,8,0,0,0,check-case
+hu,metal,/hu/karosszeriahegesztes-rozsdajavitas-torrevieja,P3,Karosszériahegesztés és rozsdajavítás Torreviejában,existing-H1,21,7,0,8,0,0,0,check-case
+hu,paint,/hu/autofenyezes-torrevieja,P1,autófényezés Torrevieja,seed,31,13,4,8,3,0,0,review-overlap
+hu,polish,/hu/autopolirozas-torrevieja,P2,Autópolírozás és fényezéskorrekció Torreviejában,existing-H1,15,5,0,8,0,0,0,check-case
+hu,quarter,/hu/hatso-sarvedo-javitas-torrevieja,P2,Hátsó sárvédő és oldallemez javítása Torreviejában,existing-H1,16,4,2,8,2,1,1,verify-intent
+hu,roof,/hu/autoteto-javitas-fenyezes-torrevieja,P2,Autótető javítása és fényezése Torreviejában,existing-H1,13,2,1,8,1,0,0,verify-intent
+hu,scratches,/hu/fenyezes-karcolas-javitas-torrevieja,P1,Fényezési karcolások javítása Torreviejában,existing-H1,13,3,0,8,0,0,0,check-case
+hu,sills,/hu/kuszob-kerekiv-javitas-torrevieja,P3,Küszöbök és kerékívek javítása Torreviejában,existing-H1,17,5,1,8,1,0,0,verify-intent
+hu,tailgate,/hu/csomagterajto-javitas-fenyezes-torrevieja,P2,"Csomagtérfedél és csomagtérajtó javítása, fényezése Torreviejában",existing-H1,11,1,0,8,0,0,0,check-case
+hu,underbody,/hu/alvazvedelem-rozsdakezeles-torrevieja,P3,Alvázvédelem és rozsdakezelés Torreviejában,existing-H1,17,3,1,8,1,1,1,verify-intent
+hu,wheels,/hu/felni-felujitas-porszoras-torrevieja,P1,Felnijavítás és felnifelújítás Torreviejában,existing-H1,10,0,0,8,0,0,0,check-case
+hu,wing,/hu/sarvedo-fenyezes-torrevieja,P2,Sárvédő javítása és fényezése Torreviejában,existing-H1,14,2,2,8,2,2,2,verify-intent
+it,body,/it/riparazione-carrozzeria-torrevieja,P1,riparazione carrozzeria Torrevieja,seed,32,13,5,8,5,1,1,review-overlap
+it,bodyPaint,/it/carrozzeria-e-verniciatura-torrevieja,P1,carrozzeria e verniciatura Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+it,bonnet,/it/verniciatura-cofano-torrevieja,P2,Verniciatura del cofano a Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+it,bumper,/it/riparazione-verniciatura-paraurti-torrevieja,P1,riparazione paraurti Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+it,door,/it/verniciatura-portiera-torrevieja,P2,riparazione portiera auto Torrevieja,seed,16,3,3,8,3,3,3,verify-intent
+it,frame,/it/raddrizzatura-carrozzeria-torrevieja,P3,Raddrizzatura della scocca su banco di riscontro a Torrevieja,existing-H1,22,6,2,8,1,0,0,verify-intent
+it,fullPaint,/it/verniciatura-completa-auto-torrevieja,P1,costo verniciatura completa auto Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+it,headlights,/it/ripristino-fari-torrevieja,P2,Ripristino e lucidatura dei fari a Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+it,insurance,/it/riparazione-incidente-assicurazione-torrevieja,P3,Riparazione auto dopo incidente e sinistro a Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+it,metal,/it/saldatura-carrozzeria-ruggine-torrevieja,P3,Saldatura della carrozzeria e riparazione della ruggine a Torrevieja,existing-H1,21,7,0,8,0,0,0,check-case
+it,paint,/it/verniciatura-auto-torrevieja,P1,verniciatura auto Torrevieja,seed,31,13,4,8,3,0,0,review-overlap
+it,polish,/it/lucidatura-auto-torrevieja,P2,Lucidatura auto e correzione della vernice a Torrevieja,existing-H1,15,5,0,8,0,0,0,check-case
+it,quarter,/it/riparazione-parafango-posteriore-torrevieja,P2,Riparazione del parafango posteriore e del fianco a Torrevieja,existing-H1,16,4,2,8,2,1,1,verify-intent
+it,roof,/it/riparazione-verniciatura-tetto-torrevieja,P2,Riparazione e verniciatura del tetto auto a Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+it,scratches,/it/riparazione-graffi-auto-torrevieja,P1,Riparazione dei graffi dell’auto a Torrevieja,existing-H1,13,3,0,8,0,0,0,check-case
+it,sills,/it/riparazione-sottoporta-passaruota-torrevieja,P3,Riparazione di sottoporta e passaruota a Torrevieja,existing-H1,17,5,1,8,1,0,0,verify-intent
+it,tailgate,/it/riparazione-verniciatura-portellone-baule-torrevieja,P2,Riparazione e verniciatura di portellone e cofano baule a Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+it,underbody,/it/protezione-sottoscocca-anticorrosione-torrevieja,P3,Protezione del sottoscocca e trattamento anticorrosione a Torrevieja,existing-H1,17,3,1,8,1,1,1,verify-intent
+it,wheels,/it/riparazione-verniciatura-cerchi-torrevieja,P1,Riparazione e ripristino dei cerchi a Torrevieja,existing-H1,10,0,0,8,0,0,0,check-case
+it,wing,/it/verniciatura-parafango-torrevieja,P2,Riparazione e verniciatura del parafango a Torrevieja,existing-H1,14,2,2,8,2,2,2,verify-intent
+nb,body,/nb/karosserireparasjon-torrevieja,P1,karosserireparasjon Torrevieja,seed,32,13,5,8,5,1,1,review-overlap
+nb,bodyPaint,/nb/karosseri-og-lakkverksted-torrevieja,P1,karosseri- og lakkverksted Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+nb,bonnet,/nb/lakkering-panser-torrevieja,P2,Lakkering av panser i Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+nb,bumper,/nb/stotfanger-reparasjon-lakkering-torrevieja,P1,reparasjon av støtfanger Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+nb,door,/nb/lakkering-bildor-torrevieja,P2,reparasjon av bildør Torrevieja,seed,16,3,3,8,3,3,3,verify-intent
+nb,frame,/nb/karosserioppretting-torrevieja,P3,Karosserioppretting og retting på jigg i Torrevieja,existing-H1,22,6,2,8,1,0,0,verify-intent
+nb,fullPaint,/nb/hellakkering-bil-torrevieja,P1,hellakkering av bil pris Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+nb,headlights,/nb/polering-frontlykter-torrevieja,P2,Polering og oppfrisking av frontlykter i Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+nb,insurance,/nb/kollisjonsskade-forsikringssak-torrevieja,P3,Bilreparasjon etter kollisjon og forsikringsskade i Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+nb,metal,/nb/karosserisveising-rustreparasjon-torrevieja,P3,Karosserisveising og rustreparasjon i Torrevieja,existing-H1,21,7,0,8,0,0,0,check-case
+nb,paint,/nb/billakkering-torrevieja,P1,billakkering Torrevieja,seed,31,13,4,8,3,0,0,review-overlap
+nb,polish,/nb/bilpolering-torrevieja,P2,Bilpolering og lakkorrigering i Torrevieja,existing-H1,15,5,0,8,0,0,0,check-case
+nb,quarter,/nb/reparasjon-bakskjerm-torrevieja,P2,Reparasjon av bakskjerm og bakre sidepanel i Torrevieja,existing-H1,16,4,2,8,2,1,1,verify-intent
+nb,roof,/nb/reparasjon-lakkering-biltak-torrevieja,P2,Reparasjon og lakkering av biltak i Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+nb,scratches,/nb/reparasjon-lakkriper-torrevieja,P1,Reparasjon av lakkriper i Torrevieja,existing-H1,13,3,0,8,0,0,0,check-case
+nb,sills,/nb/reparasjon-kanaler-hjulbuer-torrevieja,P3,Reparasjon av kanaler og hjulbuer i Torrevieja,existing-H1,17,5,1,8,1,0,0,verify-intent
+nb,tailgate,/nb/reparasjon-lakkering-bakluke-torrevieja,P2,Reparasjon og lakkering av bakluke og bagasjelokk i Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+nb,underbody,/nb/understellsbehandling-rustbeskyttelse-torrevieja,P3,Understellsbehandling og rustbeskyttelse i Torrevieja,existing-H1,17,3,1,8,1,1,1,verify-intent
+nb,wheels,/nb/felgreparasjon-pulverlakkering-torrevieja,P1,Reparasjon og oppussing av felger i Torrevieja,existing-H1,10,0,0,8,0,0,0,check-case
+nb,wing,/nb/lakkering-skjerm-torrevieja,P2,Reparasjon og lakkering av skjerm i Torrevieja,existing-H1,14,2,2,8,2,2,2,verify-intent
+nl,body,/nl/carrosserieschade-herstellen-torrevieja,P1,autoschade herstellen Torrevieja,seed,32,13,5,8,5,1,1,review-overlap
+nl,bodyPaint,/nl/autoschadeherstel-en-spuiterij-torrevieja,P1,autoschadeherstel en spuiterij Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+nl,bonnet,/nl/motorkap-spuiten-torrevieja,P2,Motorkap spuiten in Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+nl,bumper,/nl/bumper-reparatie-spuiten-torrevieja,P1,bumper herstellen Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+nl,door,/nl/autodeur-spuiten-torrevieja,P2,autodeur uitdeuken Torrevieja,seed,16,3,3,8,3,3,3,verify-intent
+nl,frame,/nl/carrosserie-richtbank-torrevieja,P3,Carrosserie richten en richtbankwerk in Torrevieja,existing-H1,22,6,2,8,1,0,0,verify-intent
+nl,fullPaint,/nl/auto-volledig-overspuiten-torrevieja,P1,kosten auto volledig overspuiten Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+nl,headlights,/nl/koplampen-polijsten-torrevieja,P2,Koplampen herstellen en polijsten in Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+nl,insurance,/nl/autoschade-verzekering-herstel-torrevieja,P3,Autoschade herstellen na een aanrijding in Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+nl,metal,/nl/carrosserielassen-roestherstel-torrevieja,P3,Carrosserielassen en roestherstel in Torrevieja,existing-H1,21,7,0,8,0,0,0,check-case
+nl,paint,/nl/auto-spuiten-torrevieja,P1,auto spuiten Torrevieja,seed,31,13,4,8,3,0,0,review-overlap
+nl,polish,/nl/auto-polijsten-torrevieja,P2,Auto polijsten en lakcorrectie in Torrevieja,existing-H1,15,5,0,8,0,0,0,check-case
+nl,quarter,/nl/achterscherm-herstellen-torrevieja,P2,Achterscherm en achterste zijpaneel herstellen in Torrevieja,existing-H1,16,4,2,8,2,1,1,verify-intent
+nl,roof,/nl/autodak-herstellen-spuiten-torrevieja,P2,Autodak herstellen en spuiten in Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+nl,scratches,/nl/autokrassen-herstellen-torrevieja,P1,Autokrassen herstellen in Torrevieja,existing-H1,13,3,0,8,0,0,0,check-case
+nl,sills,/nl/dorpels-wielranden-herstellen-torrevieja,P3,Dorpels en wielranden herstellen in Torrevieja,existing-H1,17,5,1,8,1,0,0,verify-intent
+nl,tailgate,/nl/achterklep-kofferdeksel-herstellen-torrevieja,P2,Achterklep en kofferdeksel herstellen en spuiten in Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+nl,underbody,/nl/bodembescherming-roestbehandeling-torrevieja,P3,Bodembescherming en roestbehandeling in Torrevieja,existing-H1,17,3,1,8,1,1,1,verify-intent
+nl,wheels,/nl/velgen-herstellen-poedercoaten-torrevieja,P1,Velgen herstellen en renoveren in Torrevieja,existing-H1,10,0,0,8,0,0,0,check-case
+nl,wing,/nl/spatbord-spuiten-torrevieja,P2,Spatbord herstellen en spuiten in Torrevieja,existing-H1,14,2,2,8,2,2,2,verify-intent
+pl,body,/pl/naprawa-blacharska-torrevieja,P1,naprawa blacharska Torrevieja,seed,32,13,5,8,7,1,1,review-overlap
+pl,bodyPaint,/pl/warsztat-blacharsko-lakierniczy-torrevieja,P1,warsztat blacharsko-lakierniczy Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+pl,bonnet,/pl/lakierowanie-maski-torrevieja,P2,Lakierowanie maski w Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+pl,bumper,/pl/naprawa-lakierowanie-zderzaka-torrevieja,P1,naprawa zderzaka Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+pl,door,/pl/lakierowanie-drzwi-torrevieja,P2,naprawa drzwi samochodowych Torrevieja,seed,15,2,3,8,3,3,3,verify-intent
+pl,frame,/pl/prostowanie-karoserii-torrevieja,P3,Naprawa i prostowanie nadwozia na ramie naprawczej w Torrevieja,existing-H1,22,6,2,8,1,0,0,verify-intent
+pl,fullPaint,/pl/lakierowanie-calego-samochodu-torrevieja,P1,koszt lakierowania całego auta Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+pl,headlights,/pl/renowacja-reflektorow-torrevieja,P2,Renowacja reflektorów w Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+pl,insurance,/pl/naprawa-po-wypadku-ubezpieczenie-torrevieja,P3,Naprawa samochodu po wypadku i szkodzie ubezpieczeniowej w Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+pl,metal,/pl/spawanie-karoserii-naprawa-korozji-torrevieja,P3,Spawanie karoserii i naprawa korozji w Torrevieja,existing-H1,21,7,0,8,0,0,0,check-case
+pl,paint,/pl/lakierowanie-samochodu-torrevieja,P1,lakierowanie samochodu Torrevieja,seed,33,15,4,8,3,0,0,review-overlap
+pl,polish,/pl/polerowanie-lakieru-torrevieja,P2,Polerowanie i korekta lakieru w Torrevieja,existing-H1,15,5,0,8,0,0,0,check-case
+pl,quarter,/pl/naprawa-tylnego-blotnika-torrevieja,P2,Naprawa tylnego błotnika i poszycia bocznego w Torrevieja,existing-H1,16,4,2,8,2,1,1,verify-intent
+pl,roof,/pl/naprawa-lakierowanie-dachu-torrevieja,P2,Naprawa i lakierowanie dachu samochodu w Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+pl,scratches,/pl/usuwanie-rys-lakieru-torrevieja,P1,Naprawa rys na lakierze w Torrevieja,existing-H1,12,2,0,8,0,0,0,check-case
+pl,sills,/pl/naprawa-progow-nadkoli-torrevieja,P3,Naprawa progów i nadkoli w Torrevieja,existing-H1,17,5,1,8,1,0,0,verify-intent
+pl,tailgate,/pl/naprawa-lakierowanie-klapy-bagaznika-torrevieja,P2,Naprawa i lakierowanie klapy bagażnika w Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+pl,underbody,/pl/zabezpieczenie-antykorozyjne-podwozia-torrevieja,P3,Zabezpieczenie antykorozyjne podwozia w Torrevieja,existing-H1,17,3,1,8,1,1,1,verify-intent
+pl,wheels,/pl/renowacja-malowanie-proszkowe-felg-torrevieja,P1,Renowacja i malowanie proszkowe felg w Torrevieja,existing-H1,10,0,0,8,0,0,0,check-case
+pl,wing,/pl/lakierowanie-blotnika-torrevieja,P2,Naprawa i lakierowanie błotnika w Torrevieja,existing-H1,14,2,2,8,2,2,2,verify-intent
+pt,body,/pt/reparacao-carrocaria-torrevieja,P1,reparação de carroçaria Torrevieja,seed,32,13,5,8,5,1,1,review-overlap
+pt,bodyPaint,/pt/oficina-chapa-pintura-torrevieja,P1,oficina de chapa e pintura Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+pt,bonnet,/pt/pintura-capot-torrevieja,P2,Pintura de capot em Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+pt,bumper,/pt/reparacao-pintura-para-choques-torrevieja,P1,reparação de para-choques Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+pt,door,/pt/pintura-porta-automovel-torrevieja,P2,reparação de porta de automóvel Torrevieja,seed,16,3,3,8,3,3,3,verify-intent
+pt,frame,/pt/alinhamento-carrocaria-torrevieja,P3,Alinhamento e desempeno de carroçaria em bancada em Torrevieja,existing-H1,22,6,2,8,1,0,0,verify-intent
+pt,fullPaint,/pt/pintura-completa-automovel-torrevieja,P1,preço pintura completa automóvel Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+pt,headlights,/pt/restauro-farois-torrevieja,P2,Restauro e polimento de faróis em Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+pt,insurance,/pt/reparacao-acidente-seguro-torrevieja,P3,Reparação automóvel após acidente e sinistro em Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+pt,metal,/pt/soldadura-carrocaria-ferrugem-torrevieja,P3,Soldadura de carroçaria e reparação de ferrugem em Torrevieja,existing-H1,21,7,0,8,0,0,0,check-case
+pt,paint,/pt/pintura-automovel-torrevieja,P1,pintura automóvel Torrevieja,seed,31,13,4,8,3,0,0,review-overlap
+pt,polish,/pt/polimento-automovel-torrevieja,P2,Polimento automóvel e correção da pintura em Torrevieja,existing-H1,15,5,0,8,0,0,0,check-case
+pt,quarter,/pt/reparacao-guarda-lamas-traseiro-torrevieja,P2,Reparação de guarda-lamas traseiro e painel lateral em Torrevieja,existing-H1,16,4,2,8,2,1,1,verify-intent
+pt,roof,/pt/reparacao-pintura-tejadilho-torrevieja,P2,Reparação e pintura do tejadilho em Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+pt,scratches,/pt/reparacao-riscos-automovel-torrevieja,P1,Reparação de riscos no automóvel em Torrevieja,existing-H1,13,3,0,8,0,0,0,check-case
+pt,sills,/pt/reparacao-embaladeiras-cavas-roda-torrevieja,P3,Reparação de embaladeiras e cavas das rodas em Torrevieja,existing-H1,17,5,1,8,1,0,0,verify-intent
+pt,tailgate,/pt/reparacao-pintura-tampa-mala-torrevieja,P2,Reparação e pintura de tampa da mala e portão traseiro em Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+pt,underbody,/pt/protecao-anticorrosiva-fundo-torrevieja,P3,Proteção do fundo e tratamento anticorrosivo em Torrevieja,existing-H1,17,3,1,8,1,1,1,verify-intent
+pt,wheels,/pt/reparacao-pintura-po-jantes-torrevieja,P1,Reparação e recuperação de jantes em Torrevieja,existing-H1,10,0,0,8,0,0,0,check-case
+pt,wing,/pt/pintura-guarda-lamas-torrevieja,P2,Reparação e pintura de guarda-lamas em Torrevieja,existing-H1,14,2,2,8,2,2,2,verify-intent
+ru,body,/ru/kuzovnoy-remont-torrevieja,P1,кузовной ремонт Торревьеха,seed,32,13,5,8,7,1,1,review-overlap
+ru,bodyPaint,/ru/kuzovnoy-remont-i-pokraska-torrevieja,P1,мастерская кузовного ремонта и покраски Торревьеха,seed,11,1,0,8,0,0,0,review-overlap
+ru,bonnet,/ru/pokraska-kapota-torrevieja,P2,Покраска капота в Торревьехе,existing-H1,13,2,1,8,1,0,0,verify-intent
+ru,bumper,/ru/pokraska-bampera-torrevieja,P1,ремонт бампера Торревьеха,seed,21,8,1,8,1,1,1,verify-intent
+ru,door,/ru/pokraska-dveri-torrevieja,P2,ремонт двери автомобиля Торревьеха,seed,15,2,3,8,3,3,3,verify-intent
+ru,frame,/ru/stapelnyy-remont-torrevieja,P3,Стапельные работы и восстановление геометрии кузова в Торревьехе,existing-H1,22,6,2,8,1,0,0,verify-intent
+ru,fullPaint,/ru/polnaya-pokraska-avto-torrevieja,P1,полная покраска авто цена Торревьеха,seed,19,4,1,8,1,1,1,review-overlap
+ru,headlights,/ru/polirovka-far-torrevieja,P2,Полировка и восстановление прозрачности фар в Торревьехе,existing-H1,11,1,0,8,0,0,0,check-case
+ru,insurance,/ru/remont-po-strahovke-torrevieja,P3,Ремонт автомобиля по страховке в Торревьехе,existing-H1,13,2,0,8,0,0,0,check-case
+ru,metal,/ru/kuzovnaya-svarka-remont-rzhavchiny-torrevieja,P3,Кузовная сварка и ремонт коррозии в Торревьехе,existing-H1,21,7,0,8,0,0,0,check-case
+ru,paint,/ru/avtopokraska-torrevieja,P1,покраска авто Торревьеха,seed,36,14,7,8,3,0,0,review-overlap
+ru,polish,/ru/polirovka-kuzova-torrevieja,P2,Полировка кузова и коррекция ЛКП в Торревьехе,existing-H1,15,5,0,8,0,0,0,check-case
+ru,quarter,/ru/remont-zadnego-kryla-chetverti-torrevieja,P2,Ремонт заднего крыла и четверти кузова в Торревьехе,existing-H1,16,4,2,8,2,1,1,verify-intent
+ru,roof,/ru/remont-pokraska-kryshi-torrevieja,P2,Ремонт и покраска крыши автомобиля в Торревьехе,existing-H1,13,2,1,8,1,0,0,verify-intent
+ru,scratches,/ru/remont-tsarapin-torrevieja,P1,Ремонт царапин на автомобиле в Торревьехе,existing-H1,12,2,0,8,0,0,0,check-case
+ru,sills,/ru/remont-porogov-arok-torrevieja,P3,Ремонт порогов и колёсных арок в Торревьехе,existing-H1,17,5,1,8,1,0,0,verify-intent
+ru,tailgate,/ru/remont-pokraska-bagazhnika-pyatoy-dveri-torrevieja,P2,Ремонт и покраска багажника и пятой двери в Торревьехе,existing-H1,11,1,0,8,0,0,0,check-case
+ru,underbody,/ru/antikorrozionnaya-obrabotka-dnishcha-torrevieja,P3,Антикоррозийная обработка днища в Торревьехе,existing-H1,17,3,1,8,1,1,1,verify-intent
+ru,wheels,/ru/restavraciya-pokraska-diskov-torrevieja,P1,Реставрация и порошковая покраска дисков в Торревьехе,existing-H1,11,0,0,8,0,0,0,check-case
+ru,wing,/ru/pokraska-kryla-torrevieja,P2,Ремонт и покраска крыла в Торревьехе,existing-H1,14,2,2,8,2,2,2,verify-intent
+sk,body,/sk/oprava-karoserie-torrevieja,P1,oprava karosérie Torrevieja,seed,32,13,5,8,5,1,1,review-overlap
+sk,bodyPaint,/sk/klampiarska-lakovacia-dielna-torrevieja,P1,klampiarska a lakovacia dielňa Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+sk,bonnet,/sk/lakovanie-kapoty-torrevieja,P2,Lakovanie kapoty v Torrevieji,existing-H1,13,2,1,8,1,0,0,verify-intent
+sk,bumper,/sk/oprava-lakovanie-naraznika-torrevieja,P1,oprava nárazníka Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+sk,door,/sk/lakovanie-dveri-torrevieja,P2,oprava dverí auta Torrevieja,seed,16,3,3,8,3,3,3,verify-intent
+sk,frame,/sk/rovnanie-karoserie-torrevieja,P3,Rovnanie a obnova geometrie karosérie v Torrevieji,existing-H1,22,6,2,8,1,0,0,verify-intent
+sk,fullPaint,/sk/celolak-auta-torrevieja,P1,cena celolakovania auta Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+sk,headlights,/sk/renovacia-svetlometov-torrevieja,P2,Renovácia a leštenie svetlometov v Torrevieji,existing-H1,11,1,0,8,0,0,0,check-case
+sk,insurance,/sk/oprava-po-nehode-poistovna-torrevieja,P3,Oprava auta po nehode a poistnej udalosti v Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+sk,metal,/sk/zvaranie-karoserie-korozia-torrevieja,P3,Zváranie karosérie a oprava korózie v Torrevieji,existing-H1,21,7,0,8,0,0,0,check-case
+sk,paint,/sk/lakovanie-auta-torrevieja,P1,lakovanie auta Torrevieja,seed,31,13,4,8,3,0,0,review-overlap
+sk,polish,/sk/lestenie-karoserie-torrevieja,P2,Leštenie karosérie a korekcia laku v Torrevieji,existing-H1,15,5,0,8,0,0,0,check-case
+sk,quarter,/sk/oprava-zadneho-blatnika-torrevieja,P2,Oprava zadného blatníka a bočnice v Torrevieji,existing-H1,16,4,2,8,2,1,1,verify-intent
+sk,roof,/sk/oprava-lakovanie-strechy-torrevieja,P2,Oprava a lakovanie strechy auta v Torrevieji,existing-H1,13,2,1,8,1,0,0,verify-intent
+sk,scratches,/sk/oprava-skrabancov-laku-torrevieja,P1,Oprava škrabancov na laku v Torrevieji,existing-H1,13,3,0,8,0,0,0,check-case
+sk,sills,/sk/oprava-prahov-lemov-torrevieja,P3,Oprava prahov a lemov blatníkov v Torrevieji,existing-H1,17,5,1,8,1,0,0,verify-intent
+sk,tailgate,/sk/oprava-lakovanie-veka-kufra-torrevieja,P2,Oprava a lakovanie veka kufra a piatych dverí v Torrevieji,existing-H1,11,1,0,8,0,0,0,check-case
+sk,underbody,/sk/antikorozna-ochrana-podvozka-torrevieja,P3,Antikorózna ochrana podvozka v Torrevieji,existing-H1,17,3,1,8,1,1,1,verify-intent
+sk,wheels,/sk/oprava-renovacia-diskov-torrevieja,P1,Oprava a renovácia diskov v Torrevieji,existing-H1,10,0,0,8,0,0,0,check-case
+sk,wing,/sk/lakovanie-blatnika-torrevieja,P2,Oprava a lakovanie blatníka v Torrevieji,existing-H1,14,2,2,8,2,2,2,verify-intent
+sv,body,/sv/karosserireparation-torrevieja,P1,karosserireparation Torrevieja,seed,32,13,5,8,5,1,1,review-overlap
+sv,bodyPaint,/sv/karosseri-och-lackverkstad-torrevieja,P1,karosseri- och lackverkstad Torrevieja,seed,11,1,0,8,0,0,0,review-overlap
+sv,bonnet,/sv/lackering-motorhuv-torrevieja,P2,Lackering av motorhuv i Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+sv,bumper,/sv/stotfangare-reparation-lackering-torrevieja,P1,reparation av stötfångare Torrevieja,seed,17,5,1,8,1,1,1,verify-intent
+sv,door,/sv/lackering-bildorr-torrevieja,P2,reparation av bildörr Torrevieja,seed,16,3,3,8,3,3,3,verify-intent
+sv,frame,/sv/karosseririktning-torrevieja,P3,Karosseririktning på riktbänk i Torrevieja,existing-H1,22,6,2,8,1,0,0,verify-intent
+sv,fullPaint,/sv/hellackering-bil-torrevieja,P1,hellackering bil pris Torrevieja,seed,19,4,1,8,1,1,1,review-overlap
+sv,headlights,/sv/polering-stralkastare-torrevieja,P2,Polering och återställning av strålkastare i Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+sv,insurance,/sv/krockskada-forsakringsreparation-torrevieja,P3,Bilreparation efter krock och försäkringsskada i Torrevieja,existing-H1,13,2,0,8,0,0,0,check-case
+sv,metal,/sv/karosserisvetsning-rostlagning-torrevieja,P3,Karosserisvetsning och rostlagning i Torrevieja,existing-H1,21,7,0,8,0,0,0,check-case
+sv,paint,/sv/billackering-torrevieja,P1,billackering Torrevieja,seed,31,13,4,8,3,0,0,review-overlap
+sv,polish,/sv/bilpolering-torrevieja,P2,Bilpolering och lackkorrigering i Torrevieja,existing-H1,15,5,0,8,0,0,0,check-case
+sv,quarter,/sv/reparation-bakskarm-torrevieja,P2,Reparation av bakskärm och bakre sidoplåt i Torrevieja,existing-H1,16,4,2,8,2,1,1,verify-intent
+sv,roof,/sv/reparation-lackering-biltak-torrevieja,P2,Reparation och lackering av biltak i Torrevieja,existing-H1,13,2,1,8,1,0,0,verify-intent
+sv,scratches,/sv/reparation-lackrepor-torrevieja,P1,Reparation av lackrepor i Torrevieja,existing-H1,13,3,0,8,0,0,0,check-case
+sv,sills,/sv/reparation-trosklar-hjulhuskanter-torrevieja,P3,Reparation av trösklar och hjulhuskanter i Torrevieja,existing-H1,17,5,1,8,1,0,0,verify-intent
+sv,tailgate,/sv/reparation-lackering-baklucka-torrevieja,P2,Reparation och lackering av baklucka i Torrevieja,existing-H1,11,1,0,8,0,0,0,check-case
+sv,underbody,/sv/underredsbehandling-rostskydd-torrevieja,P3,Underredsbehandling och rostskydd i Torrevieja,existing-H1,17,3,1,8,1,1,1,verify-intent
+sv,wheels,/sv/falgreparation-pulverlackering-torrevieja,P1,Reparation och renovering av fälgar i Torrevieja,existing-H1,10,0,0,8,0,0,0,check-case
+sv,wing,/sv/lackering-skarm-torrevieja,P2,Reparation och lackering av skärm i Torrevieja,existing-H1,14,2,2,8,2,2,2,verify-intent
+uk,body,/uk/kuzovnyi-remont-torrevieja,P1,кузовний ремонт Торрев’єха,seed,32,13,5,8,7,1,1,review-overlap
+uk,bodyPaint,/uk/kuzovnyi-remont-i-farbuvannya-torrevieja,P1,майстерня кузовного ремонту та фарбування Торрев’єха,seed,11,1,0,8,0,0,0,review-overlap
+uk,bonnet,/uk/farbuvannya-kapota-torrevieja,P2,Фарбування капота у Торрев’єсі,existing-H1,13,2,1,8,1,0,0,verify-intent
+uk,bumper,/uk/farbuvannya-bampera-torrevieja,P1,ремонт бампера Торрев’єха,seed,20,7,1,8,1,1,1,verify-intent
+uk,door,/uk/farbuvannya-dverei-torrevieja,P2,ремонт дверей авто Торрев’єха,seed,15,2,3,8,3,3,3,verify-intent
+uk,frame,/uk/stapelni-roboty-torrevieja,P3,Стапельні роботи та відновлення геометрії кузова у Торрев’єсі,existing-H1,22,6,2,8,1,0,0,verify-intent
+uk,fullPaint,/uk/povne-farbuvannya-avto-torrevieja,P1,вартість повного фарбування авто Торрев’єха,seed,19,4,1,8,1,1,1,review-overlap
+uk,headlights,/uk/poliruvannya-far-torrevieja,P2,Полірування та відновлення прозорості фар у Торрев’єсі,existing-H1,11,1,0,8,0,0,0,check-case
+uk,insurance,/uk/remont-po-strahovci-torrevieja,P3,Ремонт автомобіля після ДТП та страхового випадку в Торрев'єсі,existing-H1,13,2,0,8,0,0,0,check-case
+uk,metal,/uk/kuzovna-zvarka-remont-irzhi-torrevieja,P3,Кузовне зварювання та ремонт корозії у Торрев’єсі,existing-H1,21,7,0,8,0,0,0,check-case
+uk,paint,/uk/farbuvannya-avto-torrevieja,P1,фарбування авто Торрев’єха,seed,36,15,7,8,3,0,0,review-overlap
+uk,polish,/uk/poliruvannya-kuzova-torrevieja,P2,Полірування кузова та корекція ЛФП у Торрев’єсі,existing-H1,15,5,0,8,0,0,0,check-case
+uk,quarter,/uk/remont-zadnoho-kryla-chverti-torrevieja,P2,Ремонт заднього крила та чверті кузова у Торрев’єсі,existing-H1,16,4,2,8,2,1,1,verify-intent
+uk,roof,/uk/remont-farbuvannya-dakhu-torrevieja,P2,Ремонт і фарбування даху автомобіля у Торрев’єсі,existing-H1,13,2,1,8,1,0,0,verify-intent
+uk,scratches,/uk/remont-podryapyn-torrevieja,P1,Ремонт подряпин на автомобілі у Торрев’єсі,existing-H1,12,2,0,8,0,0,0,check-case
+uk,sills,/uk/remont-porohiv-arok-torrevieja,P3,Ремонт порогів і колісних арок у Торрев’єсі,existing-H1,17,5,1,8,1,0,0,verify-intent
+uk,tailgate,/uk/remont-farbuvannya-bahazhnyka-torrevieja,P2,Ремонт і фарбування кришки багажника та п’ятих дверей у Торрев’єсі,existing-H1,11,1,0,8,0,0,0,check-case
+uk,underbody,/uk/antykoroziyna-obrobka-dnyshcha-torrevieja,P3,Антикорозійна обробка днища у Торрев’єсі,existing-H1,17,3,1,8,1,1,1,verify-intent
+uk,wheels,/uk/restavraciya-farbuvannya-dyskiv-torrevieja,P1,Реставрація та порошкове фарбування дисків у Торрев'єсі,existing-H1,10,0,0,8,0,0,0,check-case
+uk,wing,/uk/farbuvannya-kryla-torrevieja,P2,Ремонт і фарбування крила у Торрев’єсі,existing-H1,14,2,2,8,2,2,2,verify-intent

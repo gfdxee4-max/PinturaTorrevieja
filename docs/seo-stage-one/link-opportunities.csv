@@ -1,0 +1,39 @@
+locale,topic,source,target,direction,basis
+bg,wheels,/bg/tsyalostno-boyadisvane-avtomobil-torrevieja,/bg/remont-prahovo-boyadisvane-dzhanti-torrevieja,service-to-service,separate rim refinishing during repaint
+bg,wheels,/bg/remont-draskotini-torrevieja,/bg/remont-prahovo-boyadisvane-dzhanti-torrevieja,service-to-service,distinguish rim damage from panel scratches
+cs,wheels,/cs/celolak-auta-torrevieja,/cs/opravy-renovace-disku-torrevieja,service-to-service,separate rim refinishing during repaint
+cs,wheels,/cs/oprava-skrabancu-laku-torrevieja,/cs/opravy-renovace-disku-torrevieja,service-to-service,distinguish rim damage from panel scratches
+da,wheels,/da/hellakering-bil-torrevieja,/da/faelgreparation-pulverlakering-torrevieja,service-to-service,separate rim refinishing during repaint
+da,wheels,/da/reparation-lakridser-torrevieja,/da/faelgreparation-pulverlakering-torrevieja,service-to-service,distinguish rim damage from panel scratches
+de,wheels,/de/komplettlackierung-auto-torrevieja,/de/felgenaufbereitung-pulverbeschichtung-torrevieja,service-to-service,separate rim refinishing during repaint
+de,wheels,/de/autokratzer-reparatur-torrevieja,/de/felgenaufbereitung-pulverbeschichtung-torrevieja,service-to-service,distinguish rim damage from panel scratches
+el,wheels,/el/oliki-vafi-aftokinitou-torrevieja,/el/episkevi-vafi-zanton-torrevieja,service-to-service,separate rim refinishing during repaint
+el,wheels,/el/episkevi-gratzounion-torrevieja,/el/episkevi-vafi-zanton-torrevieja,service-to-service,distinguish rim damage from panel scratches
+en,wheels,/en/full-car-respray-torrevieja,/en/alloy-wheel-refurbishment-torrevieja,service-to-service,separate rim refinishing during repaint
+en,wheels,/en/car-scratch-repair-torrevieja,/en/alloy-wheel-refurbishment-torrevieja,service-to-service,distinguish rim damage from panel scratches
+es,wheels,/servicios/pintar-coche-completo,/servicios/restauracion-pintura-llantas,service-to-service,separate rim refinishing during repaint
+es,wheels,/servicios/reparacion-aranazos-coche,/servicios/restauracion-pintura-llantas,service-to-service,distinguish rim damage from panel scratches
+fi,wheels,/fi/auton-ylimaalaus-torrevieja,/fi/vanteiden-kunnostus-jauhemaalaus-torrevieja,service-to-service,separate rim refinishing during repaint
+fi,wheels,/fi/auton-naarmujen-korjaus-torrevieja,/fi/vanteiden-kunnostus-jauhemaalaus-torrevieja,service-to-service,distinguish rim damage from panel scratches
+fr,wheels,/fr/peinture-complete-voiture-torrevieja,/fr/renovation-thermolaquage-jantes-torrevieja,service-to-service,separate rim refinishing during repaint
+fr,wheels,/fr/reparation-rayures-voiture-torrevieja,/fr/renovation-thermolaquage-jantes-torrevieja,service-to-service,distinguish rim damage from panel scratches
+hu,wheels,/hu/teljes-autofenyezes-torrevieja,/hu/felni-felujitas-porszoras-torrevieja,service-to-service,separate rim refinishing during repaint
+hu,wheels,/hu/fenyezes-karcolas-javitas-torrevieja,/hu/felni-felujitas-porszoras-torrevieja,service-to-service,distinguish rim damage from panel scratches
+it,wheels,/it/verniciatura-completa-auto-torrevieja,/it/riparazione-verniciatura-cerchi-torrevieja,service-to-service,separate rim refinishing during repaint
+it,wheels,/it/riparazione-graffi-auto-torrevieja,/it/riparazione-verniciatura-cerchi-torrevieja,service-to-service,distinguish rim damage from panel scratches
+nb,wheels,/nb/hellakkering-bil-torrevieja,/nb/felgreparasjon-pulverlakkering-torrevieja,service-to-service,separate rim refinishing during repaint
+nb,wheels,/nb/reparasjon-lakkriper-torrevieja,/nb/felgreparasjon-pulverlakkering-torrevieja,service-to-service,distinguish rim damage from panel scratches
+nl,wheels,/nl/auto-volledig-overspuiten-torrevieja,/nl/velgen-herstellen-poedercoaten-torrevieja,service-to-service,separate rim refinishing during repaint
+nl,wheels,/nl/autokrassen-herstellen-torrevieja,/nl/velgen-herstellen-poedercoaten-torrevieja,service-to-service,distinguish rim damage from panel scratches
+pl,wheels,/pl/lakierowanie-calego-samochodu-torrevieja,/pl/renowacja-malowanie-proszkowe-felg-torrevieja,service-to-service,separate rim refinishing during repaint
+pl,wheels,/pl/usuwanie-rys-lakieru-torrevieja,/pl/renowacja-malowanie-proszkowe-felg-torrevieja,service-to-service,distinguish rim damage from panel scratches
+pt,wheels,/pt/pintura-completa-automovel-torrevieja,/pt/reparacao-pintura-po-jantes-torrevieja,service-to-service,separate rim refinishing during repaint
+pt,wheels,/pt/reparacao-riscos-automovel-torrevieja,/pt/reparacao-pintura-po-jantes-torrevieja,service-to-service,distinguish rim damage from panel scratches
+ru,wheels,/ru/polnaya-pokraska-avto-torrevieja,/ru/restavraciya-pokraska-diskov-torrevieja,service-to-service,separate rim refinishing during repaint
+ru,wheels,/ru/remont-tsarapin-torrevieja,/ru/restavraciya-pokraska-diskov-torrevieja,service-to-service,distinguish rim damage from panel scratches
+sk,wheels,/sk/celolak-auta-torrevieja,/sk/oprava-renovacia-diskov-torrevieja,service-to-service,separate rim refinishing during repaint
+sk,wheels,/sk/oprava-skrabancov-laku-torrevieja,/sk/oprava-renovacia-diskov-torrevieja,service-to-service,distinguish rim damage from panel scratches
+sv,wheels,/sv/hellackering-bil-torrevieja,/sv/falgreparation-pulverlackering-torrevieja,service-to-service,separate rim refinishing during repaint
+sv,wheels,/sv/reparation-lackrepor-torrevieja,/sv/falgreparation-pulverlackering-torrevieja,service-to-service,distinguish rim damage from panel scratches
+uk,wheels,/uk/povne-farbuvannya-avto-torrevieja,/uk/restavraciya-farbuvannya-dyskiv-torrevieja,service-to-service,separate rim refinishing during repaint
+uk,wheels,/uk/remont-podryapyn-torrevieja,/uk/restavraciya-farbuvannya-dyskiv-torrevieja,service-to-service,distinguish rim damage from panel scratches
