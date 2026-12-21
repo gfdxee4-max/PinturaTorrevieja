@@ -26,18 +26,32 @@ async function main() {
       const alternates = Object.fromEntries(headLinks.filter(tag => attr(tag, "rel") === "alternate" && attr(tag, "hreflang")).map(tag => [attr(tag, "hreflang"), attr(tag, "href")]));
       const main = html.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1] || "";
       if (result.status !== 200 || canonical.length !== 1 || canonical[0] !== url || lang !== expected || (main.match(/<h1\b/g) || []).length !== 1 || /noindex/i.test(result.headers.get("x-robots-tag") || "") || /<meta name="robots" content="[^"]*noindex/i.test(html)) errors.push(`HTTP/canonical/SSR/language: ${path}`);
+      if (Object.keys(alternates).length !== languages.length + 1 ||
+          !languages.every(key => alternates[key]?.startsWith(site + "/")) ||
+          alternates[lang] !== url) errors.push(`Incomplete hreflang: ${path}`);
       const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)];
       if (!schemas.length) errors.push(`Missing JSON-LD: ${path}`);
       for (const match of schemas) JSON.parse(match[1]);
+      let whatsapp = 0, phone = 0;
       const anchors = [], languageLinks = [];
       for (const [, tag, content] of html.matchAll(/(<a\b[^>]*>)(.*?)<\/a>/gs)) {
         const href = decode(attr(tag, "href") || "");
+        if (href.startsWith("https://wa.me/")) {
+          const chat = new URL(href);
+          if (chat.pathname !== "/34610960974" || !chat.searchParams.get("text")?.trim()) errors.push(`Invalid WhatsApp: ${path}`);
+          whatsapp++;
+        }
+        if (href.startsWith("tel:")) {
+          if (href.replace(/\s/g, "") !== "tel:+34610960974") errors.push(`Invalid phone: ${path}`);
+          phone++;
+        }
         if (!href.startsWith("/") || href.startsWith("//")) continue;
         const target = pathOf(href);
         externalTargets.add(target);
         if (attr(tag, "data-language-option")) languageLinks.push([attr(tag, "hreflang"), target]);
         else anchors.push({ target, label: clean(content), href });
       }
+      if (!whatsapp || (!phone && /data-lead-type="(?:contact|service|city)"/.test(html))) errors.push(`Missing contact action: ${path}`);
       rows[path] = { lang, status: result.status, alternates, anchors, languageLinks, incoming: 0, depth: null };
       if (path === "/servicios" || path === `/${expected}/servicios`) rows[path].catalogCards = catalogCards(main);
     }

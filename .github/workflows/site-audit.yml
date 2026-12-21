@@ -37,7 +37,7 @@ jobs:
       - run: pnpm run lint
       - run: pnpm run build
       - run: node --test scripts/audit-catalog-links.test.cjs
-      - run: npm install --prefix "$RUNNER_TEMP/site-audit" playwright@1.62.1
+      - run: npm install --prefix "$RUNNER_TEMP/site-audit" playwright@1.62.1 axe-core@4.14.1
       - run: '"$RUNNER_TEMP/site-audit/node_modules/.bin/playwright" install --with-deps chromium'
       - name: Audit localized topics in production HTML
         run: PLAYWRIGHT_MODULE="$RUNNER_TEMP/site-audit/node_modules/playwright" node scripts/audit-service-topics.cjs
@@ -51,3 +51,4 @@ jobs:
           done
           node scripts/audit-internal-links.cjs
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/site-audit/node_modules/playwright" node scripts/audit-responsive.cjs
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/site-audit/node_modules/playwright" AXE_PATH="$RUNNER_TEMP/site-audit/node_modules/axe-core/axe.min.js" node scripts/audit-browser.cjs
