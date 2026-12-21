@@ -49,6 +49,11 @@ jobs:
             curl --fail --silent -o /dev/null http://localhost:3000/sitemap.xml && break
             sleep 1
           done
+          # Surface the failing phase even when the runner log archive is unavailable.
+          phase="internal links"
+          trap 'echo "::error::Failed local audit phase: $phase"' ERR
           node scripts/audit-internal-links.cjs
+          phase="responsive layouts"
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/site-audit/node_modules/playwright" node scripts/audit-responsive.cjs
+          phase="browser samples"
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/site-audit/node_modules/playwright" AXE_PATH="$RUNNER_TEMP/site-audit/node_modules/axe-core/axe.min.js" node scripts/audit-browser.cjs
