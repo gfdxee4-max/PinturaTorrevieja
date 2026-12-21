@@ -21,6 +21,7 @@ const projectServices: Record<string, readonly Key[]> = {
   "reparacion-pintura-puerta-nissan-torrevieja": ["door", "body"],
   "reparacion-pintura-aleta-delantera-bmw-torrevieja": ["wing", "body"],
   "restauracion-llantas-bmw-torrevieja": ["wheels"],
+  "reparacion-pintura-paragolpes-trasero-bmw-x5-torrevieja": ["bumper"],
 };
 const related: Partial<Record<Key, readonly Key[]>> = {
   body: ["paint", "frame", "insurance"], paint: ["body", "fullPaint"],

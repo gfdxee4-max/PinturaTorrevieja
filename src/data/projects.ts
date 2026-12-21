@@ -8,6 +8,7 @@ import { underbodyProject } from "@/data/underbody-project";
 import { nissanDoorProject } from "@/data/nissan-door-project";
 import { bmwWingProject } from "@/data/bmw-wing-project";
 import { bmwWheelsProject } from "@/data/bmw-wheels-project";
+import { bmwX5BumperProject } from "@/data/bmw-x5-bumper-project";
 import { assertProjectTranslations } from "@/data/project-translation-validation";
 
 type LocalizedText = Record<Locale, string>;
@@ -733,6 +734,7 @@ export const projects: readonly Project[] = [
   nissanDoorProject,
   bmwWingProject,
   bmwWheelsProject,
+  bmwX5BumperProject,
 ];
 
 assertProjectTranslations(projects);
