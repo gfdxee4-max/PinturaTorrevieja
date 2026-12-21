@@ -200,3 +200,43 @@ header.sticky .brand-logo {
     margin-top: 1rem;
   }
 }
+
+/* Keep long compound words intact without changing localized hero copy. */
+.hero-content:is(:lang(da), :lang(nb)) h1 {
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 39.999rem) {
+  .hero-content:is(:lang(da), :lang(nb)) h1 {
+    font-size: 1.375rem;
+  }
+
+  @media (min-width: 22.5rem) {
+    .hero-content:is(:lang(da), :lang(nb)) h1 { font-size: 1.5625rem; }
+  }
+
+  @media (min-width: 24rem) {
+    .hero-content:is(:lang(da), :lang(nb)) h1 { font-size: 1.6875rem; }
+  }
+
+  @media (min-width: 25.875rem) {
+    .hero-content:is(:lang(da), :lang(nb)) h1 { font-size: 1.8125rem; }
+  }
+
+  @media (min-width: 27rem) {
+    .hero-content:is(:lang(da), :lang(nb)) h1 { font-size: 1.9rem; }
+  }
+}
+
+@media (max-width: 21.999rem) {
+  .hero-content:is(:lang(nl), :lang(hu)) h1 {
+    font-size: 1.5rem;
+    letter-spacing: -0.025em;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero-content:is(:lang(da), :lang(nb)) h1 {
+    width: 106%;
+  }
+}
