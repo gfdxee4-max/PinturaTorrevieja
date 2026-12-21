@@ -26,9 +26,9 @@ async function main() {
         images: doc.getElementsByTagNameNS("http://www.google.com/schemas/sitemap-image/1.1", "loc").length,
       };
     }, xml);
-    assert.equal(routes.length, 893); // 874 existing URLs + 19 localized BMW wheel project URLs.
+    assert.equal(routes.length, 912); // 893 existing URLs + 19 localized BMW X5 bumper project URLs.
     assert.equal(new Set(routes).size, routes.length);
-    assert.equal(images, 817); // 703 existing image locations + 6 original photos × 19 locales.
+    assert.equal(images, 893); // 817 existing image locations + 4 BMW X5 photos × 19 locales.
 
     const rows = [];
     for (let i = 0; i < routes.length; i += 24) {
@@ -58,7 +58,7 @@ async function main() {
       }), batch));
     }
 
-    assert.equal(rows.length, 893);
+    assert.equal(rows.length, 912);
     assert.equal(rows.reduce((n, row) => n + row.video, 0), 38);
     const services = rows.filter(row => row.key);
     assert.equal(services.length, 380);
@@ -77,6 +77,19 @@ async function main() {
       assert(service, project.route + ": corresponding wheel service");
       assert(service.links.some(([href]) => href === project.route), service.route + ": link to BMW case");
       assert(project.links.some(([href]) => href === service.route), project.route + ": link back to wheel service");
+    }
+    const bumperProjectSlug = "reparacion-pintura-paragolpes-trasero-bmw-x5-torrevieja";
+    const bumperProjects = rows.filter(row => row.route.endsWith("/" + bumperProjectSlug));
+    assert.equal(bumperProjects.length, 19);
+    for (const project of bumperProjects) {
+      assert.match(project.headings[0], /BMW X5/, project.route);
+      const projectImages = project.images.filter(([src]) => src && decodeURIComponent(src).includes("/images/projects/bmw-x5-rear-bumper/"));
+      assert.equal(new Set(projectImages.map(([src]) => src)).size, 4, project.route + ": project photographs");
+      assert(projectImages.every(([, alt]) => alt?.trim()), project.route + ": localized project image captions");
+      const service = services.find(row => row.key === "bumper" && row.locale === project.locale);
+      assert(service, project.route + ": corresponding bumper service");
+      assert(service.links.some(([href]) => href === project.route), service.route + ": link to BMW X5 case");
+      assert(project.links.some(([href]) => href === service.route), project.route + ": link back to bumper service");
     }
     const byLocale = {};
     for (const { route, key, locale, sectionLabels, cta, messages, headings, images } of rows) {

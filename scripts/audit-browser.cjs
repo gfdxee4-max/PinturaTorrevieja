@@ -9,6 +9,8 @@ const samples = [
   ["/contacto", 390],
   ["/trabajos-realizados/restauracion-llantas-bmw-torrevieja", 1440],
   ["/ru/trabajos-realizados/restauracion-llantas-bmw-torrevieja", 390],
+  ["/trabajos-realizados/reparacion-pintura-paragolpes-trasero-bmw-x5-torrevieja", 1440],
+  ["/ru/trabajos-realizados/reparacion-pintura-paragolpes-trasero-bmw-x5-torrevieja", 390],
 ];
 
 async function main() {

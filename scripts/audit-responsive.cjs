@@ -10,6 +10,7 @@ async function main() {
     "/pl/naprawa-blacharska-torrevieja", "/en/ciudades/alicante", "/es/privacy",
     "/trabajos-realizados", "/de/marcas",
     ...all.filter(path => path.endsWith("/restauracion-llantas-bmw-torrevieja")),
+    ...all.filter(path => path.endsWith("/reparacion-pintura-paragolpes-trasero-bmw-x5-torrevieja")),
   ];
   const errors = [];
   let checks = 0;
