@@ -1,0 +1,115 @@
+locale,topic_a,topic_b,url_a,url_b,h1_a,h1_b,same_h1,same_title_prefix,a_links_b,b_links_a
+es,home,bodyPaint,/es,/servicios/chapa-y-pintura,Chapa y pintura en Torrevieja,Chapa y pintura en Torrevieja,1,1,1,1
+es,body,bodyPaint,/servicios/reparacion-carroceria,/servicios/chapa-y-pintura,Reparacion de carroceria,Chapa y pintura en Torrevieja,0,0,1,1
+es,paint,fullPaint,/servicios/pintura-coche,/servicios/pintar-coche-completo,Pintura de coche en Torrevieja,Pintar coche completo,0,0,1,1
+es,scratches,polish,/servicios/reparacion-aranazos-coche,/servicios/pulido-carroceria,Reparacion de aranazos de coche,Pulido de carroceria,0,0,1,1
+es,wing,quarter,/pintura-aleta,/servicios/reparacion-aleta-cuarto-trasero,Pintura de aleta,Reparación de aleta y cuarto trasero en Torrevieja,0,0,1,0
+es,metal,sills,/servicios/soldadura-reparacion-oxido,/servicios/reparacion-estribos-pasos-rueda,Soldadura de carrocería y reparación de óxido en Torrevieja,Reparación de estribos y pasos de rueda en Torrevieja,0,0,1,1
+en,home,bodyPaint,/en,/en/bodywork-and-paint-shop-torrevieja,Car body repair and painting in Torrevieja,Bodywork and paint shop in Torrevieja,0,0,0,1
+en,body,bodyPaint,/en/car-body-repair-torrevieja,/en/bodywork-and-paint-shop-torrevieja,Car Body Repair in Torrevieja,Bodywork and paint shop in Torrevieja,0,0,1,1
+en,paint,fullPaint,/en/car-respray-torrevieja,/en/full-car-respray-torrevieja,Car Respray and Car Painting in Torrevieja,Full car respray in Torrevieja,0,0,1,1
+en,scratches,polish,/en/car-scratch-repair-torrevieja,/en/car-polishing-torrevieja,Car scratch repair in Torrevieja,Car polishing and paint correction in Torrevieja,0,0,1,1
+en,wing,quarter,/en/car-wing-painting-torrevieja,/en/rear-quarter-panel-repair-torrevieja,Car wing repair and painting in Torrevieja,Rear quarter panel repair in Torrevieja,0,0,1,0
+en,metal,sills,/en/body-welding-rust-repair-torrevieja,/en/sill-wheel-arch-repair-torrevieja,Body welding and rust repair in Torrevieja,Sill and wheel arch repair in Torrevieja,0,0,1,1
+ru,home,bodyPaint,/ru,/ru/kuzovnoy-remont-i-pokraska-torrevieja,PaintLab — мастерская ремонта и покраски автомобилей в Торревьехе,Кузовной ремонт и покраска в Торревьехе,0,0,0,1
+ru,body,bodyPaint,/ru/kuzovnoy-remont-torrevieja,/ru/kuzovnoy-remont-i-pokraska-torrevieja,Кузовной ремонт в Торревьехе,Кузовной ремонт и покраска в Торревьехе,0,0,1,1
+ru,paint,fullPaint,/ru/avtopokraska-torrevieja,/ru/polnaya-pokraska-avto-torrevieja,Автопокраска в Торревьехе,Полная покраска автомобиля в Торревьехе,0,0,1,1
+ru,scratches,polish,/ru/remont-tsarapin-torrevieja,/ru/polirovka-kuzova-torrevieja,Ремонт царапин на автомобиле в Торревьехе,Полировка кузова и коррекция ЛКП в Торревьехе,0,0,1,1
+ru,wing,quarter,/ru/pokraska-kryla-torrevieja,/ru/remont-zadnego-kryla-chetverti-torrevieja,Ремонт и покраска крыла в Торревьехе,Ремонт заднего крыла и четверти кузова в Торревьехе,0,0,1,0
+ru,metal,sills,/ru/kuzovnaya-svarka-remont-rzhavchiny-torrevieja,/ru/remont-porogov-arok-torrevieja,Кузовная сварка и ремонт коррозии в Торревьехе,Ремонт порогов и колёсных арок в Торревьехе,0,0,1,1
+uk,home,bodyPaint,/uk,/uk/kuzovnyi-remont-i-farbuvannya-torrevieja,Кузовний ремонт і фарбування авто у Торрев’єсі,Кузовний ремонт і фарбування у Торрев’єсі,0,0,0,1
+uk,body,bodyPaint,/uk/kuzovnyi-remont-torrevieja,/uk/kuzovnyi-remont-i-farbuvannya-torrevieja,Кузовний ремонт у Торрев'єсі,Кузовний ремонт і фарбування у Торрев’єсі,0,0,1,1
+uk,paint,fullPaint,/uk/farbuvannya-avto-torrevieja,/uk/povne-farbuvannya-avto-torrevieja,Фарбування авто в Торрев'єсі,Повне фарбування автомобіля у Торрев’єсі,0,0,1,1
+uk,scratches,polish,/uk/remont-podryapyn-torrevieja,/uk/poliruvannya-kuzova-torrevieja,Ремонт подряпин на автомобілі у Торрев’єсі,Полірування кузова та корекція ЛФП у Торрев’єсі,0,0,1,1
+uk,wing,quarter,/uk/farbuvannya-kryla-torrevieja,/uk/remont-zadnoho-kryla-chverti-torrevieja,Ремонт і фарбування крила у Торрев’єсі,Ремонт заднього крила та чверті кузова у Торрев’єсі,0,0,1,0
+uk,metal,sills,/uk/kuzovna-zvarka-remont-irzhi-torrevieja,/uk/remont-porohiv-arok-torrevieja,Кузовне зварювання та ремонт корозії у Торрев’єсі,Ремонт порогів і колісних арок у Торрев’єсі,0,0,1,1
+de,home,bodyPaint,/de,/de/karosserie-und-lackierwerkstatt-torrevieja,Karosserie und Autolackierung in Torrevieja,Karosserie- und Lackierwerkstatt in Torrevieja,0,0,0,1
+de,body,bodyPaint,/de/karosseriereparatur-torrevieja,/de/karosserie-und-lackierwerkstatt-torrevieja,Karosseriereparatur in Torrevieja,Karosserie- und Lackierwerkstatt in Torrevieja,0,0,1,1
+de,paint,fullPaint,/de/autolackierung-torrevieja,/de/komplettlackierung-auto-torrevieja,Autolackierung und Fahrzeuglackierung in Torrevieja,Komplettlackierung eines Autos in Torrevieja,0,0,1,1
+de,scratches,polish,/de/autokratzer-reparatur-torrevieja,/de/autopolitur-torrevieja,Reparatur von Autokratzern in Torrevieja,Autopolitur und Lackkorrektur in Torrevieja,0,0,1,1
+de,wing,quarter,/de/kotfluegel-lackieren-torrevieja,/de/seitenteil-reparatur-torrevieja,Kotflügel reparieren und lackieren in Torrevieja,Hinteres Seitenteil und Radlauf reparieren in Torrevieja,0,0,1,0
+de,metal,sills,/de/karosserie-schweissen-rostreparatur-torrevieja,/de/schweller-radlauf-reparatur-torrevieja,Karosserieschweißen und Rostreparatur in Torrevieja,Schweller und Radläufe reparieren in Torrevieja,0,0,1,1
+fr,home,bodyPaint,/fr,/fr/atelier-carrosserie-peinture-torrevieja,Carrosserie et peinture automobile à Torrevieja,Atelier de carrosserie et peinture à Torrevieja,0,0,0,1
+fr,body,bodyPaint,/fr/reparation-carrosserie-torrevieja,/fr/atelier-carrosserie-peinture-torrevieja,Réparation de carrosserie à Torrevieja,Atelier de carrosserie et peinture à Torrevieja,0,0,1,1
+fr,paint,fullPaint,/fr/peinture-voiture-torrevieja,/fr/peinture-complete-voiture-torrevieja,Peinture de voiture à Torrevieja,Peinture complète de voiture à Torrevieja,0,0,1,1
+fr,scratches,polish,/fr/reparation-rayures-voiture-torrevieja,/fr/polissage-carrosserie-torrevieja,Réparation des rayures de voiture à Torrevieja,Polissage de carrosserie et correction du vernis à Torrevieja,0,0,1,1
+fr,wing,quarter,/fr/peinture-aile-torrevieja,/fr/reparation-aile-arriere-torrevieja,Réparation et peinture d’aile à Torrevieja,Réparation d’aile arrière et de panneau de custode à Torrevieja,0,0,1,0
+fr,metal,sills,/fr/soudure-carrosserie-corrosion-torrevieja,/fr/reparation-bas-caisse-passages-roue-torrevieja,Soudure de carrosserie et réparation de corrosion à Torrevieja,Réparation de bas de caisse et de passages de roue à Torrevieja,0,0,1,1
+pl,home,bodyPaint,/pl,/pl/warsztat-blacharsko-lakierniczy-torrevieja,Naprawa blacharska i lakierowanie aut w Torrevieja,Warsztat blacharsko-lakierniczy w Torrevieja,0,0,0,1
+pl,body,bodyPaint,/pl/naprawa-blacharska-torrevieja,/pl/warsztat-blacharsko-lakierniczy-torrevieja,Naprawa blacharska samochodów w Torrevieja,Warsztat blacharsko-lakierniczy w Torrevieja,0,0,1,1
+pl,paint,fullPaint,/pl/lakierowanie-samochodu-torrevieja,/pl/lakierowanie-calego-samochodu-torrevieja,Lakierowanie samochodów w Torrevieja,Lakierowanie całego samochodu w Torrevieja,0,0,1,1
+pl,scratches,polish,/pl/usuwanie-rys-lakieru-torrevieja,/pl/polerowanie-lakieru-torrevieja,Naprawa rys na lakierze w Torrevieja,Polerowanie i korekta lakieru w Torrevieja,0,0,1,1
+pl,wing,quarter,/pl/lakierowanie-blotnika-torrevieja,/pl/naprawa-tylnego-blotnika-torrevieja,Naprawa i lakierowanie błotnika w Torrevieja,Naprawa tylnego błotnika i poszycia bocznego w Torrevieja,0,0,1,0
+pl,metal,sills,/pl/spawanie-karoserii-naprawa-korozji-torrevieja,/pl/naprawa-progow-nadkoli-torrevieja,Spawanie karoserii i naprawa korozji w Torrevieja,Naprawa progów i nadkoli w Torrevieja,0,0,1,1
+nl,home,bodyPaint,/nl,/nl/autoschadeherstel-en-spuiterij-torrevieja,Autoschadeherstel en autospuitwerk in Torrevieja,Autoschadeherstel en spuiterij in Torrevieja,0,0,0,1
+nl,body,bodyPaint,/nl/carrosserieschade-herstellen-torrevieja,/nl/autoschadeherstel-en-spuiterij-torrevieja,Carrosserieschade herstellen in Torrevieja,Autoschadeherstel en spuiterij in Torrevieja,0,0,1,1
+nl,paint,fullPaint,/nl/auto-spuiten-torrevieja,/nl/auto-volledig-overspuiten-torrevieja,Auto spuiten in Torrevieja,Auto volledig overspuiten in Torrevieja,0,0,1,1
+nl,scratches,polish,/nl/autokrassen-herstellen-torrevieja,/nl/auto-polijsten-torrevieja,Autokrassen herstellen in Torrevieja,Auto polijsten en lakcorrectie in Torrevieja,0,0,1,1
+nl,wing,quarter,/nl/spatbord-spuiten-torrevieja,/nl/achterscherm-herstellen-torrevieja,Spatbord herstellen en spuiten in Torrevieja,Achterscherm en achterste zijpaneel herstellen in Torrevieja,0,0,1,0
+nl,metal,sills,/nl/carrosserielassen-roestherstel-torrevieja,/nl/dorpels-wielranden-herstellen-torrevieja,Carrosserielassen en roestherstel in Torrevieja,Dorpels en wielranden herstellen in Torrevieja,0,0,1,1
+it,home,bodyPaint,/it,/it/carrozzeria-e-verniciatura-torrevieja,Carrozzeria e verniciatura auto a Torrevieja,Carrozzeria e verniciatura a Torrevieja,0,0,0,1
+it,body,bodyPaint,/it/riparazione-carrozzeria-torrevieja,/it/carrozzeria-e-verniciatura-torrevieja,Riparazione della carrozzeria a Torrevieja,Carrozzeria e verniciatura a Torrevieja,0,0,1,1
+it,paint,fullPaint,/it/verniciatura-auto-torrevieja,/it/verniciatura-completa-auto-torrevieja,Verniciatura auto a Torrevieja,Verniciatura completa dell’auto a Torrevieja,0,0,1,1
+it,scratches,polish,/it/riparazione-graffi-auto-torrevieja,/it/lucidatura-auto-torrevieja,Riparazione dei graffi dell’auto a Torrevieja,Lucidatura auto e correzione della vernice a Torrevieja,0,0,1,1
+it,wing,quarter,/it/verniciatura-parafango-torrevieja,/it/riparazione-parafango-posteriore-torrevieja,Riparazione e verniciatura del parafango a Torrevieja,Riparazione del parafango posteriore e del fianco a Torrevieja,0,0,1,0
+it,metal,sills,/it/saldatura-carrozzeria-ruggine-torrevieja,/it/riparazione-sottoporta-passaruota-torrevieja,Saldatura della carrozzeria e riparazione della ruggine a Torrevieja,Riparazione di sottoporta e passaruota a Torrevieja,0,0,1,1
+nb,home,bodyPaint,/nb,/nb/karosseri-og-lakkverksted-torrevieja,Billakkering og karosserireparasjon i Torrevieja,Karosseri- og lakkverksted i Torrevieja,0,0,0,1
+nb,body,bodyPaint,/nb/karosserireparasjon-torrevieja,/nb/karosseri-og-lakkverksted-torrevieja,Karosserireparasjon i Torrevieja,Karosseri- og lakkverksted i Torrevieja,0,0,1,1
+nb,paint,fullPaint,/nb/billakkering-torrevieja,/nb/hellakkering-bil-torrevieja,Billakkering i Torrevieja,Hellakkering av bil i Torrevieja,0,0,1,1
+nb,scratches,polish,/nb/reparasjon-lakkriper-torrevieja,/nb/bilpolering-torrevieja,Reparasjon av lakkriper i Torrevieja,Bilpolering og lakkorrigering i Torrevieja,0,0,1,1
+nb,wing,quarter,/nb/lakkering-skjerm-torrevieja,/nb/reparasjon-bakskjerm-torrevieja,Reparasjon og lakkering av skjerm i Torrevieja,Reparasjon av bakskjerm og bakre sidepanel i Torrevieja,0,0,1,0
+nb,metal,sills,/nb/karosserisveising-rustreparasjon-torrevieja,/nb/reparasjon-kanaler-hjulbuer-torrevieja,Karosserisveising og rustreparasjon i Torrevieja,Reparasjon av kanaler og hjulbuer i Torrevieja,0,0,1,1
+fi,home,bodyPaint,/fi,/fi/autopeltikorjaamo-ja-maalaamo-torrevieja,Automaalaus ja korikorjaus Torreviejassa,Autopeltikorjaamo ja maalaamo Torreviejassa,0,0,0,1
+fi,body,bodyPaint,/fi/korivaurioiden-korjaus-torrevieja,/fi/autopeltikorjaamo-ja-maalaamo-torrevieja,Korivaurioiden korjaus Torreviejassa,Autopeltikorjaamo ja maalaamo Torreviejassa,0,0,1,1
+fi,paint,fullPaint,/fi/auton-maalaus-torrevieja,/fi/auton-ylimaalaus-torrevieja,Auton maalaus Torreviejassa,Auton ylimaalaus Torreviejassa,0,0,1,1
+fi,scratches,polish,/fi/auton-naarmujen-korjaus-torrevieja,/fi/auton-kiillotus-torrevieja,Auton naarmujen korjaus Torreviejassa,Auton kiillotus ja maalipinnan korjaus Torreviejassa,0,0,1,1
+fi,wing,quarter,/fi/lokasuojan-maalaus-torrevieja,/fi/takalokasuojan-korjaus-torrevieja,Lokasuojan korjaus ja maalaus Torreviejassa,Takalokasuojan ja takakyljen korjaus Torreviejassa,0,0,1,0
+fi,metal,sills,/fi/korihitsaus-ruostekorjaus-torrevieja,/fi/helmojen-pyorankaarien-korjaus-torrevieja,Korihitsaus ja ruostevaurioiden korjaus Torreviejassa,Helmojen ja pyöränkaarien korjaus Torreviejassa,0,0,1,1
+da,home,bodyPaint,/da,/da/karrosseri-og-lakvaerksted-torrevieja,Autolakering og karrosserireparation i Torrevieja,Karrosseri- og lakværksted i Torrevieja,0,0,0,1
+da,body,bodyPaint,/da/karrosserireparation-torrevieja,/da/karrosseri-og-lakvaerksted-torrevieja,Karrosserireparation i Torrevieja,Karrosseri- og lakværksted i Torrevieja,0,0,1,1
+da,paint,fullPaint,/da/autolakering-torrevieja,/da/hellakering-bil-torrevieja,Autolakering i Torrevieja,Hellakering af bil i Torrevieja,0,0,1,1
+da,scratches,polish,/da/reparation-lakridser-torrevieja,/da/bilpolering-torrevieja,Reparation af lakridser i Torrevieja,Bilpolering og lakkorrektion i Torrevieja,0,0,1,1
+da,wing,quarter,/da/lakering-skaerm-torrevieja,/da/reparation-bagskaerm-torrevieja,Reparation og lakering af skærm i Torrevieja,Reparation af bagskærm og bageste sidepanel i Torrevieja,0,0,1,0
+da,metal,sills,/da/karrosserisvejsning-rustreparation-torrevieja,/da/reparation-paneler-hjulbuer-torrevieja,Karrosserisvejsning og rustreparation i Torrevieja,Reparation af paneler og hjulbuer i Torrevieja,0,0,1,1
+sv,home,bodyPaint,/sv,/sv/karosseri-och-lackverkstad-torrevieja,Billackering och karossreparation i Torrevieja,Karosseri- och lackverkstad i Torrevieja,0,0,0,1
+sv,body,bodyPaint,/sv/karosserireparation-torrevieja,/sv/karosseri-och-lackverkstad-torrevieja,Karosserireparation i Torrevieja,Karosseri- och lackverkstad i Torrevieja,0,0,1,1
+sv,paint,fullPaint,/sv/billackering-torrevieja,/sv/hellackering-bil-torrevieja,Billackering i Torrevieja,Hellackering av bil i Torrevieja,0,0,1,1
+sv,scratches,polish,/sv/reparation-lackrepor-torrevieja,/sv/bilpolering-torrevieja,Reparation av lackrepor i Torrevieja,Bilpolering och lackkorrigering i Torrevieja,0,0,1,1
+sv,wing,quarter,/sv/lackering-skarm-torrevieja,/sv/reparation-bakskarm-torrevieja,Reparation och lackering av skärm i Torrevieja,Reparation av bakskärm och bakre sidoplåt i Torrevieja,0,0,1,0
+sv,metal,sills,/sv/karosserisvetsning-rostlagning-torrevieja,/sv/reparation-trosklar-hjulhuskanter-torrevieja,Karosserisvetsning och rostlagning i Torrevieja,Reparation av trösklar och hjulhuskanter i Torrevieja,0,0,1,1
+sk,home,bodyPaint,/sk,/sk/klampiarska-lakovacia-dielna-torrevieja,Lakovanie áut a oprava karosérie v Torrevieji,Klampiarska a lakovacia dielňa v Torrevieji,0,0,0,1
+sk,body,bodyPaint,/sk/oprava-karoserie-torrevieja,/sk/klampiarska-lakovacia-dielna-torrevieja,Oprava karosérie v Torrevieji,Klampiarska a lakovacia dielňa v Torrevieji,0,0,1,1
+sk,paint,fullPaint,/sk/lakovanie-auta-torrevieja,/sk/celolak-auta-torrevieja,Lakovanie auta v Torrevieji,Celkové lakovanie auta v Torrevieji,0,0,1,1
+sk,scratches,polish,/sk/oprava-skrabancov-laku-torrevieja,/sk/lestenie-karoserie-torrevieja,Oprava škrabancov na laku v Torrevieji,Leštenie karosérie a korekcia laku v Torrevieji,0,0,1,1
+sk,wing,quarter,/sk/lakovanie-blatnika-torrevieja,/sk/oprava-zadneho-blatnika-torrevieja,Oprava a lakovanie blatníka v Torrevieji,Oprava zadného blatníka a bočnice v Torrevieji,0,0,1,0
+sk,metal,sills,/sk/zvaranie-karoserie-korozia-torrevieja,/sk/oprava-prahov-lemov-torrevieja,Zváranie karosérie a oprava korózie v Torrevieji,Oprava prahov a lemov blatníkov v Torrevieji,0,0,1,1
+hu,home,bodyPaint,/hu,/hu/karosszerias-fenyezo-muhely-torrevieja,Autófényezés és karosszériajavítás Torreviejában,Karosszériás és fényezőműhely Torreviejában,0,0,0,1
+hu,body,bodyPaint,/hu/karosszeriajavitas-torrevieja,/hu/karosszerias-fenyezo-muhely-torrevieja,Karosszériajavítás Torreviejában,Karosszériás és fényezőműhely Torreviejában,0,0,1,1
+hu,paint,fullPaint,/hu/autofenyezes-torrevieja,/hu/teljes-autofenyezes-torrevieja,Autófényezés Torreviejában,Teljes autófényezés Torreviejában,0,0,1,1
+hu,scratches,polish,/hu/fenyezes-karcolas-javitas-torrevieja,/hu/autopolirozas-torrevieja,Fényezési karcolások javítása Torreviejában,Autópolírozás és fényezéskorrekció Torreviejában,0,0,1,1
+hu,wing,quarter,/hu/sarvedo-fenyezes-torrevieja,/hu/hatso-sarvedo-javitas-torrevieja,Sárvédő javítása és fényezése Torreviejában,Hátsó sárvédő és oldallemez javítása Torreviejában,0,0,1,0
+hu,metal,sills,/hu/karosszeriahegesztes-rozsdajavitas-torrevieja,/hu/kuszob-kerekiv-javitas-torrevieja,Karosszériahegesztés és rozsdajavítás Torreviejában,Küszöbök és kerékívek javítása Torreviejában,0,0,1,1
+bg,home,bodyPaint,/bg,/bg/avtotenekedzhiyski-boyadzhiyski-serviz-torrevieja,Автобоядисване и ремонт на каросерия в Торевиеха,Тенекеджийски и бояджийски сервиз в Торевиеха,0,0,0,1
+bg,body,bodyPaint,/bg/remont-karoseriya-torrevieja,/bg/avtotenekedzhiyski-boyadzhiyski-serviz-torrevieja,Ремонт на каросерия в Торевиеха,Тенекеджийски и бояджийски сервиз в Торевиеха,0,0,1,1
+bg,paint,fullPaint,/bg/avtoboyadisvane-torrevieja,/bg/tsyalostno-boyadisvane-avtomobil-torrevieja,Боядисване на автомобил в Торевиеха,Цялостно боядисване на автомобил в Торевиеха,0,0,1,1
+bg,scratches,polish,/bg/remont-draskotini-torrevieja,/bg/polirane-avtomobil-torrevieja,Ремонт на драскотини по автомобила в Торевиеха,Полиране и корекция на автомобилния лак в Торевиеха,0,0,1,1
+bg,wing,quarter,/bg/boyadisvane-kalnik-torrevieja,/bg/remont-zaden-kalnik-torrevieja,Ремонт и боядисване на калник в Торевиеха,Ремонт на заден калник и заден страничен панел в Торевиеха,0,0,1,0
+bg,metal,sills,/bg/zavaryavane-karoseriya-razhda-torrevieja,/bg/remont-pragove-vezhdi-torrevieja,Заваряване на каросерия и ремонт на ръжда в Торевиеха,Ремонт на прагове и вежди на калници в Торевиеха,0,0,1,1
+pt,home,bodyPaint,/pt,/pt/oficina-chapa-pintura-torrevieja,Pintura automóvel e reparação de carroçaria em Torrevieja,Oficina de chapa e pintura em Torrevieja,0,0,0,1
+pt,body,bodyPaint,/pt/reparacao-carrocaria-torrevieja,/pt/oficina-chapa-pintura-torrevieja,Reparação de carroçaria em Torrevieja,Oficina de chapa e pintura em Torrevieja,0,0,1,1
+pt,paint,fullPaint,/pt/pintura-automovel-torrevieja,/pt/pintura-completa-automovel-torrevieja,Pintura automóvel em Torrevieja,Pintura completa do automóvel em Torrevieja,0,0,1,1
+pt,scratches,polish,/pt/reparacao-riscos-automovel-torrevieja,/pt/polimento-automovel-torrevieja,Reparação de riscos no automóvel em Torrevieja,Polimento automóvel e correção da pintura em Torrevieja,0,0,1,1
+pt,wing,quarter,/pt/pintura-guarda-lamas-torrevieja,/pt/reparacao-guarda-lamas-traseiro-torrevieja,Reparação e pintura de guarda-lamas em Torrevieja,Reparação de guarda-lamas traseiro e painel lateral em Torrevieja,0,0,1,0
+pt,metal,sills,/pt/soldadura-carrocaria-ferrugem-torrevieja,/pt/reparacao-embaladeiras-cavas-roda-torrevieja,Soldadura de carroçaria e reparação de ferrugem em Torrevieja,Reparação de embaladeiras e cavas das rodas em Torrevieja,0,0,1,1
+el,home,bodyPaint,/el,/el/fanopoiio-vafeio-torrevieja,Βαφή αυτοκινήτου και επισκευή αμαξώματος στην Τορεβιέχα,Φανοποιείο και βαφείο στην Torrevieja,0,0,0,1
+el,body,bodyPaint,/el/episkevi-amaxomatos-torrevieja,/el/fanopoiio-vafeio-torrevieja,Επισκευή αμαξώματος στην Torrevieja,Φανοποιείο και βαφείο στην Torrevieja,0,0,1,1
+el,paint,fullPaint,/el/vafi-aftokinitou-torrevieja,/el/oliki-vafi-aftokinitou-torrevieja,Βαφή αυτοκινήτου στην Torrevieja,Ολική βαφή αυτοκινήτου στην Torrevieja,0,0,1,1
+el,scratches,polish,/el/episkevi-gratzounion-torrevieja,/el/gyalisma-aftokinitou-torrevieja,Επισκευή γρατζουνιών αυτοκινήτου στην Torrevieja,Γυάλισμα και διόρθωση βαφής αυτοκινήτου στην Torrevieja,0,0,1,1
+el,wing,quarter,/el/vafi-fterou-torrevieja,/el/episkevi-piso-fterou-torrevieja,Επισκευή και βαφή φτερού στην Torrevieja,Επισκευή πίσω φτερού και πίσω πλαϊνού τμήματος στην Torrevieja,0,0,1,0
+el,metal,sills,/el/sygkollisi-amaxomatos-skouria-torrevieja,/el/episkevi-marspied-tholon-torrevieja,Συγκόλληση αμαξώματος και επισκευή σκουριάς στην Torrevieja,Επισκευή μαρσπιέ και θόλων τροχών στην Torrevieja,0,0,1,1
+cs,home,bodyPaint,/cs,/cs/klempirska-lakyrnicka-dilna-torrevieja,Lakování aut a oprava karoserie v Torrevieji,Klempířská a lakýrnická dílna v Torrevieji,0,0,0,1
+cs,body,bodyPaint,/cs/oprava-karoserie-torrevieja,/cs/klempirska-lakyrnicka-dilna-torrevieja,Oprava karoserie v Torrevieji,Klempířská a lakýrnická dílna v Torrevieji,0,0,1,1
+cs,paint,fullPaint,/cs/lakovani-auta-torrevieja,/cs/celolak-auta-torrevieja,Lakování auta v Torrevieji,Celolak auta v Torrevieji,0,0,1,1
+cs,scratches,polish,/cs/oprava-skrabancu-laku-torrevieja,/cs/lesteni-karoserie-torrevieja,Oprava škrábanců na laku v Torrevieji,Leštění karoserie a korekce laku v Torrevieji,0,0,1,1
+cs,wing,quarter,/cs/lakovani-blatniku-torrevieja,/cs/oprava-zadniho-blatniku-torrevieja,Oprava a lakování blatníku v Torrevieji,Oprava zadního blatníku a bočnice v Torrevieji,0,0,1,0
+cs,metal,sills,/cs/svarovani-karoserie-koroze-torrevieja,/cs/oprava-prahu-lemu-torrevieja,Svařování karoserie a oprava koroze v Torrevieji,Oprava prahů a lemů blatníků v Torrevieji,0,0,1,1

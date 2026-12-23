@@ -1,0 +1,115 @@
+locale,topic,query,candidate_url,priority,evidence
+es,body,reparación de carrocería Torrevieja,/servicios/reparacion-carroceria,P1,hypothesis
+es,paint,pintura de coche Torrevieja,/servicios/pintura-coche,P1,hypothesis
+es,fullPaint,precio pintar coche completo Torrevieja,/servicios/pintar-coche-completo,P1,hypothesis
+es,bumper,reparación de paragolpes Torrevieja,/servicios/pintar-paragolpes,P1,hypothesis
+es,door,reparación de puerta de coche Torrevieja,/pintura-puerta,P2,hypothesis
+es,bodyPaint,taller de chapa y pintura Torrevieja,/servicios/chapa-y-pintura,P1,hypothesis
+en,body,car body repair Torrevieja,/en/car-body-repair-torrevieja,P1,hypothesis
+en,paint,car painting Torrevieja,/en/car-respray-torrevieja,P1,hypothesis
+en,fullPaint,full car respray cost Torrevieja,/en/full-car-respray-torrevieja,P1,hypothesis
+en,bumper,bumper repair Torrevieja,/en/bumper-repair-paint-torrevieja,P1,hypothesis
+en,door,car door dent repair Torrevieja,/en/car-door-painting-torrevieja,P2,hypothesis
+en,bodyPaint,bodywork and paint shop Torrevieja,/en/bodywork-and-paint-shop-torrevieja,P1,hypothesis
+ru,body,кузовной ремонт Торревьеха,/ru/kuzovnoy-remont-torrevieja,P1,hypothesis
+ru,paint,покраска авто Торревьеха,/ru/avtopokraska-torrevieja,P1,hypothesis
+ru,fullPaint,полная покраска авто цена Торревьеха,/ru/polnaya-pokraska-avto-torrevieja,P1,hypothesis
+ru,bumper,ремонт бампера Торревьеха,/ru/pokraska-bampera-torrevieja,P1,hypothesis
+ru,door,ремонт двери автомобиля Торревьеха,/ru/pokraska-dveri-torrevieja,P2,hypothesis
+ru,bodyPaint,мастерская кузовного ремонта и покраски Торревьеха,/ru/kuzovnoy-remont-i-pokraska-torrevieja,P1,hypothesis
+uk,body,кузовний ремонт Торрев’єха,/uk/kuzovnyi-remont-torrevieja,P1,hypothesis
+uk,paint,фарбування авто Торрев’єха,/uk/farbuvannya-avto-torrevieja,P1,hypothesis
+uk,fullPaint,вартість повного фарбування авто Торрев’єха,/uk/povne-farbuvannya-avto-torrevieja,P1,hypothesis
+uk,bumper,ремонт бампера Торрев’єха,/uk/farbuvannya-bampera-torrevieja,P1,hypothesis
+uk,door,ремонт дверей авто Торрев’єха,/uk/farbuvannya-dverei-torrevieja,P2,hypothesis
+uk,bodyPaint,майстерня кузовного ремонту та фарбування Торрев’єха,/uk/kuzovnyi-remont-i-farbuvannya-torrevieja,P1,hypothesis
+de,body,Karosseriereparatur Torrevieja,/de/karosseriereparatur-torrevieja,P1,hypothesis
+de,paint,Autolackierung Torrevieja,/de/autolackierung-torrevieja,P1,hypothesis
+de,fullPaint,Auto komplett lackieren Kosten Torrevieja,/de/komplettlackierung-auto-torrevieja,P1,hypothesis
+de,bumper,Stoßstange reparieren Torrevieja,/de/stossfaenger-reparatur-lackierung-torrevieja,P1,hypothesis
+de,door,Autotür reparieren Torrevieja,/de/autotuer-lackieren-torrevieja,P2,hypothesis
+de,bodyPaint,Karosserie- und Lackierwerkstatt Torrevieja,/de/karosserie-und-lackierwerkstatt-torrevieja,P1,hypothesis
+fr,body,réparation carrosserie Torrevieja,/fr/reparation-carrosserie-torrevieja,P1,hypothesis
+fr,paint,peinture voiture Torrevieja,/fr/peinture-voiture-torrevieja,P1,hypothesis
+fr,fullPaint,prix peinture complète voiture Torrevieja,/fr/peinture-complete-voiture-torrevieja,P1,hypothesis
+fr,bumper,réparation pare-chocs Torrevieja,/fr/reparation-peinture-pare-chocs-torrevieja,P1,hypothesis
+fr,door,réparation portière voiture Torrevieja,/fr/peinture-portiere-torrevieja,P2,hypothesis
+fr,bodyPaint,atelier carrosserie peinture Torrevieja,/fr/atelier-carrosserie-peinture-torrevieja,P1,hypothesis
+pl,body,naprawa blacharska Torrevieja,/pl/naprawa-blacharska-torrevieja,P1,hypothesis
+pl,paint,lakierowanie samochodu Torrevieja,/pl/lakierowanie-samochodu-torrevieja,P1,hypothesis
+pl,fullPaint,koszt lakierowania całego auta Torrevieja,/pl/lakierowanie-calego-samochodu-torrevieja,P1,hypothesis
+pl,bumper,naprawa zderzaka Torrevieja,/pl/naprawa-lakierowanie-zderzaka-torrevieja,P1,hypothesis
+pl,door,naprawa drzwi samochodowych Torrevieja,/pl/lakierowanie-drzwi-torrevieja,P2,hypothesis
+pl,bodyPaint,warsztat blacharsko-lakierniczy Torrevieja,/pl/warsztat-blacharsko-lakierniczy-torrevieja,P1,hypothesis
+nl,body,autoschade herstellen Torrevieja,/nl/carrosserieschade-herstellen-torrevieja,P1,hypothesis
+nl,paint,auto spuiten Torrevieja,/nl/auto-spuiten-torrevieja,P1,hypothesis
+nl,fullPaint,kosten auto volledig overspuiten Torrevieja,/nl/auto-volledig-overspuiten-torrevieja,P1,hypothesis
+nl,bumper,bumper herstellen Torrevieja,/nl/bumper-reparatie-spuiten-torrevieja,P1,hypothesis
+nl,door,autodeur uitdeuken Torrevieja,/nl/autodeur-spuiten-torrevieja,P2,hypothesis
+nl,bodyPaint,autoschadeherstel en spuiterij Torrevieja,/nl/autoschadeherstel-en-spuiterij-torrevieja,P1,hypothesis
+it,body,riparazione carrozzeria Torrevieja,/it/riparazione-carrozzeria-torrevieja,P1,hypothesis
+it,paint,verniciatura auto Torrevieja,/it/verniciatura-auto-torrevieja,P1,hypothesis
+it,fullPaint,costo verniciatura completa auto Torrevieja,/it/verniciatura-completa-auto-torrevieja,P1,hypothesis
+it,bumper,riparazione paraurti Torrevieja,/it/riparazione-verniciatura-paraurti-torrevieja,P1,hypothesis
+it,door,riparazione portiera auto Torrevieja,/it/verniciatura-portiera-torrevieja,P2,hypothesis
+it,bodyPaint,carrozzeria e verniciatura Torrevieja,/it/carrozzeria-e-verniciatura-torrevieja,P1,hypothesis
+nb,body,karosserireparasjon Torrevieja,/nb/karosserireparasjon-torrevieja,P1,hypothesis
+nb,paint,billakkering Torrevieja,/nb/billakkering-torrevieja,P1,hypothesis
+nb,fullPaint,hellakkering av bil pris Torrevieja,/nb/hellakkering-bil-torrevieja,P1,hypothesis
+nb,bumper,reparasjon av støtfanger Torrevieja,/nb/stotfanger-reparasjon-lakkering-torrevieja,P1,hypothesis
+nb,door,reparasjon av bildør Torrevieja,/nb/lakkering-bildor-torrevieja,P2,hypothesis
+nb,bodyPaint,karosseri- og lakkverksted Torrevieja,/nb/karosseri-og-lakkverksted-torrevieja,P1,hypothesis
+fi,body,korivaurioiden korjaus Torrevieja,/fi/korivaurioiden-korjaus-torrevieja,P1,hypothesis
+fi,paint,auton maalaus Torrevieja,/fi/auton-maalaus-torrevieja,P1,hypothesis
+fi,fullPaint,auton ylimaalaus hinta Torrevieja,/fi/auton-ylimaalaus-torrevieja,P1,hypothesis
+fi,bumper,puskurin korjaus Torrevieja,/fi/puskurin-korjaus-maalaus-torrevieja,P1,hypothesis
+fi,door,auton oven korjaus Torrevieja,/fi/auton-oven-maalaus-torrevieja,P2,hypothesis
+fi,bodyPaint,autopeltikorjaamo ja maalaamo Torrevieja,/fi/autopeltikorjaamo-ja-maalaamo-torrevieja,P1,hypothesis
+da,body,karrosserireparation Torrevieja,/da/karrosserireparation-torrevieja,P1,hypothesis
+da,paint,autolakering Torrevieja,/da/autolakering-torrevieja,P1,hypothesis
+da,fullPaint,hellakering af bil pris Torrevieja,/da/hellakering-bil-torrevieja,P1,hypothesis
+da,bumper,reparation af kofanger Torrevieja,/da/kofanger-reparation-lakering-torrevieja,P1,hypothesis
+da,door,reparation af bildør Torrevieja,/da/lakering-bildor-torrevieja,P2,hypothesis
+da,bodyPaint,karrosseri- og lakværksted Torrevieja,/da/karrosseri-og-lakvaerksted-torrevieja,P1,hypothesis
+sv,body,karosserireparation Torrevieja,/sv/karosserireparation-torrevieja,P1,hypothesis
+sv,paint,billackering Torrevieja,/sv/billackering-torrevieja,P1,hypothesis
+sv,fullPaint,hellackering bil pris Torrevieja,/sv/hellackering-bil-torrevieja,P1,hypothesis
+sv,bumper,reparation av stötfångare Torrevieja,/sv/stotfangare-reparation-lackering-torrevieja,P1,hypothesis
+sv,door,reparation av bildörr Torrevieja,/sv/lackering-bildorr-torrevieja,P2,hypothesis
+sv,bodyPaint,karosseri- och lackverkstad Torrevieja,/sv/karosseri-och-lackverkstad-torrevieja,P1,hypothesis
+sk,body,oprava karosérie Torrevieja,/sk/oprava-karoserie-torrevieja,P1,hypothesis
+sk,paint,lakovanie auta Torrevieja,/sk/lakovanie-auta-torrevieja,P1,hypothesis
+sk,fullPaint,cena celolakovania auta Torrevieja,/sk/celolak-auta-torrevieja,P1,hypothesis
+sk,bumper,oprava nárazníka Torrevieja,/sk/oprava-lakovanie-naraznika-torrevieja,P1,hypothesis
+sk,door,oprava dverí auta Torrevieja,/sk/lakovanie-dveri-torrevieja,P2,hypothesis
+sk,bodyPaint,klampiarska a lakovacia dielňa Torrevieja,/sk/klampiarska-lakovacia-dielna-torrevieja,P1,hypothesis
+hu,body,karosszériajavítás Torrevieja,/hu/karosszeriajavitas-torrevieja,P1,hypothesis
+hu,paint,autófényezés Torrevieja,/hu/autofenyezes-torrevieja,P1,hypothesis
+hu,fullPaint,teljes autófényezés ára Torrevieja,/hu/teljes-autofenyezes-torrevieja,P1,hypothesis
+hu,bumper,lökhárító javítás Torrevieja,/hu/lokharito-javitas-fenyezes-torrevieja,P1,hypothesis
+hu,door,autóajtó javítás Torrevieja,/hu/autoajto-fenyezes-torrevieja,P2,hypothesis
+hu,bodyPaint,karosszéria és fényező műhely Torrevieja,/hu/karosszerias-fenyezo-muhely-torrevieja,P1,hypothesis
+bg,body,ремонт на каросерия Торевиеха,/bg/remont-karoseriya-torrevieja,P1,hypothesis
+bg,paint,боядисване на автомобил Торевиеха,/bg/avtoboyadisvane-torrevieja,P1,hypothesis
+bg,fullPaint,цена за цялостно боядисване на автомобил Торевиеха,/bg/tsyalostno-boyadisvane-avtomobil-torrevieja,P1,hypothesis
+bg,bumper,ремонт на броня Торевиеха,/bg/remont-boyadisvane-bronya-torrevieja,P1,hypothesis
+bg,door,ремонт на автомобилна врата Торевиеха,/bg/boyadisvane-vrata-torrevieja,P2,hypothesis
+bg,bodyPaint,тенекеджийски и бояджийски сервиз Торевиеха,/bg/avtotenekedzhiyski-boyadzhiyski-serviz-torrevieja,P1,hypothesis
+pt,body,reparação de carroçaria Torrevieja,/pt/reparacao-carrocaria-torrevieja,P1,hypothesis
+pt,paint,pintura automóvel Torrevieja,/pt/pintura-automovel-torrevieja,P1,hypothesis
+pt,fullPaint,preço pintura completa automóvel Torrevieja,/pt/pintura-completa-automovel-torrevieja,P1,hypothesis
+pt,bumper,reparação de para-choques Torrevieja,/pt/reparacao-pintura-para-choques-torrevieja,P1,hypothesis
+pt,door,reparação de porta de automóvel Torrevieja,/pt/pintura-porta-automovel-torrevieja,P2,hypothesis
+pt,bodyPaint,oficina de chapa e pintura Torrevieja,/pt/oficina-chapa-pintura-torrevieja,P1,hypothesis
+el,body,επισκευή αμαξώματος Torrevieja,/el/episkevi-amaxomatos-torrevieja,P1,hypothesis
+el,paint,βαφή αυτοκινήτου Torrevieja,/el/vafi-aftokinitou-torrevieja,P1,hypothesis
+el,fullPaint,κόστος ολικής βαφής αυτοκινήτου Torrevieja,/el/oliki-vafi-aftokinitou-torrevieja,P1,hypothesis
+el,bumper,επισκευή προφυλακτήρα Torrevieja,/el/episkevi-vafi-profylaktira-torrevieja,P1,hypothesis
+el,door,επισκευή πόρτας αυτοκινήτου Torrevieja,/el/vafi-portas-aftokinitou-torrevieja,P2,hypothesis
+el,bodyPaint,φανοποιείο και βαφείο Torrevieja,/el/fanopoiio-vafeio-torrevieja,P1,hypothesis
+cs,body,oprava karoserie Torrevieja,/cs/oprava-karoserie-torrevieja,P1,hypothesis
+cs,paint,lakování auta Torrevieja,/cs/lakovani-auta-torrevieja,P1,hypothesis
+cs,fullPaint,cena celolaku auta Torrevieja,/cs/celolak-auta-torrevieja,P1,hypothesis
+cs,bumper,oprava nárazníku Torrevieja,/cs/oprava-lakovani-narazniku-torrevieja,P1,hypothesis
+cs,door,oprava dveří auta Torrevieja,/cs/lakovani-dveri-torrevieja,P2,hypothesis
+cs,bodyPaint,klempířská a lakýrnická dílna Torrevieja,/cs/klempirska-lakyrnicka-dilna-torrevieja,P1,hypothesis
