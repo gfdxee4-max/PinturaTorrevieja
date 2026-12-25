@@ -1210,6 +1210,7 @@ export const localizedServicePages: readonly LocalizedServicePage[] = [
       { href: "/en/servicios", label: "All services", text: "Explore PaintLab repair and refinishing services." },
       { href: "/en/trabajos-realizados", label: "Real body repair projects", text: "See documented repairs completed by PaintLab." },
       { href: "/en/car-respray-torrevieja", label: "Car respray and painting", text: "Learn about complete resprays and individual panel painting." },
+      { href: "/en/car-scratch-repair-torrevieja", label: "Car scratch repair", text: "Find out when a scratch can be polished out and when it needs paint." },
     ],
     ctaTitle: "Send Photos of the Body Damage",
     ctaText:
