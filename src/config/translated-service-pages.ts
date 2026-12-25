@@ -52,6 +52,18 @@ export const translatedServicePages: readonly LocalizedServicePage[] = locales.f
         : key === "paint" ? [{ heading: restoration.paintHeading, paragraphs: [restoration.paint] }] : []),
     ];
     const label = (target: TranslatedServiceKey) => copy.services[target]?.name ?? copy.baseNames?.[baseKeys.findIndex((base) => base === target)];
+    const relatedLinks = related[key].map((target) => {
+      const text = label(target);
+      if (!text) throw new Error(`Missing related service label: ${locale}/${target}`);
+      return { href: serviceTranslationPaths[target][locale], label: text, text: "" };
+    });
+    if (locale === "en" && key === "bodyPaint") {
+      relatedLinks.push({
+        href: "/en/trabajos-realizados/reparacion-pintura-aleta-trasera-tesla-model-3",
+        label: "Tesla Model 3 rear quarter panel repair",
+        text: "See the dent and scratches around the wheel arch before and after repair and painting.",
+      });
+    }
     return {
       key, locale, slug: path.split("/").at(-1)!, completeTranslation: true,
       ...(key === "bumper" ? bumperSectionLabels[locale] : undefined),
@@ -68,11 +80,7 @@ export const translatedServicePages: readonly LocalizedServicePage[] = locales.f
         text: key === "headlights" && index === 2 ? headlightSurfaceCheck[locale] : copy.process[index],
       })),
       faq: [...faqKeys[key].map((id) => ({ question: copy.faq[id][0], answer: copy.faq[id][1] })), ...(base ? [{ question: base[2], answer: base[3] }] : [])],
-      relatedLinks: related[key].map((target) => {
-        const text = label(target);
-        if (!text) throw new Error(`Missing related service label: ${locale}/${target}`);
-        return { href: serviceTranslationPaths[target][locale], label: text, text: "" };
-      }),
+      relatedLinks,
       ctaTitle: copy.cta, ctaText: copy.quote, whatsapp: copy.message.replace("{service}", name),
       showProjects: false, compactRelatedLinks: true,
     };
