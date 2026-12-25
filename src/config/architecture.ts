@@ -323,6 +323,10 @@ export const serviceArchitecturePages: ArchitecturePage[] = [
           "La reparación de carrocería puede incluir la corrección de golpes, deformaciones, roces y arañazos que hayan afectado a la chapa o a las capas de pintura.",
           "Preparamos la superficie antes de pintar para que la forma, el color y el acabado queden integrados con las zonas próximas del vehículo.",
         ],
+        links: [{
+          href: "/trabajos-realizados/reparacion-pintura-aleta-trasera-tesla-model-3",
+          label: "Antes y después: reparación y pintura de la aleta trasera de un Tesla Model 3",
+        }],
       },
       {
         heading: "Pintura de piezas y pintura completa",
