@@ -41,7 +41,7 @@ export function ServicesSection({ locale }: { locale: Locale }) {
               <li key={project.slug} className="min-w-0">
                 <Link
                   href={getProjectPath(locale, project.slug)}
-                  aria-label={project.headline[locale]}
+                  aria-description={project.headline[locale]}
                   prefetch={false}
                   className="group flex h-full flex-col overflow-hidden rounded-md border border-white/20 bg-white/[0.04] transition hover:border-redline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >

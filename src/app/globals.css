@@ -74,6 +74,10 @@ select {
   color: #ffffff;
 }
 
+html {
+  scroll-padding-top: calc(7rem + env(safe-area-inset-top));
+}
+
 :focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 4px;

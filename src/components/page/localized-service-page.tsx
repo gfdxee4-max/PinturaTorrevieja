@@ -209,7 +209,7 @@ export function LocalizedServicePage({ page }: LocalizedServicePageProps) {
             >
               {page.process.map((step, index) => (
                 <li key={step.title} className="border-t border-white/18 pt-5">
-                  <span className="text-sm font-semibold text-redline">0{index + 1}</span>
+                  <span className="text-sm font-semibold text-[#ff4545]">0{index + 1}</span>
                   <h3 className="mt-3 text-lg font-semibold text-white">{step.title}</h3>
                   <p className="mt-3 text-sm leading-6 text-white/62">{step.text}</p>
                 </li>

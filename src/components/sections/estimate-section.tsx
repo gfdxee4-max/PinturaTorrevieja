@@ -38,7 +38,7 @@ export function EstimateSection({ dictionary, whatsappUrl }: EstimateSectionProp
 
             return (
               <article
-                id={card.id}
+                id={card.id === "estimate" ? undefined : card.id}
                 key={card.id}
                 className="premium-card relative grid gap-6 overflow-hidden p-7 sm:grid-cols-[5.25rem_1fr] sm:p-9"
               >

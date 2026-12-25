@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { interfaceTranslations } from "@/config/interface-i18n";
 import { BrandDirectorySection } from "@/components/sections/brand-directory-section";
 import { CityServiceSection } from "@/components/sections/city-service-section";
 import { TerritoryDirectorySection } from "@/components/sections/territory-directory-section";
@@ -215,7 +216,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
           <Container>
             {jukeCaseLink && jukeCasePath ? (
               <article className="mb-8 max-w-[42rem] overflow-hidden rounded-[6px] border border-white/14 bg-[#0a0a0a]">
-                <h3 className="p-3 text-lg font-semibold">{nissanJukeProject.title[locale]}</h3>
+                <h2 className="p-3 text-lg font-semibold">{nissanJukeProject.title[locale]}</h2>
                 <NissanJukeComparison
                   locale={locale}
                   sizes="(min-width: 736px) 317px, (min-width: 640px) calc(50vw - 51px), calc(100vw - 66px)"
@@ -367,7 +368,7 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
       <footer className="border-t border-white/10 bg-black py-8">
         <Container className="flex flex-col gap-4 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <BrandLogo href={homeHref} className="h-[4rem] w-[12rem]" />
-          <nav aria-label={ui.navigation} className="flex flex-wrap gap-x-6 gap-y-3">
+          <nav aria-label={interfaceTranslations[locale].footerNavigation} className="flex flex-wrap gap-x-6 gap-y-3">
             {[{href:informationPaths.about[locale],label:ui.about},{href:informationPaths.faq[locale],label:ui.faq},{href:contactHref,label:ui.contact}].map(item=><Link key={item.href} href={item.href} className="font-bold text-white/70 transition hover:text-white">{item.label}</Link>)}
           </nav>
           <CookieSettingsButton label={cookieConsentCopy[locale][0]} />

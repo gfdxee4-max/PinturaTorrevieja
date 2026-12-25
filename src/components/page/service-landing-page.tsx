@@ -173,7 +173,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_76%_20%,rgba(229,9,20,0.2),transparent_28%),linear-gradient(90deg,#000_0%,rgba(0,0,0,0.94)_38%,rgba(0,0,0,0.45)_100%)]" />
           <Container className="relative grid min-h-[calc(100vh-5.8rem)] items-center gap-10 py-14 lg:grid-cols-[0.92fr_1.08fr] lg:py-20">
             <div className="max-w-3xl">
-              <p className="text-xs font-black uppercase tracking-[0.22em] text-redline">
+              <p className="text-xs font-black uppercase tracking-[0.22em] text-[#ff4545]">
                 PAINTLAB TORREVIEJA
               </p>
               <h1 className="silver-text mt-5 text-[clamp(2.7rem,7vw,6.8rem)] font-black uppercase leading-[0.92] tracking-normal">
@@ -262,7 +262,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
           <Container>
             <div className="grid gap-7 lg:grid-cols-[0.82fr_1.18fr]">
               <div>
-                <p className="text-xs font-black uppercase tracking-[0.18em] text-redline">
+                <p className="text-xs font-black uppercase tracking-[0.18em] text-[#ff4545]">
                   Detalles del servicio
                 </p>
                 <h2 className="mt-4 text-3xl font-black uppercase leading-tight text-white sm:text-4xl">
@@ -362,7 +362,7 @@ export function ServiceLandingPage({ page }: ServiceLandingPageProps) {
         <section id="faq" className="border-b border-white/10 py-12 sm:py-16">
           <Container>
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-xs font-black uppercase tracking-[0.18em] text-redline">
+              <p className="text-xs font-black uppercase tracking-[0.18em] text-[#ff4545]">
                 FAQ
               </p>
               <h2 className="mt-4 text-3xl font-black uppercase leading-tight text-white sm:text-4xl">

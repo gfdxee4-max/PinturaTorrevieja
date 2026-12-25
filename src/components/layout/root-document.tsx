@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { siteConfig } from "@/config/site";
 import { getCookieInterface } from "@/config/cookie-consent-copy";
-import { isSupportedLocale } from "@/config/locales";
+import { KeyboardNavigation } from "./keyboard-navigation";
+import { isSupportedLocale, type Locale } from "@/config/locales";
 import { CookieConsent } from "@/components/layout/cookie-consent";
 import { getDefaultMetadata, getLocalBusinessStructuredData } from "@/lib/seo";
 import { leadAnalyticsScript } from "@/lib/lead-analytics";
@@ -52,6 +53,16 @@ export const rootViewport: Viewport = {
   themeColor: "#050505",
 };
 
+const skipLabels: Record<Locale, string> = {
+  es: "Saltar al contenido principal", en: "Skip to main content", ru: "Перейти к основному содержанию",
+  uk: "Перейти до основного вмісту", de: "Zum Hauptinhalt", fr: "Aller au contenu principal",
+  pl: "Przejdź do głównej treści", nl: "Ga naar de hoofdinhoud", it: "Vai al contenuto principale",
+  nb: "Gå til hovedinnholdet", fi: "Siirry pääsisältöön", da: "Gå til hovedindholdet",
+  sv: "Gå till huvudinnehållet", sk: "Prejsť na hlavný obsah", hu: "Ugrás a fő tartalomra",
+  bg: "Към основното съдържание", pt: "Saltar para o conteúdo principal",
+  el: "Μετάβαση στο κύριο περιεχόμενο", cs: "Přejít na hlavní obsah",
+};
+
 type RootDocumentProps = Readonly<{
   lang: string;
   children: React.ReactNode;
@@ -61,6 +72,7 @@ export function RootDocument({ lang, children }: RootDocumentProps) {
   return (
     <html lang={lang}>
       <body className="font-sans">
+        {isSupportedLocale(lang) && <KeyboardNavigation label={skipLabels[lang]} />}
         {children}
         <script
           id="local-business-schema"

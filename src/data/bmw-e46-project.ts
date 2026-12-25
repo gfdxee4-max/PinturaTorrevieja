@@ -189,11 +189,34 @@ function localized<T>(select: (value: Copy, locale: Locale) => T): Record<Locale
   return Object.fromEntries(locales.map((locale) => [locale, select(copy[locale], locale)])) as Record<Locale, T>;
 }
 
+const views: Record<Locale, [string, string, string, string, string]> = {
+  es: ["Frontal derecho", "Vista frontal", "Frontal izquierdo", "Parte trasera izquierda", "Parte trasera derecha"],
+  en: ["Front right", "Front view", "Front left", "Rear left", "Rear right"],
+  ru: ["Спереди справа", "Вид спереди", "Спереди слева", "Сзади слева", "Сзади справа"],
+  uk: ["Спереду праворуч", "Вигляд спереду", "Спереду ліворуч", "Ззаду ліворуч", "Ззаду праворуч"],
+  de: ["Vorne rechts", "Frontansicht", "Vorne links", "Hinten links", "Hinten rechts"],
+  fr: ["Avant droit", "Vue de face", "Avant gauche", "Arrière gauche", "Arrière droit"],
+  pl: ["Przód z prawej", "Widok z przodu", "Przód z lewej", "Tył z lewej", "Tył z prawej"],
+  nl: ["Rechtsvoor", "Vooraanzicht", "Linksvoor", "Linksachter", "Rechtsachter"],
+  it: ["Anteriore destro", "Vista frontale", "Anteriore sinistro", "Posteriore sinistro", "Posteriore destro"],
+  nb: ["Foran til høyre", "Sett forfra", "Foran til venstre", "Bak til venstre", "Bak til høyre"],
+  fi: ["Oikealta edestä", "Edestä", "Vasemmalta edestä", "Vasemmalta takaa", "Oikealta takaa"],
+  da: ["Forfra til højre", "Set forfra", "Forfra til venstre", "Bagfra til venstre", "Bagfra til højre"],
+  sv: ["Framifrån till höger", "Framifrån", "Framifrån till vänster", "Bakifrån till vänster", "Bakifrån till höger"],
+  sk: ["Spredu sprava", "Pohľad spredu", "Spredu zľava", "Zozadu zľava", "Zozadu sprava"],
+  hu: ["Jobb elölről", "Elölnézet", "Bal elölről", "Bal hátulról", "Jobb hátulról"],
+  bg: ["Отпред вдясно", "Изглед отпред", "Отпред вляво", "Отзад вляво", "Отзад вдясно"],
+  pt: ["Dianteira direita", "Vista frontal", "Dianteira esquerda", "Traseira esquerda", "Traseira direita"],
+  el: ["Εμπρός δεξιά", "Μπροστινή όψη", "Εμπρός αριστερά", "Πίσω αριστερά", "Πίσω δεξιά"],
+  cs: ["Zepředu zprava", "Pohled zepředu", "Zepředu zleva", "Zezadu zleva", "Zezadu zprava"],
+};
+
 const gallery = [1, 2, 3, 4, 5].map((number) => ({
   src: `/images/projects/bmw-e46-cabriolet/after-${number}.webp`,
   width: 1086,
   height: 1448,
   alt: localized((value) => `BMW 3 Series E46 Cabriolet — ${value.gallery} (${number}/5)`),
+  view: localized((_, locale) => views[locale][number - 1]),
 }));
 
 export const bmwE46Project: Project = {

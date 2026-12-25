@@ -20,6 +20,7 @@ export function ProjectVideo({ videoId, title, playLabel, poster, posterSizes, p
     <div className="relative mx-auto aspect-[9/16] w-full max-w-sm overflow-hidden rounded-[6px] border border-white/15 bg-black" data-project-video>
       {playing ? (
         <iframe
+          ref={(frame) => frame?.focus({ preventScroll: true })}
           src={privacyEnhanced ? `https://www.youtube-nocookie.com/embed/${videoId}?rel=0` : `https://www.youtube.com/embed/${videoId}?rel=0`}
           title={title}
           allow="encrypted-media; picture-in-picture; fullscreen"

@@ -83,6 +83,7 @@ type ProjectBase = {
 };
 
 export type ProjectGalleryImage = {
+  view?: LocalizedText;
   src: string;
   width: number;
   height: number;
