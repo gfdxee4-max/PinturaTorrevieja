@@ -314,7 +314,7 @@ export const serviceArchitecturePages: ArchitecturePage[] = [
         heading: "Taller de chapa y pintura en Torrevieja",
         paragraphs: [
           "Cada reparación empieza revisando el tipo de daño, la pieza afectada y el estado de la pintura. Así podemos decidir si conviene corregir la chapa, reparar la superficie, pintar una pieza o plantear un trabajo más amplio.",
-          "La valoración previa evita aplicar la misma solución a golpes, arañazos y desperfectos diferentes. Puedes enviar fotografías por WhatsApp antes de llevar el coche al taller.",
+          "Si un roce va de la puerta a la aleta, ¿hay que pintar las dos piezas? No siempre. En la puerta puede quedar pintura de otro coche, mientras que la aleta puede estar abollada. Revisamos cada pieza para ver qué marcas se pueden limpiar y dónde hace falta reparar la chapa o pintar.",
         ],
       },
       {
