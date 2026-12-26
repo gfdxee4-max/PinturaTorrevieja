@@ -17,7 +17,10 @@ type AnalyticsWindow = Window & {
 
 function startAnalytics() {
   const state = window as AnalyticsWindow;
-  state.paintLabAnalyticsAllowed = true;
+  if (!state.paintLabAnalyticsAllowed) {
+    state.paintLabAnalyticsAllowed = true;
+    window.dispatchEvent(new Event("paintlab:analytics-start"));
+  }
   state[disabledKey] = false;
   if (document.getElementById("paintlab-ga4-tag")) return;
 
@@ -42,6 +45,7 @@ function stopAnalytics() {
   const wasActive = state.paintLabAnalyticsAllowed === true;
   state.paintLabAnalyticsAllowed = false;
   state[disabledKey] = true;
+  window.dispatchEvent(new Event("paintlab:analytics-stop"));
 
   const domains = location.hostname.endsWith(".pinturatorrevieja.com")
     ? ["", location.hostname, "pinturatorrevieja.com"] : ["", location.hostname];
@@ -79,6 +83,7 @@ export function CookieConsent({ locale, copy }: Props) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [allowed, setAllowed] = useState(false);
+  const revocations = useRef<BroadcastChannel | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -99,10 +104,25 @@ export function CookieConsent({ locale, copy }: Props) {
     const onStorage = (event: StorageEvent) => {
       if (event.key === consentKey || event.key === null) sync();
     };
+    // A tab with blocked storage may not receive storage events.
+    try {
+      revocations.current = new BroadcastChannel("paintlab-revoke");
+      revocations.current.onmessage = () => {
+        setAllowed(false);
+        stopAnalytics();
+      };
+    } catch { /* Storage events remain available in supported contexts. */ }
+    const onRestore = (event: PageTransitionEvent) => {
+      if (event.persisted) sync();
+    };
     sync();
+    window.addEventListener("pageshow", onRestore);
     window.addEventListener(settingsEvent, show);
     window.addEventListener("storage", onStorage);
     return () => {
+      revocations.current?.close();
+      revocations.current = null;
+      window.removeEventListener("pageshow", onRestore);
       window.removeEventListener(settingsEvent, show);
       window.removeEventListener("storage", onStorage);
     };
@@ -114,6 +134,7 @@ export function CookieConsent({ locale, copy }: Props) {
       localStorage.setItem(consentKey, analyticsAllowed ? "allow" : "deny");
       saved = true;
     } catch { /* A choice still applies to this document. */ }
+    if (!analyticsAllowed) revocations.current?.postMessage("deny");
     setAllowed(analyticsAllowed);
     setOpen(false);
     setExpanded(false);
