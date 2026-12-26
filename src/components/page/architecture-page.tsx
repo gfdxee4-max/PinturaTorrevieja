@@ -72,6 +72,25 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
   const estimateHeading = photoPrompt ?? (usesSharedServiceCopy ? serviceTranslationCopy[locale].cta : ui.sendPhotos);
   const leadType = page.cityKey ? "city" : page.informationKind ?? (page.hubKind === "services" ? "service_hub" :
     page.hubKind === "cities" ? "city_hub" : page.brandDirectory ? "brands" : connections ? "service" : "other");
+  const servicesLink = (
+    <Link
+      href={servicesHref}
+      className="inline-flex h-14 items-center justify-center gap-3 rounded border border-white/22 px-6 text-sm font-black uppercase tracking-[0.06em] text-white transition hover:border-white/55"
+    >
+      {ui.services}
+      <ArrowRight className="size-5" aria-hidden="true" />
+    </Link>
+  );
+  const callLink = (
+    <Link
+      href={`tel:${siteConfig.telephone.replace(/\s/g, "")}`}
+      data-lead-position="hero"
+      className="inline-flex h-14 items-center justify-center gap-3 rounded border border-white/22 px-6 text-sm font-black uppercase tracking-[0.06em] text-white transition hover:border-white/55"
+    >
+      <Phone className="size-5" aria-hidden="true" />
+      {ui.call}
+    </Link>
+  );
   const existingLinks = new Set([...page.links, ...page.sections.flatMap(section => section.links ?? [])].map(link => link.href));
   const contextualLinks = [
     ...(connections?.services ?? []), ...(connections?.areas ?? []), ...(connections?.areas.length ? [connections.directory] : []),
@@ -165,21 +184,8 @@ export function ArchitecturePage({ page }: ArchitecturePageProps) {
                   <MessageCircle className="size-5" aria-hidden="true" />
                   {page.cta}
                 </Link>
-                <Link
-                  href={servicesHref}
-                  className="inline-flex h-14 items-center justify-center gap-3 rounded border border-white/22 px-6 text-sm font-black uppercase tracking-[0.06em] text-white transition hover:border-white/55"
-                >
-                  {ui.services}
-                  <ArrowRight className="size-5" aria-hidden="true" />
-                </Link>
-                <Link
-                  href={`tel:${siteConfig.telephone.replace(/\s/g, "")}`}
-                  data-lead-position="hero"
-                  className="inline-flex h-14 items-center justify-center gap-3 rounded border border-white/22 px-6 text-sm font-black uppercase tracking-[0.06em] text-white transition hover:border-white/55"
-                >
-                  <Phone className="size-5" aria-hidden="true" />
-                  {ui.call}
-                </Link>
+                {leadType === "contact" ? callLink : servicesLink}
+                {leadType === "contact" ? servicesLink : callLink}
               </div>
             </div>
             <div className="rounded border border-white/12 bg-white/[0.035] p-6 shadow-soft sm:p-8">

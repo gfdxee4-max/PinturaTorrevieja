@@ -3,6 +3,35 @@ import { informationPaths } from "@/config/information-paths";
 export const leadAnalyticsScript = `
   (() => {
     const contactPaths = new Set(${JSON.stringify(Object.values(informationPaths.contact))});
+    // A consented tab entry is distinct from GA4's session landing page.
+    const key = 'paintlab-tab-entry-v1';
+    // Accept only the public slug format. Never forward arbitrary stored URLs,
+    // percent-encoded strings, email addresses or long digit sequences.
+    function publicPath(value) {
+      return typeof value === 'string' && value.length <= 100 &&
+        /^(?:[/][a-z0-9-]+)+$/.test(value) && !/[0-9]{6}/.test(value);
+    }
+    let entry;
+    function remember(page) {
+      if (!window.paintLabAnalyticsAllowed || !publicPath(page.pathname) || page.origin !== 'https://www.pinturatorrevieja.com') return;
+      const now = Date.now();
+      try {
+        entry ??= JSON.parse(sessionStorage.getItem(key) || 'null');
+      } catch { /* Memory only if storage is unavailable. */ }
+      const valid = entry && publicPath(entry.path) && Number.isFinite(entry.at) &&
+        now >= entry.at && now - entry.at < 1800000;
+      entry = { path: valid ? entry.path : page.pathname, at: now };
+      try { sessionStorage.setItem(key, JSON.stringify(entry)); } catch {}
+      return entry.path;
+    }
+    window.addEventListener('paintlab:analytics-start', () => {
+      const canonical = document.querySelector('link[rel=canonical]');
+      if (canonical) remember(new URL(canonical.href));
+    });
+    window.addEventListener('paintlab:analytics-stop', () => {
+      entry = undefined;
+      try { sessionStorage.removeItem(key); } catch {}
+    });
     // One listener covers links rendered on the server and after client navigation.
     function track(event) {
       const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
@@ -17,7 +46,7 @@ export const leadAnalyticsScript = `
       if (!main || !canonical) return;
 
       const page = new URL(canonical.href);
-      if (page.origin !== 'https://www.pinturatorrevieja.com') return;
+      if (page.origin !== 'https://www.pinturatorrevieja.com' || !publicPath(page.pathname)) return;
       const type = main.dataset.leadType;
       const params = {
         page_language: document.documentElement.lang.split('-')[0],
@@ -43,9 +72,12 @@ export const leadAnalyticsScript = `
           const paths = (main.dataset.leadServicePaths || '').split(' ');
           if (paths.includes(target.pathname)) name = 'portfolio_service_click';
         }
-        if (name) params.destination_path = target.pathname;
+        if (name && publicPath(target.pathname)) params.destination_path = target.pathname;
       }
-      if (name) window.gtag('event', name, params);
+      if (name) {
+        params.consented_entry_path = remember(page);
+        window.gtag('event', name, params);
+      }
     }
     window.addEventListener('click', track, true);
     window.addEventListener('auxclick', track, true);
