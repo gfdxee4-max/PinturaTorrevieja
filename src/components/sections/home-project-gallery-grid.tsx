@@ -26,7 +26,7 @@ export function HomeProjectGalleryGrid({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <ul ref={grid} data-home-project-gallery data-thumbnails-pending className="mx-auto grid max-w-7xl grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 lg:grid-cols-4">
+    <ul ref={grid} data-home-project-gallery data-thumbnails-pending className="mx-auto grid max-w-7xl grid-cols-4 gap-2 sm:gap-3 md:grid-cols-6 lg:grid-cols-8">
       {children}
     </ul>
   );

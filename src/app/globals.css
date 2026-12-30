@@ -240,3 +240,33 @@ header.sticky .brand-logo {
     width: 106%;
   }
 }
+
+/* Two tracks per card let the last row start at a half-card offset. */
+[data-home-project-gallery] > li,
+[data-project-grid] > article {
+  grid-column-end: span 2;
+}
+
+@media (width < 768px) {
+  [data-home-project-gallery] > :nth-child(2n+1):last-child { grid-column-start: 2; }
+}
+
+@media (768px <= width < 1280px) {
+  [data-project-grid] > :nth-child(2n+1):last-child { grid-column-start: 2; }
+}
+
+@media (768px <= width < 1024px) {
+  [data-home-project-gallery] > :nth-child(3n+1):last-child { grid-column-start: 3; }
+  [data-home-project-gallery] > :nth-child(3n+1):nth-last-child(2) { grid-column-start: 2; }
+}
+
+@media (width >= 1280px) {
+  [data-project-grid] > :nth-child(3n+1):last-child { grid-column-start: 3; }
+  [data-project-grid] > :nth-child(3n+1):nth-last-child(2) { grid-column-start: 2; }
+}
+
+@media (width >= 1024px) {
+  [data-home-project-gallery] > :nth-child(4n+1):last-child { grid-column-start: 4; }
+  [data-home-project-gallery] > :nth-child(4n+1):nth-last-child(2) { grid-column-start: 3; }
+  [data-home-project-gallery] > :nth-child(4n+1):nth-last-child(3) { grid-column-start: 2; }
+}
