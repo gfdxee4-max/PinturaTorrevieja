@@ -26,9 +26,9 @@ async function main() {
         images: doc.getElementsByTagNameNS("http://www.google.com/schemas/sitemap-image/1.1", "loc").length,
       };
     }, xml);
-    assert.equal(routes.length, 912); // 893 existing URLs + 19 localized BMW X5 bumper project URLs.
+    assert.equal(routes.length, 931);
     assert.equal(new Set(routes).size, routes.length);
-    assert.equal(images, 893); // 817 existing image locations + 4 BMW X5 photos × 19 locales.
+    assert.equal(images, 950);
 
     const rows = [];
     for (let i = 0; i < routes.length; i += 24) {
@@ -58,7 +58,7 @@ async function main() {
       }), batch));
     }
 
-    assert.equal(rows.length, 912);
+    assert.equal(rows.length, 931);
     assert.equal(rows.reduce((n, row) => n + row.video, 0), 38);
     const services = rows.filter(row => row.key);
     assert.equal(services.length, 380);
@@ -90,6 +90,19 @@ async function main() {
       assert(service, project.route + ": corresponding bumper service");
       assert(service.links.some(([href]) => href === project.route), service.route + ": link to BMW X5 case");
       assert(project.links.some(([href]) => href === service.route), project.route + ": link back to bumper service");
+    }
+    const touranProjectSlug = "reparacion-pintura-puerta-volkswagen-touran-torrevieja";
+    const touranProjects = rows.filter(row => row.route.endsWith("/" + touranProjectSlug));
+    assert.equal(touranProjects.length, 19);
+    for (const project of touranProjects) {
+      assert.match(project.headings[0], /Volkswagen Touran/, project.route);
+      const projectImages = project.images.filter(([src]) => src && decodeURIComponent(src).includes("/images/projects/vw-touran-door/"));
+      assert.equal(new Set(projectImages.map(([src]) => src)).size, 3, project.route + ": project photographs");
+      assert(projectImages.every(([, alt]) => alt?.trim()), project.route + ": localized project image captions");
+      const service = services.find(row => row.key === "door" && row.locale === project.locale);
+      assert(service, project.route + ": corresponding door service");
+      assert(service.links.some(([href]) => href === project.route), service.route + ": link to Volkswagen Touran case");
+      assert(project.links.some(([href]) => href === service.route), project.route + ": link back to door service");
     }
     const byLocale = {};
     for (const { route, key, locale, sectionLabels, cta, messages, headings, images } of rows) {

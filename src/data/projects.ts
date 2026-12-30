@@ -8,6 +8,7 @@ import { underbodyProject } from "@/data/underbody-project";
 import { nissanDoorProject } from "@/data/nissan-door-project";
 import { bmwWingProject } from "@/data/bmw-wing-project";
 import { bmwWheelsProject } from "@/data/bmw-wheels-project";
+import { touranProject } from "@/data/touran-project";
 import { bmwX5BumperProject } from "@/data/bmw-x5-bumper-project";
 import { assertProjectTranslations } from "@/data/project-translation-validation";
 
@@ -735,6 +736,7 @@ export const projects: readonly Project[] = [
   bmwWingProject,
   bmwWheelsProject,
   bmwX5BumperProject,
+  touranProject,
 ];
 
 assertProjectTranslations(projects);
