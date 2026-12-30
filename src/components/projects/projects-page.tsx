@@ -78,7 +78,7 @@ export function ProjectsPage({ locale, projects }: ProjectsPageProps) {
             <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_19rem] xl:items-start">
               <div
                 id="projects-grid"
-                className="grid scroll-mt-28 gap-5 md:grid-cols-2 xl:grid-cols-3"
+                className="grid scroll-mt-28 grid-cols-2 gap-5 md:grid-cols-4 xl:grid-cols-6"
                 data-project-grid
               >
                 {getProjectsNewestFirst(projects).map((project) => (
