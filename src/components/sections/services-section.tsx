@@ -9,7 +9,7 @@ import { comparisonSectionTranslations } from "@/config/service-section-i18n";
 import { getProjectsNewestFirst } from "@/data/projects";
 import { HomeProjectGalleryGrid } from "@/components/sections/home-project-gallery-grid";
 
-const gallery = getProjectsNewestFirst().slice(0, 10);
+const gallery = getProjectsNewestFirst().slice(0, 12);
 const pairSizes = "(min-width: 1280px) 157px, (min-width: 1024px) 12vw, (min-width: 768px) 16vw, 24vw";
 const singleSizes = "(min-width: 1280px) 314px, (min-width: 1024px) 24vw, (min-width: 768px) 32vw, 48vw";
 
