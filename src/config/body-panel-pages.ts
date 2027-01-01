@@ -61,6 +61,9 @@ export function getBodyPanelPage(path: string): ArchitecturePage | undefined {
       ? "Si la corrosión es superficial y la chapa conserva su espesor, puede bastar con limpiar la zona y protegerla. Si hay pérdida de espesor o perforaciones, primero hay que valorar si procede reparar el metal o sustituir la sección afectada. La protección anticorrosiva se aplica después: protege la superficie, pero no devuelve al metal la resistencia que ha perdido."
       : getRepairTechnology(locale)!.metal, rust.body, welding[4]] : [text!.repair, text!.finish];
   const lead = text?.lead ?? paragraphs[0].split(/(?<=[.!?])\s/)[0];
+  if (topic === "underbody" && paragraphs[0].startsWith(lead + " ")) {
+    paragraphs[0] = paragraphs[0].slice(lead.length).trimStart();
+  }
   const geo = geoCoverageCopy[locale];
   const caseProject = projects.find(p => p.slug === caseSlugs[topic]);
   if (caseSlugs[topic] && !caseProject) throw new Error(`Missing panel repair case: ${topic}`);
