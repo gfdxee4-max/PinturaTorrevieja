@@ -57,3 +57,14 @@ jobs:
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/site-audit/node_modules/playwright" node scripts/audit-responsive.cjs
           phase="browser samples"
           PLAYWRIGHT_MODULE="$RUNNER_TEMP/site-audit/node_modules/playwright" AXE_PATH="$RUNNER_TEMP/site-audit/node_modules/axe-core/axe.min.js" node scripts/audit-browser.cjs
+      - name: Test IndexNow offline and fingerprint the local build
+        run: |
+          python3 -B -m unittest discover -s scripts/indexnow
+          python3 -B scripts/indexnow/manifest.py > "$RUNNER_TEMP/manifest.json"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.INDEXNOW_ENABLED == 'true'
+        with:
+          name: indexnow-candidate-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/manifest.json
+          if-no-files-found: error
+          retention-days: 7

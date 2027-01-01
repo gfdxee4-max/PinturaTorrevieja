@@ -1,0 +1,65 @@
+name: IndexNow production
+on:
+  workflow_run:
+    workflows: ["Site audit"]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  statuses: read
+
+jobs:
+  deliver:
+    concurrency:
+      group: indexnow-production
+      cancel-in-progress: false
+    if: >-
+      vars.INDEXNOW_ENABLED == 'true' &&
+      github.repository == 'gfdxee4-max/PinturaTorrevieja' &&
+      github.event.workflow_run.workflow_id == 434790287 &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          name: indexnow-candidate-${{ github.event.workflow_run.run_attempt }}
+          path: candidate
+      - name: Find last successful delivery, never a PR or failed run
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prior=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/indexnow.yml/runs?event=workflow_run&status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
+          echo "run=$prior" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        if: steps.baseline.outputs.run != ''
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.baseline.outputs.run }}
+          name: indexnow-delivered
+          path: previous
+      - name: Verify live Production deployment and notify changed URLs only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          PREVIOUS_RUN: ${{ steps.baseline.outputs.run }}
+        run: python3 -B scripts/indexnow/delivery.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: indexnow-delivered
+          path: candidate/manifest.json
+          if-no-files-found: error
+          retention-days: 90
