@@ -44,10 +44,12 @@ function projectLinks(locale: Locale, topic: Topic, scope: "service" | "hub" | "
     .map((project) => {
       // Some older projects use English fallback copy; keep new links language-neutral there.
       const hasEnglishFallback = locale !== "en" && project.title[locale] === project.title.en;
+      const title = project.title[locale];
+      const includesVehicle = (locale === "pl" || locale === "uk" || locale === "ru") && title.includes(project.vehicle);
       return {
         href: getProjectPath(locale, project.slug),
         label: hasEnglishFallback ? project.vehicle : project.vehicle === "PaintLab"
-          ? project.headline[locale] : `${project.vehicle}: ${project.title[locale]}`,
+          ? project.headline[locale] : includesVehicle ? title : `${project.vehicle}: ${title}`,
         text: hasEnglishFallback ? "" : project.shortDescription[locale],
       };
     });
