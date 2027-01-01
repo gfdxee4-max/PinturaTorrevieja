@@ -59,7 +59,7 @@ export const translatedServicePages: readonly LocalizedServicePage[] = locales.f
       if (!text) throw new Error(`Missing related service label: ${locale}/${target}`);
       return { href: serviceTranslationPaths[target][locale], label: text, text: "" };
     });
-    if (key === "scratches" && (locale === "pl" || locale === "uk" || locale === "ru")) {
+    if (key === "scratches") {
       relatedLinks.push({
         href: getProjectPath(locale, touranProject.slug),
         label: touranProject.title[locale],

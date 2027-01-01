@@ -562,25 +562,25 @@ export const serviceArchitecturePages: ArchitecturePage[] = [
     eyebrow: "Servicio",
     lead:
       "Algunas marcas superficiales pueden mejorar con un pulido. Si el arañazo ha atravesado el barniz, puede ser necesario repintar la zona.",
-    cta: "Consultar aranazos",
+    cta: "Consultar por WhatsApp",
     sections: [
       {
-        heading: "No todos los aranazos se reparan igual",
+        heading: "¿Cuándo basta con pulir un arañazo?",
         paragraphs: [
-          "Un aranazo superficial puede mejorar con pulido. Si atraviesa la laca o llega a capas profundas, puede requerir reparacion y pintura localizada.",
-          "Las fotos con luz natural ayudan a entender profundidad, extension y posicion del dano.",
+          "Una marca superficial en el barniz puede mejorar con el pulido. Si falta pintura, puede hacer falta repintar la zona. Si la chapa se ha hundido, también hay que valorar cómo recuperar su forma.",
+          "Para una primera valoración, envíanos por WhatsApp una foto de la pieza entera y otra del roce de cerca, con luz natural. Si hay una abolladura, añade una toma de perfil.",
         ],
       },
       {
         heading: "Roces de aparcamiento y marcas largas",
         paragraphs: [
-          "En laterales y paragolpes es habitual encontrar marcas mezcladas: plastico transferido, pintura de otro coche y dano propio. La valoracion separa lo que se puede limpiar, pulir o pintar.",
+          "Un roce puede dejar pintura de otro coche sobre la tuya. Si la marca va de la puerta a la aleta, revisamos cada pieza por separado para ver qué se puede limpiar o pulir y dónde se ha perdido pintura.",
         ],
       },
     ],
     links: [
       { href: "/servicios/chapa-y-pintura", label: "Chapa y pintura en Torrevieja" },
-      { href: "/servicios/pulido-carroceria", label: "Pulido de carroceria" },
+      { href: "/servicios/pulido-carroceria", label: "Pulido de carrocería" },
       { href: "/servicios/pintura-coche", label: "Pintura de coche" },
       { href: "/servicios/pintar-paragolpes", label: "Pintar paragolpes" },
       { href: "/pintura-puerta", label: "Arañazos y pintura de puerta" },
