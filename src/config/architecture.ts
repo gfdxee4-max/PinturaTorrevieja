@@ -384,18 +384,18 @@ export const serviceArchitecturePages: ArchitecturePage[] = [
     h1: "Pintura de coche en Torrevieja",
     eyebrow: "Servicio",
     lead:
-      "Servicio principal para pintar una o varias piezas del vehiculo con preparacion previa y acabado integrado.",
+      "En PaintLab, en Torrevieja, podemos pintar una sola pieza si el daño está localizado. Revisamos el barniz y el color de los paneles contiguos para valorar si hace falta difuminar.",
     cta: "Consultar pintura de coche",
     sections: [
       {
-        heading: "Cuando tiene sentido pintar el coche",
+        heading: "¿Cuándo conviene pintar el coche?",
         paragraphs: [
-          "La pintura de coche se valora cuando hay roces, laca abierta, piezas reparadas, perdida de brillo que no se recupera con pulido o diferencias visibles entre paneles.",
-          "Antes de recomendar pintar, conviene revisar fotos del dano, zona afectada y estado general de la carroceria para evitar trabajos innecesarios.",
+          "Si la marca solo afecta a la superficie del barniz, puede bastar con pulir. Si la laca se desprende o falta pintura, hay que valorar el repintado.",
+          "Para una primera valoración, envíanos una foto de cerca y otra que muestre la pieza completa con los paneles vecinos.",
         ],
       },
       {
-        heading: "Preparacion y color",
+        heading: "Preparación y color",
         paragraphs: [
           "El lijado y la limpieza preparan la superficie para que el nuevo acabado se adhiera correctamente. Antes de pintar se protegen las piezas contiguas para evitar que reciban pintura. Cuando hace falta imprimación, se elige según el material de la pieza y el estado del fondo. En un acabado bicapa, la base aporta el color y el barniz lo protege y define el brillo. Al terminar, conviene revisar la uniformidad del acabado, los bordes y cómo se ve la pieza junto a las contiguas.",
         ],
@@ -474,14 +474,14 @@ export const serviceArchitecturePages: ArchitecturePage[] = [
     h1: "Pintar paragolpes",
     eyebrow: "Servicio",
     lead:
-      "Solucion para danos habituales en paragolpes delanteros o traseros, especialmente roces urbanos y marcas de aparcamiento.",
+      "¿Se puede pintar un paragolpes rozado? Si el plástico conserva su forma y no tiene grietas, puede bastar con preparar y pintar la zona dañada.",
     cta: "Consultar paragolpes",
     sections: [
       {
-        heading: "Danos frecuentes en plastico",
+        heading: "¿Qué se revisa antes de pintar?",
         paragraphs: [
-          "El paragolpes suele recibir roces en esquinas, marcas de bordillos, pequenos impactos y pintura saltada. Como es plastico, requiere preparacion adecuada para que el acabado sea estable.",
-          "Si hay deformacion, grietas o soportes afectados, primero conviene valorar si hace falta reparacion antes de pintar.",
+          "En las esquinas comprobamos si, además de la pintura saltada, hay deformaciones, grietas o daños en los soportes.",
+          "Una foto de frente y otra de perfil ayudan a ver si el paragolpes sigue alineado con la aleta.",
         ],
       },
       {
@@ -513,14 +513,14 @@ export const serviceArchitecturePages: ArchitecturePage[] = [
     h1: "Reparacion de carroceria",
     eyebrow: "Servicio",
     lead:
-      "Trabajo previo para corregir golpes, superficies irregulares y paneles antes de aplicar pintura.",
-    cta: "Consultar carroceria",
+      "En PaintLab, en Torrevieja, revisamos la forma de la chapa y el estado de la pintura para valorar si se puede reparar la pieza original.",
+    cta: "Consultar carrocería",
     sections: [
       {
-        heading: "La base antes del acabado",
+        heading: "¿Se puede conservar una puerta abollada?",
         paragraphs: [
-          "Una buena pintura necesita una superficie preparada. Si hay golpes, deformaciones o reparaciones antiguas, la carroceria debe corregirse antes de pensar en color y laca.",
-          "La reparacion puede afectar puertas, aletas, paragolpes, capo u otras piezas visibles.",
+          "Depende de la profundidad del golpe y de si afecta al borde o al cierre. Primero comprobamos cómo encaja la puerta y si se puede recuperar su forma.",
+          "En el Volkswagen Touran recuperamos la forma de la puerta trasera derecha y la pintamos sin sustituirla ni pintar las piezas contiguas.",
         ],
       },
       {
