@@ -1,3 +1,5 @@
+import { getProjectPath } from "@/config/projects-i18n";
+import { touranProject } from "@/data/touran-project";
 import type { LocalizedServicePage } from "@/config/localized-service-pages";
 import { locales, type Locale } from "@/config/locales";
 import { serviceTranslationPaths, translatedServiceKeys, type TranslatedServiceKey } from "@/config/service-translation-paths";
@@ -57,6 +59,13 @@ export const translatedServicePages: readonly LocalizedServicePage[] = locales.f
       if (!text) throw new Error(`Missing related service label: ${locale}/${target}`);
       return { href: serviceTranslationPaths[target][locale], label: text, text: "" };
     });
+    if (key === "scratches" && (locale === "pl" || locale === "uk" || locale === "ru")) {
+      relatedLinks.push({
+        href: getProjectPath(locale, touranProject.slug),
+        label: touranProject.title[locale],
+        text: touranProject.shortDescription[locale],
+      });
+    }
     if (locale === "en" && key === "bodyPaint") {
       relatedLinks.push({
         href: "/en/trabajos-realizados/reparacion-pintura-aleta-trasera-tesla-model-3",
