@@ -73,16 +73,24 @@ def production(sha, get=api, read=vercel_get):
                 and s["target_url"].startswith(PROJECT) for s in combined["statuses"]),
             "Wrong Vercel project or status")
     # Production records alone can remain successful after a rollback.
-    project = read("/v9/projects/pintura-torrevieja")["id"]
+    info = read("/v9/projects/pintura-torrevieja?rollbackInfo=true")
+    project = info["id"]
+    job = info["lastAliasRequest"]
+    require(info["autoAssignCustomDomains"] is True and
+            (job is None or (job["jobStatus"] == "succeeded" and job["type"] == "promote")),
+            "Alias assignment paused or unresolved")
     require(re.fullmatch("prj_[a-zA-Z0-9]+", project), "Wrong project")
-    deployment = read(f"/v6/deployments?projectId={project}&target=production&limit=1")["deployments"][0]
+    deployment = read(f"/v7/deployments?projectId={project}&target=production&limit=1")["deployments"][0]
     require(deployment["name"] == "pintura-torrevieja"
-            and deployment["target"] == "production" and deployment["state"] == "READY"
+            and deployment["target"] == "production" and deployment["readyState"] == "READY"
+            and deployment["readySubstate"] == "PROMOTED"
+            and info["targets"]["production"]["id"] == deployment["uid"]
+            and not deployment.get("aliasError")
             and deployment["meta"]["githubCommitSha"] == sha
             and deployment["url"] == status["environment_url"].split("//")[1],
             "Latest deployment mismatch or not READY")
     alias = read("/v4/aliases/" + HOST)
-    require(alias["alias"] == HOST and alias["deploymentId"] == deployment["uid"]
+    require(alias["alias"] == HOST and alias["projectId"] == project and not alias.get("deletedAt") and alias["deploymentId"] == deployment["uid"]
             and alias["deploymentId"] and not alias.get("redirect")
             and not alias.get("microfrontends") and not alias.get("redirectStatusCode"),
             "Canonical alias mismatch")

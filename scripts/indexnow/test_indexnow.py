@@ -26,10 +26,11 @@ def github():
 
 
 def vercel():
-    return [{"id": "prj_123"},
-            {"deployments": [dict(name="pintura-torrevieja", uid="dpl_1", state="READY", target="production",
+    return [{"id": "prj_123", "lastAliasRequest": None, "autoAssignCustomDomains": True,
+             "targets": {"production": {"id": "dpl_1"}}},
+            {"deployments": [dict(name="pintura-torrevieja", uid="dpl_1", readyState="READY", readySubstate="PROMOTED", target="production",
                  meta={"githubCommitSha": SHA}, url=github()[1][0]["environment_url"][8:])]},
-            dict(alias=HOST, deploymentId="dpl_1")]
+            dict(alias=HOST, projectId="prj_123", deploymentId="dpl_1")]
 
 
 class IndexNow(unittest.TestCase):
@@ -126,7 +127,12 @@ class IndexNow(unittest.TestCase):
             fingerprint(url, doc.replace(url, ORIGIN+"/en"), [])
 
     def test_delay_rollback_out_of_order(self):
-        for index, field, value in [(1, "state", "BUILDING"), (1, "meta", {"githubCommitSha": "0"*40}),
+        for index, field, value in [(0, "lastAliasRequest", {"jobStatus": "pending"}),
+                                    (0, "lastAliasRequest", {"jobStatus": "in-progress"}),
+                                    (0, "lastAliasRequest", {"jobStatus": "succeeded", "type": "rollback"}),
+                                    (0, "autoAssignCustomDomains", False),
+                                    (1, "readySubstate", "ROLLING"), (1, "readySubstate", "STAGED"),
+                                    (1, "readyState", "BUILDING"), (1, "meta", {"githubCommitSha": "0"*40}),
                                     (1, "url", "stale"), (2, "alias", "example.com"),
                                     (2, "deploymentId", "rollback"), (2, "redirect", "example.com")]:
             data = vercel()
