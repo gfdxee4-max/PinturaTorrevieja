@@ -1,5 +1,7 @@
 """Opt-in delivery. This module has no network side effects on import."""
 import http.client
+from email.utils import parsedate_to_datetime
+from math import ceil
 import json
 import os
 import re
@@ -42,7 +44,21 @@ def vercel(actor):
     return actor.get("login") == "vercel[bot]" and actor.get("id") == 35613825
 
 
-def production(sha, get=api):
+def vercel_get(path):
+    token = os.environ.get("VERCEL_READ_TOKEN")
+    require(token, "Missing Vercel read access")
+    conn = http.client.HTTPSConnection("api.vercel.com", timeout=12)
+    try:
+        conn.request("GET", path + ("&" if "?" in path else "?") + "slug=pinturatorrevieja",
+                     headers={"Authorization": "Bearer " + token})
+        result = conn.getresponse()
+        require(result.status == 200, "Vercel read failed")
+        return json.loads(result.read())
+    finally:
+        conn.close()
+
+
+def production(sha, get=api, read=vercel_get):
     require(re.fullmatch("[0-9a-f]{40}", sha), "Invalid revision")
     latest = get("deployments?environment=Production&per_page=1")[0]
     require(latest["sha"] == sha and latest["environment"] == "Production"
@@ -56,6 +72,20 @@ def production(sha, get=api):
     require(any(s["context"] == "Vercel" and s["state"] == "success"
                 and s["target_url"].startswith(PROJECT) for s in combined["statuses"]),
             "Wrong Vercel project or status")
+    # Production records alone can remain successful after a rollback.
+    project = read("/v9/projects/pintura-torrevieja")["id"]
+    require(re.fullmatch("prj_[a-zA-Z0-9]+", project), "Wrong project")
+    deployment = read(f"/v6/deployments?projectId={project}&target=production&limit=1")["deployments"][0]
+    require(deployment["name"] == "pintura-torrevieja"
+            and deployment["target"] == "production" and deployment["state"] == "READY"
+            and deployment["meta"]["githubCommitSha"] == sha
+            and deployment["url"] == status["environment_url"].split("//")[1],
+            "Latest deployment mismatch or not READY")
+    alias = read("/v4/aliases/" + HOST)
+    require(alias["alias"] == HOST and alias["deploymentId"] == deployment["uid"]
+            and alias["deploymentId"] and not alias.get("redirect")
+            and not alias.get("microfrontends") and not alias.get("redirectStatusCode"),
+            "Canonical alias mismatch")
     require(get("git/ref/heads/main")["object"]["sha"] == sha, "Superseded commit")
 
 
@@ -66,41 +96,87 @@ def request(host, path, body=None):
         conn.request("GET" if body is None else "POST", path, body,
                      {"Content-Type": "application/json; charset=utf-8"} if body else {})
         response = conn.getresponse()
-        return response.status, response.read(256)
+        return response.status, response.read(256), response.getheader("Retry-After")
     finally:
         conn.close()
 
 
-def deliver(previous, current, sha, key, *, check=production, send=request, sleep=time.sleep):
-    urls = changes(previous, current)
-    require(len(urls) <= MAX_BATCH, "Large delta: review before continuing")
-    check(sha)
-    if not urls:
-        return 0
+def delay(header, attempt):
+    if header is None:
+        return (10, 30)[attempt]
+    seconds = (int(header) if re.fullmatch(r"[0-9]{1,6}", header)
+               else ceil(parsedate_to_datetime(header).timestamp() - time.time()))
+    require(seconds <= 60, "Retry-After exceeds budget")
+    return max(seconds, 1)
+
+
+def proof(key, send):
     require(re.fullmatch("[a-f0-9]{32}", key), "Invalid ownership key")
     path = "/" + key + ".txt"
-    code, content = send(HOST, path)
-    require(code == 200 and content in (key.encode(), key.encode()+b"\n"),
-            "Public key verification failed")
-    body = json.dumps(dict(host=HOST, key=key, keyLocation=ORIGIN+path, urlList=urls)).encode()
+    code, content, _ = send(HOST, path)
+    require(code == 200 and content == key.encode(), "Public key verification failed")
+    return ORIGIN + path
+
+
+def deliver(previous, current, sha, key, *, check=production, send=request, sleep=time.sleep):
+    require(previous is not None, "Missing checkpoint: explicit reset required")
+    urls = changes(previous, current)
+    old, new = pages(previous), pages(current)
+    print(f"added={len(new.keys()-old.keys())} deleted={len(old.keys()-new.keys())} "
+          f"changed={sum(old[u]!=new[u] for u in old.keys() & new.keys())}")
+    require(len(urls) <= MAX_BATCH, "Large delta: stop and review")
+    check(sha)
+    if not urls:
+        print("unchanged posts=0")
+        return 0
+    location = proof(key, send)
+    body = json.dumps(dict(host=HOST, key=key, keyLocation=location, urlList=urls)).encode()
     for attempt in range(3):
         check(sha)
         try:
-            code, _ = send("api.indexnow.org", "/indexnow", body)
+            code, _, retry = send("api.indexnow.org", "/indexnow", body)
         except (OSError, http.client.HTTPException):
-            code = 503
+            code, retry = 0, None
+        print(f"attempt={attempt+1} status={code or 'transport_error'} urls={len(urls)}")
         if code in (200, 202):
+            print("accepted" if code == 200 else "pending_verification")
             return len(urls)
-        if code not in (408, 500, 502, 503, 504) or attempt == 2:
-            raise RuntimeError(f"Delivery not accepted ({code})")
-        sleep((10, 30)[attempt])
+        if code not in (0, 408, 429, 500, 502, 503, 504) or attempt == 2 or (
+                code == 429 and retry is None):
+            raise RuntimeError("Delivery failed")
+        seconds = delay(retry, attempt)
+        print(f"retry_seconds={seconds}")
+        sleep(seconds)
+
+
+def checkpoint(current, sha, key, previous, reset, *, check=production, send=request):
+    require(len(pages(current)) >= 900, "Incomplete build")
+    if reset:
+        require(reset == "RESET " + sha and previous is None, "Reset not confirmed")
+        check(sha)
+        proof(key, send)
+        check(sha)
+        print("Explicit reset: pending delta waived, posts=0")
+    else:
+        deliver(previous, current, sha, key, check=check, send=send)
+    return dict(current, sha=sha)
 
 
 def main():
     env = os.environ
     require(env.get("INDEXNOW_ENABLED") == "true" and env.get("GITHUB_REPOSITORY") == REPO
-            and env.get("GITHUB_EVENT_NAME") == "workflow_run", "Delivery disabled")
-    run = json.loads(Path(env["GITHUB_EVENT_PATH"]).read_text())["workflow_run"]
+            and env.get("GITHUB_REF") == "refs/heads/main", "Delivery disabled")
+    event = env["GITHUB_EVENT_NAME"]
+    data = json.loads(Path(env["GITHUB_EVENT_PATH"]).read_text())
+    reset = ""
+    if event == "workflow_dispatch":
+        reset = data["inputs"]["confirmation"]
+        require(reset and data["inputs"]["audit_id"].isdigit(), "Reset only")
+        run = api("actions/runs/" + data["inputs"]["audit_id"])
+        require(run["head_sha"] == env["GITHUB_SHA"], "Wrong reset SHA")
+    else:
+        require(event == "workflow_run", "Unsupported event")
+        run = data["workflow_run"]
     require(run["head_repository"]["full_name"] == REPO and run["event"] == "push"
             and run["head_branch"] == "main" and run["conclusion"] == "success"
             and run["workflow_id"] == 434790287, "Untrusted build")
@@ -109,16 +185,18 @@ def main():
             "Checkout mismatch")
     current = json.loads(Path("candidate/manifest.json").read_text())
     previous = None
-    if env.get("PREVIOUS_RUN"):
-        previous = json.loads(Path("previous/manifest.json").read_text())
-    require(len(pages(current)) >= 900, "Incomplete build")
-    count = deliver(previous, current, sha, env.get("INDEXNOW_KEY", ""))
-    print("Baseline initialized without submission" if previous is None else f"Accepted URLs: {count}")
+    if not reset:
+        previous = json.loads(Path("previous/checkpoint.json").read_text())
+        prior = previous["sha"]
+        require(re.fullmatch("[0-9a-f]{40}", prior), "Invalid checkpoint")
+        require(api(f"compare/{prior}...{sha}?per_page=1")["status"] in ("ahead", "identical"),
+                "Checkpoint not ancestor")
+    result = checkpoint(current, sha, env.get("INDEXNOW_KEY", ""), previous, reset)
+    Path("checkpoint.json").write_text(json.dumps(result, sort_keys=True))
 
 
 if __name__ == "__main__":
     try:
         main()
     except Exception as exc:
-        # Never output request paths, tokens, response bodies or page lists.
-        raise SystemExit(str(exc) if type(exc) in (ValueError, RuntimeError) else "Delivery aborted") from None
+        raise SystemExit("Delivery aborted: " + type(exc).__name__) from None

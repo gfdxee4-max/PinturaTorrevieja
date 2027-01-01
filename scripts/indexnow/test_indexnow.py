@@ -25,6 +25,13 @@ def github():
     ]
 
 
+def vercel():
+    return [{"id": "prj_123"},
+            {"deployments": [dict(name="pintura-torrevieja", uid="dpl_1", state="READY", target="production",
+                 meta={"githubCommitSha": SHA}, url=github()[1][0]["environment_url"][8:])]},
+            dict(alias=HOST, deploymentId="dpl_1")]
+
+
 class IndexNow(unittest.TestCase):
     def setUp(self):
         self.old = snapshot(es="1", en="2", it="3")
@@ -38,12 +45,13 @@ class IndexNow(unittest.TestCase):
                        send=self.send, sleep=self.wait)
 
     def test_initial_and_replay(self):
-        self.assertEqual(self.run_mock(None, self.old), 0)
+        with self.assertRaises(ValueError):
+            self.run_mock(None, self.old)
         self.assertEqual(self.run_mock(self.new, self.new), 0)
         self.send.assert_not_called()
 
     def test_added_changed_deleted_once(self):
-        self.send.side_effect = [(200, KEY.encode()), (202, b"")]
+        self.send.side_effect = [(200, KEY.encode(), None), (202, b"", None)]
         self.assertEqual(self.run_mock(self.old, self.new), 3)
         dest, path, body = self.send.call_args.args
         self.assertEqual((dest, path), ("api.indexnow.org", "/indexnow"))
@@ -62,7 +70,7 @@ class IndexNow(unittest.TestCase):
         self.send.assert_not_called()
 
     def test_no_redirect_or_invalid_proof(self):
-        for response in [(302, KEY.encode()), (200, b"incorrect")]:
+        for response in [(302, KEY.encode(), None), (200, b"incorrect", None), (200, KEY.encode()+b"\n", None)]:
             self.send.return_value = response
             with self.assertRaises(ValueError):
                 self.run_mock(self.old, self.new)
@@ -76,15 +84,15 @@ class IndexNow(unittest.TestCase):
     def test_retry_and_rate_limit(self):
         for code, count in [(400, 1), (403, 1), (422, 1), (429, 1), (503, 3)]:
             self.send.reset_mock()
-            self.send.side_effect = [(200, KEY.encode())] + [(code, b"")]*3
+            self.send.side_effect = [(200, KEY.encode(), None)] + [(code, b"", None)]*3
             with self.assertRaises(RuntimeError):
                 self.run_mock(self.old, self.new)
             self.assertEqual(self.send.call_count, count+1)
-        self.send.side_effect = [(200, KEY.encode()), TimeoutError(), (200, b"")]
+        self.send.side_effect = [(200, KEY.encode(), None), TimeoutError(), (200, b"", None)]
         self.assertEqual(self.run_mock(self.old, self.new), 3)
 
     def test_production_only(self):
-        production(SHA, Mock(side_effect=github()))
+        production(SHA, Mock(side_effect=github()), Mock(side_effect=vercel()))
         for i, key, value in [(0, "sha", "0"*40), (0, "environment", "Preview"),
                               (1, "creator", {}), (1, "state", "failure"),
                               (1, "environment_url", "https://example.com"),
@@ -94,11 +102,11 @@ class IndexNow(unittest.TestCase):
             item = data[i][0] if i < 2 else data[2]["statuses"][0] if i == 2 else data[3]["object"]
             item[key] = value
             with self.assertRaises(ValueError):
-                production(SHA, Mock(side_effect=data))
+                production(SHA, Mock(side_effect=data), Mock(side_effect=vercel()))
 
     def test_superseded_before_post(self):
         self.check.side_effect = [None, ValueError()]
-        self.send.return_value = (200, KEY.encode())
+        self.send.return_value = (200, KEY.encode(), None)
         with self.assertRaises(ValueError):
             self.run_mock(self.old, self.new)
         self.assertEqual(self.send.call_count, 1)
@@ -116,3 +124,39 @@ class IndexNow(unittest.TestCase):
         self.assertNotEqual(base, fingerprint(url, doc, [("photo", "updated")]))
         with self.assertRaises(ValueError):
             fingerprint(url, doc.replace(url, ORIGIN+"/en"), [])
+
+    def test_delay_rollback_out_of_order(self):
+        for index, field, value in [(1, "state", "BUILDING"), (1, "meta", {"githubCommitSha": "0"*40}),
+                                    (1, "url", "stale"), (2, "alias", "example.com"),
+                                    (2, "deploymentId", "rollback"), (2, "redirect", "example.com")]:
+            data = vercel()
+            (data[1]["deployments"][0] if index == 1 else data[index])[field] = value
+            with self.assertRaises(ValueError):
+                production(SHA, Mock(side_effect=github()), Mock(side_effect=data))
+
+    def test_expired_checkpoint_and_manual_reset(self):
+        current = snapshot(**{str(i): "1" for i in range(931)})
+        for reset in ("", "RESET latest", "RESET "+"0"*40):
+            with self.assertRaises(ValueError):
+                delivery.checkpoint(current, SHA, KEY, None, reset, check=self.check, send=self.send)
+        self.send.assert_not_called()
+        self.send.return_value = (200, KEY.encode(), None)
+        saved = delivery.checkpoint(current, SHA, KEY, None, "RESET "+SHA,
+                                    check=self.check, send=self.send)
+        self.assertEqual(saved["sha"], SHA)
+        self.send.assert_called_once_with(HOST, "/"+KEY+".txt")
+        self.send.reset_mock()
+        with self.assertRaises(ValueError):
+            delivery.checkpoint(current, SHA, KEY, self.old, "", check=self.check, send=self.send)
+        self.send.assert_not_called()
+
+    def test_retry_after(self):
+        self.send.side_effect = [(200, KEY.encode(), None), (429, b"", "15"), (200, b"", None)]
+        self.run_mock(self.old, self.new)
+        self.wait.assert_called_once_with(15)
+        self.assertEqual(self.check.call_count, 3)
+        self.send.side_effect = [(200, KEY.encode(), None), (503, b"", "1800")]
+        with self.assertRaises(ValueError):
+            self.run_mock(self.old, self.new)
+        with patch("delivery.time.time", return_value=0):
+            self.assertEqual(delivery.delay("Thu, 01 Jan 1970 00:00:25 GMT", 0), 25)
